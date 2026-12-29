@@ -621,6 +621,18 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
 .stage-notice{position:absolute;left:10px;right:64px;top:10px;z-index:3;text-align:left;
   background:rgba(255,92,92,.16);border:1px solid rgba(255,92,92,.55);color:#ffc4c4;
   border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.5}
+.stage-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  display:flex;align-items:center;gap:10px;white-space:nowrap;pointer-events:none;
+  background:rgba(18,21,25,.72);color:#e8ecf0;font-size:14px;font-weight:800;
+  padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+.stage-loading[hidden]{display:none}
+.stage-loading .px{display:flex;gap:4px}
+.stage-loading .px i{width:9px;height:9px;border-radius:2px;background:var(--lime,#00c853);
+  animation:pxBounce .7s ease-in-out infinite}
+.stage-loading .px i:nth-child(2){animation-delay:.12s;background:#f7d117}
+.stage-loading .px i:nth-child(3){animation-delay:.24s;background:#57c7ff}
+@keyframes pxBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.stage-loading .px i{animation:none}}
 .customise{margin-top:16px;text-align:left;border-top:1px solid var(--line);padding-top:16px}
 .customise h3{margin:0 0 4px;font-size:16px;font-weight:900}
 .customise .save-hint{color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 12px}
@@ -852,30 +864,31 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
                 <rect x="37" y="124" width="12" height="28" rx="4" fill="#e0ae00"/>
                 <rect x="151" y="124" width="12" height="28" rx="4" fill="#e0ae00"/>
               </g>
-              <rect id="fb-legL" x="56" y="190" width="42" height="64" rx="5" fill="#4db02f"/>
-              <rect id="fb-legR" x="102" y="190" width="42" height="64" rx="5" fill="#4db02f"/>
+              <rect id="fb-legL" x="56" y="190" width="42" height="64" rx="5" fill="#4daf2e"/>
+              <rect id="fb-legR" x="102" y="190" width="42" height="64" rx="5" fill="#4daf2e"/>
               <rect id="fb-armL" x="14" y="98" width="40" height="94" rx="6" fill="#f7d117"/>
               <rect id="fb-armR" x="146" y="98" width="40" height="94" rx="6" fill="#f7d117"/>
-              <rect id="fb-torso" x="54" y="98" width="92" height="94" rx="6" fill="#1b7fc1"/>
+              <rect id="fb-torso" x="54" y="98" width="92" height="94" rx="6" fill="#2e7cc4"/>
               <g id="eq-hoodie" hidden>
                 <rect x="54" y="98" width="92" height="94" rx="6" fill="#00a344"/>
                 <rect x="76" y="154" width="48" height="30" rx="6" fill="#00873a"/>
                 <path d="M88 104v22M112 104v22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
               </g>
-              <rect id="fb-head" x="64" y="16" width="72" height="78" rx="20" fill="#f7d117"/>
+              <path id="fb-head" d="M58 54Q60 32 100 30Q140 32 142 54L139 88Q138 98 128 98L72 98Q62 98 61 88Z" fill="#f7d117"/>
               <g id="fb-face"></g>
               <g id="eq-glasses" hidden>
-                <rect x="68" y="40" width="27" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/>
-                <rect x="105" y="40" width="27" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/>
-                <path d="M95 48h10" stroke="#191b1e" stroke-width="5"/>
+                <rect x="66" y="43" width="28" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/>
+                <rect x="106" y="43" width="28" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/>
+                <path d="M94 51h12" stroke="#191b1e" stroke-width="5"/>
               </g>
               <g id="eq-hat" hidden>
-                <path d="M60 34a40 30 0 0 1 80 0z" fill="#00c853"/>
-                <rect x="50" y="30" width="100" height="12" rx="6" fill="#00a344"/>
+                <path d="M60 38a40 30 0 0 1 80 0z" fill="#00c853"/>
+                <rect x="48" y="34" width="104" height="11" rx="5.5" fill="#00a344"/>
               </g>
             </svg>
               </div>
               <div class="stage-notice" id="avatar3dNotice" hidden>載入唔到 3D，學校網絡可能封咗。顯示緊平面角色，功能照用得。</div>
+              <div class="stage-loading" id="avatarLoading" hidden role="status"><span class="px" aria-hidden="true"><i></i><i></i><i></i></span>載入角色…</div>
               <div class="stage-tools">
                 <button type="button" id="zoomInBtn" aria-label="放大角色">+</button>
                 <button type="button" id="zoomOutBtn" aria-label="縮小角色">−</button>
@@ -1652,7 +1665,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
   /* ---------- 3D avatar: 人人由預設方塊角色開始 ---------- */
   var DEFAULT_AVATAR = {
     headColor: "#f7d117", armColor: "#f7d117",
-    torsoColor: "#1b7fc1", legColor: "#4db02f",
+    torsoColor: "#2e7cc4", legColor: "#4daf2e",
     face: "smile", hat: false, glasses: false, backpack: false, hoodie: false
   };
   var AVATAR_FACES = [
@@ -1660,7 +1673,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     { id: "cool", name: "酷" }, { id: "surprised", name: "驚訝" }
   ];
   var AVATAR_PALETTE = ["#f7d117","#f2c14e","#ff8a3d","#ff5c5c","#ff7eb6","#9b6bff",
-    "#1b7fc1","#57c7ff","#00c853","#4db02f","#f2f3f5","#8a8f98","#3a3e45","#191b1e"];
+    "#2e7cc4","#57c7ff","#00c853","#4daf2e","#f2f3f5","#8a8f98","#3a3e45","#191b1e"];
   var avatarConfig = null, avatarSaveTimer = null, applyingAvatar = false;
 
   function defaultAvatar(){
@@ -1709,10 +1722,10 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       '<rect x="146" y="98" width="40" height="94" rx="6" fill="' + a.armColor + '"/>' +
       '<rect x="54" y="98" width="92" height="94" rx="6" fill="' + torso + '"/>' +
       (a.hoodie ? '<rect x="76" y="154" width="48" height="30" rx="6" fill="#00873a"/><path d="M88 104v22M112 104v22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' : "") +
-      '<rect x="64" y="16" width="72" height="78" rx="20" fill="' + a.headColor + '"/>' +
-      faceSvgInner(a.face, 100, 50, 1) +
-      (a.glasses ? '<rect x="68" y="40" width="27" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/><rect x="105" y="40" width="27" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/><path d="M95 48h10" stroke="#191b1e" stroke-width="5"/>' : "") +
-      (a.hat ? '<path d="M60 34a40 30 0 0 1 80 0z" fill="#00c853"/><rect x="50" y="30" width="100" height="12" rx="6" fill="#00a344"/>' : "") +
+      '<path d="M58 54Q60 32 100 30Q140 32 142 54L139 88Q138 98 128 98L72 98Q62 98 61 88Z" fill="' + a.headColor + '"/>' +
+      faceSvgInner(a.face, 100, 54, 1) +
+      (a.glasses ? '<rect x="66" y="43" width="28" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/><rect x="106" y="43" width="28" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/><path d="M94 51h12" stroke="#191b1e" stroke-width="5"/>' : "") +
+      (a.hat ? '<path d="M60 38a40 30 0 0 1 80 0z" fill="#00c853"/><rect x="48" y="34" width="104" height="11" rx="5.5" fill="#00a344"/>' : "") +
       '</svg>';
   }
 
@@ -1747,8 +1760,8 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     AVATAR_FACES.forEach(function(f){
       var b = document.createElement("button");
       b.type = "button"; b.className = "face-btn"; b.setAttribute("data-face", f.id);
-      b.innerHTML = '<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="4" width="48" height="52" rx="14" fill="#f7d117"/>' +
-        faceSvgInner(f.id, 30, 26, 0.62) + '</svg><span>' + f.name + '</span>';
+      b.innerHTML = '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 26Q7 11 30 10Q53 11 54 26L52 44Q51 50 44 50L16 50Q9 50 8 44Z" fill="#f7d117"/>' +
+        faceSvgInner(f.id, 30, 27, 0.62) + '</svg><span>' + f.name + '</span>';
       b.addEventListener("click", function(){
         if (!avatarConfig) avatarConfig = defaultAvatar();
         avatarConfig.face = f.id;
@@ -1770,7 +1783,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     var set = function(id, fill){ var el = $(id); if (el) el.setAttribute("fill", fill); };
     set("fb-head", a.headColor); set("fb-armL", a.armColor); set("fb-armR", a.armColor);
     set("fb-torso", a.torsoColor); set("fb-legL", a.legColor); set("fb-legR", a.legColor);
-    var ff = $("fb-face"); if (ff) ff.innerHTML = faceSvgInner(a.face, 100, 50, 1);
+    var ff = $("fb-face"); if (ff) ff.innerHTML = faceSvgInner(a.face, 100, 54, 1);
     applyAvatar3D();
     var hint = $("avatarSaveHint");
     if (hint) hint.textContent = currentUser
@@ -1823,40 +1836,219 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     geo.center();
     return geo;
   }
-  function drawFaceTexture(THREE, face){
-    var c = document.createElement("canvas"); c.width = c.height = 512;
+  /* 圓柱體頭：直身圓柱，頂邊軟圓帶少少拱，底部輕微收窄（跟參考相） */
+  function cylinderHead(THREE){
+    var profile = [
+      [0.00, -0.520], [0.36, -0.520], [0.52, -0.505], [0.595, -0.450],
+      [0.622, -0.330], [0.642, -0.140], [0.650, 0.080], [0.650, 0.270],
+      [0.638, 0.390], [0.590, 0.480], [0.480, 0.532], [0.310, 0.558],
+      [0.00, 0.565]
+    ].map(function(p){ return new THREE.Vector2(p[0], p[1]); });
+    return new THREE.LatheGeometry(profile, 56);
+  }
+  /* 表情版式跟返 rig 原本笑臉貼圖：眼心 (135,175)/(377,175)、眼 60×140、笑弧 y324–425。
+     mode "decal" = 模型 Face 貼圖（512×512，flipY 跟 glTF）；
+     mode "patch" = 後備角色曲面貼片，橫向收窄令五官比例同模型一致。 */
+  function drawFaceTexture(THREE, face, mode){
+    var decal = mode === "decal";
+    var c = document.createElement("canvas");
+    c.width = 512; c.height = decal ? 512 : 416;
     var g = c.getContext("2d");
-    g.clearRect(0, 0, 512, 512);
+    g.clearRect(0, 0, c.width, c.height);
+    if (!decal) {
+      g.translate(256, 0); g.scale(0.70, 416 / 512); g.translate(-256, 0);
+    }
     g.fillStyle = "#191b1e"; g.strokeStyle = "#191b1e";
     g.lineCap = "round"; g.lineJoin = "round";
-    var eye = function(x){ g.beginPath(); g.ellipse(x, 205, 27, 46, 0, 0, Math.PI * 2); g.fill(); };
+    var eye = function(x){ g.beginPath(); g.ellipse(x, 175, 30, 70, 0, 0, Math.PI * 2); g.fill(); };
     if (face === "wink") {
-      eye(165);
-      g.lineWidth = 30; g.beginPath(); g.moveTo(300, 205);
-      g.quadraticCurveTo(350, 168, 400, 205); g.stroke();
-      g.lineWidth = 34; g.beginPath(); g.moveTo(168, 308);
-      g.quadraticCurveTo(258, 392, 356, 322); g.stroke();
+      eye(135);
+      g.lineWidth = 32; g.beginPath(); g.moveTo(322, 175);
+      g.quadraticCurveTo(377, 128, 432, 175); g.stroke();
+      g.lineWidth = 34; g.beginPath(); g.moveTo(132, 338);
+      g.quadraticCurveTo(262, 478, 392, 344); g.stroke();
     } else if (face === "cool") {
-      g.lineWidth = 34; g.beginPath(); g.moveTo(88, 168); g.lineTo(424, 168); g.stroke();
+      g.lineWidth = 30; g.beginPath(); g.moveTo(70, 148); g.lineTo(442, 148); g.stroke();
       g.beginPath();
-      if (g.roundRect) { g.roundRect(96, 176, 138, 92, 26); g.roundRect(278, 176, 138, 92, 26); }
-      else { g.rect(96, 176, 138, 92); g.rect(278, 176, 138, 92); }
+      if (g.roundRect) { g.roundRect(78, 140, 158, 108, 28); g.roundRect(276, 140, 158, 108, 28); }
+      else { g.rect(78, 140, 158, 108); g.rect(276, 140, 158, 108); }
       g.fill();
-      g.lineWidth = 34; g.beginPath(); g.moveTo(208, 338);
-      g.quadraticCurveTo(300, 374, 362, 318); g.stroke();
+      g.lineWidth = 34; g.beginPath(); g.moveTo(196, 362);
+      g.quadraticCurveTo(300, 406, 382, 338); g.stroke();
     } else if (face === "surprised") {
-      g.beginPath(); g.arc(165, 205, 38, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(347, 205, 38, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.ellipse(256, 338, 48, 62, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(135, 175, 44, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(377, 175, 44, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(256, 372, 54, 66, 0, 0, Math.PI * 2); g.fill();
     } else {
-      eye(165); eye(347);
-      g.lineWidth = 36; g.beginPath(); g.moveTo(160, 302);
-      g.quadraticCurveTo(256, 402, 352, 302); g.stroke();
+      eye(135); eye(377);
+      g.lineWidth = 34; g.beginPath(); g.moveTo(122, 332);
+      g.quadraticCurveTo(256, 478, 390, 332); g.stroke();
     }
     var tex = new THREE.CanvasTexture(c);
     tex.anisotropy = 4;
+    if (decal) { tex.flipY = false; tex.encoding = THREE.sRGBEncoding; }
     return tex;
   }
+  /* 裝備（帽／眼鏡／背包／衛衣）按頭同身嘅位置砌，模型同後備角色共用 */
+  function buildEquip(THREE, mat, cfg){
+    var part = function(geo, material, x, y, z, parent){
+      var m = new THREE.Mesh(geo, material);
+      m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+      parent.add(m); return m;
+    };
+    var hat = new THREE.Group(); hat.position.set(0, cfg.hatY, 0); cfg.head.add(hat);
+    var dome = new THREE.Mesh(new THREE.SphereGeometry(cfg.domeR, 28, 16, 0, Math.PI*2, 0, Math.PI/2), mat(0x00c853));
+    dome.scale.set(1, 0.68, 1); dome.castShadow = true; hat.add(dome);
+    var brim = new THREE.Mesh(new THREE.CylinderGeometry(cfg.brimR, cfg.brimR, 0.10, 40), mat(0x00a344));
+    brim.position.y = 0.01; brim.castShadow = true; hat.add(brim);
+
+    /* 眼鏡跟圓柱面彎：每邊鏡片轉向貼住頭，鏡腳沿頭側去後面 */
+    var glasses = new THREE.Group(); glasses.position.set(0, cfg.glassesY, 0); cfg.head.add(glasses);
+    var frameMat = mat(0x191b1e);
+    [-1, 1].forEach(function(side){
+      var lensGroup = new THREE.Group();
+      lensGroup.position.set(side * cfg.lensX, 0, cfg.lensZ);
+      lensGroup.rotation.y = side * cfg.lensRot;
+      glasses.add(lensGroup);
+      var lens = new THREE.Mesh(new THREE.PlaneGeometry(cfg.lensW, cfg.lensH),
+        new THREE.MeshBasicMaterial({ color: 0x7db8ff, transparent: true, opacity: 0.28, depthWrite: false }));
+      lens.position.set(0, 0, 0.01); lensGroup.add(lens);
+      [[0, cfg.lensH/2 + 0.02, cfg.lensW + 0.06, 0.07],
+       [0, -cfg.lensH/2 - 0.02, cfg.lensW + 0.06, 0.07],
+       [-cfg.lensW/2 - 0.015, 0, 0.07, cfg.lensH + 0.10],
+       [cfg.lensW/2 + 0.015, 0, 0.07, cfg.lensH + 0.10]].forEach(function(b){
+        var bar = new THREE.Mesh(new THREE.BoxGeometry(b[2], b[3], 0.06), frameMat);
+        bar.position.set(b[0], b[1], 0.02); lensGroup.add(bar);
+      });
+      var temple = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, cfg.templeDepth), frameMat);
+      temple.position.set(side * cfg.templeX, cfg.templeY, cfg.templeZ); glasses.add(temple);
+    });
+    var bridge = new THREE.Mesh(new THREE.BoxGeometry(cfg.bridgeW, 0.07, 0.06), frameMat);
+    bridge.position.set(0, 0.06, cfg.bridgeZ); glasses.add(bridge);
+
+    var backpack = new THREE.Group();
+    backpack.position.set(0, cfg.backpackY, -0.82); cfg.torso.add(backpack);
+    part(roundedBox(THREE, 1.45, 1.65, 0.62, 0.16), mat(0xffd21f), 0, 0, 0, backpack);
+    part(roundedBox(THREE, 0.92, 0.78, 0.18, 0.09), mat(0xe0ae00), 0, -0.28, -0.38, backpack);
+    [-0.58, 0.58].forEach(function(x){
+      var strap = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.55, 0.08), mat(0xe0ae00));
+      strap.position.set(x, cfg.strapY, 0.54); strap.castShadow = true; cfg.torso.add(strap);
+      backpack.userData["strap" + x] = strap;
+    });
+    var hoodieBits = new THREE.Group(); cfg.torso.add(hoodieBits);
+    part(roundedBox(THREE, 1.02, 0.62, 0.14, 0.08), mat(0x00873a), 0, cfg.pocketY, 0.54, hoodieBits);
+    [-0.24, 0.24].forEach(function(x){
+      var cord = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.52, 10), mat(0xffffff));
+      cord.position.set(x, cfg.cordY, 0.56); hoodieBits.add(cord);
+    });
+    return { hat: hat, glasses: glasses, backpack: backpack, hoodieBits: hoodieBits };
+  }
+
+  /* 後備角色：GLB 載入唔到先用（圓柱體頭 + 方塊身手腳） */
+  function buildProceduralAvatar(THREE, char, mat){
+    var mats = {
+      head: mat(0xf7d117), arm: mat(0xf7d117),
+      torso: mat(0x2e7cc4), leg: mat(0x4daf2e)
+    };
+    var part = function(geo, material, x, y, z, parent){
+      var m = new THREE.Mesh(geo, material);
+      m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+      (parent || char).add(m); return m;
+    };
+    var legGeo = roundedBox(THREE, 0.98, 2.0, 1.0, 0.10);
+    var legL = new THREE.Group(); legL.position.set(-0.51, 2.0, 0); char.add(legL);
+    var legR = new THREE.Group(); legR.position.set( 0.51, 2.0, 0); char.add(legR);
+    part(legGeo, mats.leg, 0, -1.0, 0, legL);
+    part(legGeo, mats.leg, 0, -1.0, 0, legR);
+    var torso = new THREE.Group(); torso.position.set(0, 2.0, 0); char.add(torso);
+    part(roundedBox(THREE, 2.0, 2.0, 1.0, 0.10), mats.torso, 0, 1.0, 0, torso);
+    var armGeo = roundedBox(THREE, 1.0, 2.0, 1.0, 0.10);
+    var armL = new THREE.Group(); armL.position.set(-1.52, 3.96, 0); char.add(armL);
+    var armR = new THREE.Group(); armR.position.set( 1.52, 3.96, 0); char.add(armR);
+    part(armGeo, mats.arm, 0, -0.96, 0, armL);
+    part(armGeo, mats.arm, 0, -0.96, 0, armR);
+    var headGroup = new THREE.Group(); headGroup.position.set(0, 4.46, 0); char.add(headGroup);
+    part(cylinderHead(THREE), mats.head, 0, 0, 0, headGroup);
+    var faceMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false });
+    var faceArc = 1.55;
+    var facePatch = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.664, 0.640, 0.82, 40, 1, true, -faceArc / 2, faceArc),
+      faceMat);
+    facePatch.position.set(0, 0.02, 0); headGroup.add(facePatch);
+    var equip = buildEquip(THREE, mat, {
+      head: headGroup, torso: torso,
+      hatY: 0.36, domeR: 0.67, brimR: 0.82,
+      glassesY: 0.10, lensX: 0.30, lensZ: 0.605, lensRot: 0.48,
+      lensW: 0.44, lensH: 0.35, templeX: 0.655, templeY: 0.13,
+      templeZ: 0.16, templeDepth: 0.78, bridgeW: 0.22, bridgeZ: 0.675,
+      backpackY: 1.05, strapY: 1.18, pocketY: 0.42, cordY: 1.62
+    });
+    return { armL: armL, armR: armR, legL: legL, legR: legR, headGroup: headGroup,
+      mats: mats, faceMat: faceMat, faceMode: "patch",
+      hat: equip.hat, glasses: equip.glasses,
+      backpack: equip.backpack, hoodieBits: equip.hoodieBits };
+  }
+
+  /* Ali 自己個 rig（Prisma3D Normal Blocky Rig 轉 GLB）：預設角色 */
+  var AVATAR_MODEL_URL = "https://cdn.jsdelivr.net/gh/mypassis/aliblox@main/avatar/normal-blocky-rig.glb";
+  var GLTF_LOADER_URL = "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js";
+  var gltfLoaderPromise = null;
+  function loadGltfLoader(){
+    if (window.THREE && window.THREE.GLTFLoader) return Promise.resolve();
+    if (!gltfLoaderPromise) {
+      gltfLoaderPromise = new Promise(function(resolve, reject){
+        var s = document.createElement("script");
+        s.src = GLTF_LOADER_URL;
+        s.onload = function(){
+          if (window.THREE && window.THREE.GLTFLoader) resolve();
+          else reject(new Error("GLTFLoader missing"));
+        };
+        s.onerror = function(){ reject(new Error("GLTFLoader blocked")); };
+        document.head.appendChild(s);
+      });
+    }
+    return gltfLoaderPromise;
+  }
+  function setupModelAvatar(THREE, model, char, mat){
+    /* GLTFLoader 會洗走節點名嘅點（L.Arm → LArm），對照時一齊洗 */
+    var nodes = {};
+    model.traverse(function(o){
+      if (o.name) nodes[o.name.replace(/[\s.\[\]:\/]/g, "")] = o;
+    });
+    var need = ["Head", "Torso", "LArm", "RArm", "LLeg", "RLeg", "Face"];
+    for (var i = 0; i < need.length; i++) if (!nodes[need[i]]) return null;
+    model.traverse(function(o){
+      if (o.isMesh) { o.castShadow = o.name !== "Face"; o.receiveShadow = true; }
+    });
+    /* 左右手／腳共用同一物料，換色一齊變 */
+    nodes.RArm.material = nodes.LArm.material;
+    nodes.RLeg.material = nodes.LLeg.material;
+    var mats = {
+      head: nodes.Head.material, arm: nodes.LArm.material,
+      torso: nodes.Torso.material, leg: nodes.LLeg.material
+    };
+    var faceMat = nodes.Face.material;
+    faceMat.transparent = true; faceMat.depthWrite = false;
+    /* 貼圖半徑同頭表面幾乎一樣，眼位會俾頭遮住；徑向推前 2.5% */
+    nodes.Face.scale.set(1.025, 1, 1.025);
+    model.position.x = -0.016;
+    char.add(model);
+    /* 裝備跟返模型節點：頭 pivot 喺頸（y=4.0）、身 pivot 喺腰（y=2.0） */
+    var equip = buildEquip(THREE, mat, {
+      head: nodes.Head, torso: nodes.Torso,
+      hatY: 0.92, domeR: 0.62, brimR: 0.74,
+      glassesY: 0.586, lensX: 0.17, lensZ: 0.60, lensRot: 0.29,
+      lensW: 0.32, lensH: 0.30, templeX: 0.605, templeY: 0.08,
+      templeZ: 0.0, templeDepth: 0.72, bridgeW: 0.12, bridgeZ: 0.625,
+      backpackY: 1.05, strapY: 1.18, pocketY: 0.42, cordY: 1.62
+    });
+    return { armL: nodes.LArm, armR: nodes.RArm,
+      legL: nodes.LLeg, legR: nodes.RLeg, headGroup: nodes.Head,
+      mats: mats, faceMat: faceMat, faceMode: "decal",
+      hat: equip.hat, glasses: equip.glasses,
+      backpack: equip.backpack, hoodieBits: equip.hoodieBits };
+  }
+
   function initAvatar3D(){
     if (three) { resizeAvatar3D(); return; }
     var stage = $("avatarStage"), mount = $("avatar3d");
@@ -1909,72 +2101,46 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
 
       var mat = function(color){ return new THREE.MeshStandardMaterial({
         color: color, roughness: 0.52, metalness: 0.02 }); };
-      var mats = {
-        head: mat(0xf7d117), arm: mat(0xf7d117),
-        torso: mat(0x1b7fc1), leg: mat(0x4db02f)
-      };
       var char = new THREE.Group(); scene.add(char);
-      var part = function(geo, material, x, y, z, parent){
-        var m = new THREE.Mesh(geo, material);
-        m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
-        (parent || char).add(m); return m;
-      };
-      /* 腳（貼埋）→ 身 → 手（同身同高）→ 頭（窄過身，圓角） */
-      part(roundedBox(THREE, 0.98, 2.0, 1.0, 0.10), mats.leg, -0.51, 1.0, 0);
-      part(roundedBox(THREE, 0.98, 2.0, 1.0, 0.10), mats.leg,  0.51, 1.0, 0);
-      part(roundedBox(THREE, 2.0, 2.0, 1.0, 0.10), mats.torso, 0, 3.0, 0);
-      var armGeo = roundedBox(THREE, 1.0, 2.0, 1.0, 0.10);
-      var armL = new THREE.Group(); armL.position.set(-1.52, 3.96, 0); char.add(armL);
-      var armR = new THREE.Group(); armR.position.set( 1.52, 3.96, 0); char.add(armR);
-      part(armGeo, mats.arm, 0, -0.96, 0, armL);
-      part(armGeo, mats.arm, 0, -0.96, 0, armR);
-      var headGroup = new THREE.Group(); headGroup.position.set(0, 4.62, 0); char.add(headGroup);
-      part(roundedBox(THREE, 1.28, 1.22, 1.18, 0.34), mats.head, 0, 0, 0, headGroup);
-      var faceMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false });
-      var facePlane = new THREE.Mesh(new THREE.PlaneGeometry(1.06, 1.06), faceMat);
-      facePlane.position.set(0, -0.02, 0.605); headGroup.add(facePlane);
-
-      /* 裝備 */
-      var hat = new THREE.Group(); hat.position.set(0, 0.52, 0); headGroup.add(hat);
-      var dome = new THREE.Mesh(new THREE.SphereGeometry(0.72, 28, 16, 0, Math.PI*2, 0, Math.PI/2), mat(0x00c853));
-      dome.scale.set(1, 0.72, 1); dome.castShadow = true; hat.add(dome);
-      var brim = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 0.10, 32), mat(0x00a344));
-      brim.position.y = 0.01; brim.castShadow = true; hat.add(brim);
-
-      var glasses = new THREE.Group(); glasses.position.set(0, 0.10, 0.64); headGroup.add(glasses);
-      var frameMat = mat(0x191b1e);
-      [-0.30, 0.30].forEach(function(x){
-        var lens = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.36),
-          new THREE.MeshBasicMaterial({ color: 0x7db8ff, transparent: true, opacity: 0.28, depthWrite: false }));
-        lens.position.set(x, 0, 0.01); glasses.add(lens);
-        [[0,0.20,0.52,0.07],[0,-0.20,0.52,0.07],[-0.245,0,0.07,0.46],[0.245,0,0.07,0.46]].forEach(function(b){
-          var bar = new THREE.Mesh(new THREE.BoxGeometry(b[2], b[3], 0.06), frameMat);
-          bar.position.set(x + b[0], b[1], 0.02); glasses.add(bar);
-        });
-      });
-      var bridge = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.07, 0.06), frameMat);
-      bridge.position.set(0, 0.06, 0.02); glasses.add(bridge);
-
-      var backpack = new THREE.Group(); backpack.position.set(0, 3.05, -0.82); char.add(backpack);
-      part(roundedBox(THREE, 1.45, 1.65, 0.62, 0.16), mat(0xffd21f), 0, 0, 0, backpack);
-      part(roundedBox(THREE, 0.92, 0.78, 0.18, 0.09), mat(0xe0ae00), 0, -0.28, -0.38, backpack);
-      [-0.58, 0.58].forEach(function(x){
-        var strap = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.55, 0.08), mat(0xe0ae00));
-        strap.position.set(x, 3.18, 0.54); strap.castShadow = true; char.add(strap);
-        backpack.userData["strap" + x] = strap;
-      });
-      var hoodieBits = new THREE.Group(); char.add(hoodieBits);
-      part(roundedBox(THREE, 1.02, 0.62, 0.14, 0.08), mat(0x00873a), 0, 2.42, 0.54, hoodieBits);
-      [-0.24, 0.24].forEach(function(x){
-        var cord = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.52, 10), mat(0xffffff));
-        cord.position.set(x, 3.62, 0.56); hoodieBits.add(cord);
-      });
-
       three = { renderer: renderer, scene: scene, camera: camera, char: char,
-        armL: armL, armR: armR, headGroup: headGroup, mats: mats,
-        faceMat: faceMat, hat: hat, glasses: glasses, backpack: backpack,
-        hoodieBits: hoodieBits, rotY: -0.32, tilt: 0.04, camDist: camDist,
+        armL: null, armR: null, legL: null, legR: null, headGroup: null,
+        mats: null, faceMat: null, faceMode: null,
+        hat: null, glasses: null, backpack: null, hoodieBits: null,
+        rotY: -0.32, tilt: 0.04, camDist: camDist,
         dragging: false, lastInteract: 0, faceShown: null };
+
+      /* 開「我」頁先載入 Ali 個 rig；載入唔到就用後備角色，唔會白畫面 */
+      var loadingEl = $("avatarLoading");
+      loadingEl.hidden = false;
+      var finishAvatar = function(parts, isFallback){
+        loadingEl.hidden = true;
+        if (!parts) return;
+        three.armL = parts.armL; three.armR = parts.armR;
+        three.legL = parts.legL; three.legR = parts.legR;
+        three.headGroup = parts.headGroup; three.mats = parts.mats;
+        three.faceMat = parts.faceMat; three.faceMode = parts.faceMode;
+        three.faceShown = null;
+        three.hat = parts.hat; three.glasses = parts.glasses;
+        three.backpack = parts.backpack; three.hoodieBits = parts.hoodieBits;
+        if (isFallback) {
+          var notice = $("avatar3dNotice");
+          notice.textContent = "載入唔到角色模型，學校網絡可能封咗。顯示緊後備角色，功能照用得。";
+          notice.hidden = false;
+        }
+        applyAvatar3D();
+      };
+      loadGltfLoader().then(function(){
+        new THREE.GLTFLoader().load(AVATAR_MODEL_URL, function(gltf){
+          var parts = null;
+          try { parts = setupModelAvatar(THREE, gltf.scene, char, mat); } catch (err) { parts = null; }
+          if (parts) finishAvatar(parts, false);
+          else finishAvatar(buildProceduralAvatar(THREE, char, mat), true);
+        }, undefined, function(){
+          finishAvatar(buildProceduralAvatar(THREE, char, mat), true);
+        });
+      }).catch(function(){
+        finishAvatar(buildProceduralAvatar(THREE, char, mat), true);
+      });
 
       /* 拖動旋轉 + 雙指縮放 */
       var pointers = {}, pinchDist = 0;
@@ -2034,9 +2200,13 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
         three.char.rotation.x = three.tilt * 0.35;
         var bob = reducedMotion.matches ? 0 : Math.sin(t * 1.9) * 0.055;
         three.char.position.y = bob;
-        var sway = reducedMotion.matches ? 0 : Math.sin(t * 1.9) * 0.055;
-        three.armL.rotation.x = sway; three.armR.rotation.x = -sway;
-        three.headGroup.rotation.y = reducedMotion.matches ? 0 : Math.sin(t * 0.7) * 0.05;
+        var sway = reducedMotion.matches ? 0 : Math.sin(t * 1.9) * 0.06;
+        if (three.armL) {
+          three.armL.rotation.x = sway; three.armR.rotation.x = -sway;
+          three.legL.rotation.x = -sway * 0.75; three.legR.rotation.x = sway * 0.75;
+        }
+        if (three.headGroup)
+          three.headGroup.rotation.y = reducedMotion.matches ? 0 : Math.sin(t * 0.7) * 0.05;
         three.camera.position.set(0, 3.1 + three.tilt * 2.2, three.camDist);
         three.camera.lookAt(0, 2.62, 0);
         three.renderer.render(three.scene, three.camera);
@@ -2058,7 +2228,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     three.camera.updateProjectionMatrix();
   }
   function applyAvatar3D(){
-    if (!three) return;
+    if (!three || !three.mats) return;
     var a = normalizeAvatar(avatarConfig);
     three.mats.head.color.set(a.headColor);
     three.mats.arm.color.set(a.armColor);
@@ -2066,7 +2236,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     three.mats.leg.color.set(a.legColor);
     if (three.faceShown !== a.face) {
       if (three.faceMat.map) three.faceMat.map.dispose();
-      three.faceMat.map = drawFaceTexture(window.THREE, a.face);
+      three.faceMat.map = drawFaceTexture(window.THREE, a.face, three.faceMode);
       three.faceMat.needsUpdate = true;
       three.faceShown = a.face;
     }
