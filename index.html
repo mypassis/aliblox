@@ -634,6 +634,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
         <button class="auth-link" type="button" data-soon="隱私權">隱私權</button>
       </div>
       <button class="auth-link auth-preview" type="button" id="previewHub">先睇下 AliBlox</button>
+      <div class="auth-error" id="firebaseNotice" role="alert" style="margin-top:18px;text-align:left"></div>
     </div>
 
     <form class="auth-view auth-card" id="signupForm" hidden novalidate>
@@ -691,7 +692,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       <span>聊天</span>
     </button>
     <button class="rail-tab" type="button" data-tab="avatar">
-      <span class="rail-avatar" aria-hidden="true">A</span>
+      <span class="rail-avatar" id="railAvatar" aria-hidden="true">A</span>
       <span>我</span>
     </button>
     <button class="rail-tab" type="button" data-tab="more">
@@ -712,11 +713,11 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       <div class="top-actions">
         <button class="money-btn" id="moneyBtn" type="button" aria-label="Ali 幣餘額">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.2"/></svg>
-          <span>0</span>
+          <span id="coinBalance">0</span>
         </button>
         <button class="icon-btn" id="bellBtn" type="button" aria-label="通知">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16H6c1.2-1.6 2-3 2-6a4 4 0 0 1 8 0c0 3 .8 4.4 2 6zM10 19a2.2 2.2 0 0 0 4 0"/></svg>
-          <span class="badge-dot" aria-hidden="true"></span>
+          <span class="badge-dot" id="bellBadge" aria-hidden="true" hidden></span>
         </button>
       </div>
     </header>
@@ -725,17 +726,12 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       <!-- ===== 首頁 ===== -->
       <section class="page active" id="page-home" aria-label="首頁">
         <div class="sec-head"><h2>好友</h2><span class="chev" aria-hidden="true">›</span></div>
-        <div class="friends-row">
+        <div class="friends-row" id="friendsRow">
           <button class="friend" type="button" id="addFriendBtn">
             <span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c0-3.3 2.7-5.5 6-5.5 1.4 0 2.7.4 3.7 1.2M18 15v6M15 18h6"/></svg></span>
             <span class="fname">新增好友</span>
           </button>
-          <button class="friend preview" type="button" id="previewProfileBtn">
-            <span class="face">預<span class="online" aria-hidden="true"></span></span>
-            <span class="fname">預覽個人檔案</span>
-            <span class="fstatus">示範版面</span>
-          </button>
-          <p class="friends-hint">未有好友，撳「新增好友」搜尋用戶名。</p>
+          <p class="friends-hint" id="friendsHint">未有好友，撳「新增好友」搜尋用戶名。</p>
         </div>
 
         <!-- Continue section is added by JS only after a game has been played -->
@@ -803,7 +799,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
           <aside class="preview-panel" aria-label="角色預覽">
             <div class="balance">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.2"/></svg>
-              <span>0</span>
+              <span id="previewCoins">0</span>
             </div>
             <svg class="char-svg" viewBox="0 0 200 260" role="img" aria-label="你嘅方塊角色">
               <g id="eq-backpack" hidden>
@@ -838,8 +834,8 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
                 <rect x="48" y="26" width="104" height="12" rx="6" fill="#00a344"/>
               </g>
             </svg>
-            <div class="pname2">Ali</div>
-            <div class="puname">@ali</div>
+            <div class="pname2" id="myDisplayName">Ali</div>
+            <div class="puname" id="myUsername">@ali</div>
             <div class="wearing" id="wearingLine">未裝備任何物品，去「擁有」度裝備啦。</div>
           </aside>
         </div>
@@ -871,6 +867,9 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
 (function(){
   "use strict";
@@ -890,7 +889,87 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     });
   }
 
-  /* ---------- auth gate (UI only until AliBlox Firebase is connected) ---------- */
+  /* ---------- Firebase (AliBlox 共用一個 project) ---------- */
+  var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCzoDb-UqtqlfI--W5AMsPPj7ISd9GVPjQ",
+    authDomain: "aliblox-af7b3.firebaseapp.com",
+    projectId: "aliblox-af7b3",
+    storageBucket: "aliblox-af7b3.firebasestorage.app",
+    messagingSenderId: "682447069473",
+    appId: "1:682447069473:web:25d7d351c1e8a7b9c49e60",
+    databaseURL: "https://aliblox-af7b3-default-rtdb.asia-southeast1.firebasedatabase.app"
+  };
+  var fbAuth = null, fbDb = null, firebaseReady = false;
+  var currentUser = null, currentProfile = null, isPreview = false;
+  var authBusy = false, suppressAutoEnter = false;
+  var friendsData = {}, friendProfiles = {}, friendRequests = {};
+  var friendsRef = null, requestsRef = null, presenceRef = null;
+  var friendProfileRefs = {};
+
+  function firebaseBlockedNotice(){
+    var n = $("firebaseNotice");
+    n.textContent = "載入唔到 Firebase，學校網絡可能封咗。可以撳「先睇下 AliBlox」睇住版面先。";
+    n.classList.add("show");
+  }
+  try {
+    if (window.firebase && window.firebase.initializeApp) {
+      if (!window.firebase.apps.length) window.firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = window.firebase.auth();
+      fbDb = window.firebase.database();
+      firebaseReady = true;
+    } else {
+      firebaseBlockedNotice();
+    }
+  } catch (e) {
+    firebaseReady = false;
+    firebaseBlockedNotice();
+  }
+
+  function withTimeout(promise, ms){
+    return Promise.race([
+      promise,
+      new Promise(function(_, reject){
+        setTimeout(function(){ reject(new Error("db-timeout")); }, ms || 9000);
+      })
+    ]);
+  }
+  function dbGet(path){
+    return withTimeout(fbDb.ref(path).once("value")).then(function(snap){ return snap.val(); });
+  }
+  function dbSet(path, value){
+    return withTimeout(fbDb.ref(path).set(value));
+  }
+  function escapeHtml(str){
+    return String(str == null ? "" : str).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function usernameToEmail(username){
+    return username.toLowerCase() + "@aliblox.app";
+  }
+  function validUsername(username){
+    return /^[A-Za-z0-9_]{3,20}$/.test(username);
+  }
+  function mapAuthError(e){
+    var code = (e && e.code) || "";
+    if (code === "auth/email-already-in-use") return "呢個用戶名已經有人用，諗過第二個啦。";
+    if (code === "auth/invalid-credential" || code === "auth/user-not-found" ||
+        code === "auth/wrong-password" || code === "auth/invalid-email")
+      return "用戶名或者密碼唔啱，check 清楚再試。";
+    if (code === "auth/weak-password") return "密碼太短啦，最少要 6 個字。";
+    if (code === "auth/network-request-failed")
+      return "網絡連接唔到 Firebase，學校網絡可能封咗，遲啲再試。";
+    if (code === "auth/operation-not-allowed")
+      return "登入功能未開通：要喺 Firebase Console 開 Email/Password 登入先得。";
+    if (code === "auth/too-many-requests") return "試咗太多次啦，等一陣再試。";
+    if (e && e.message === "db-timeout")
+      return "資料庫未準備好或者連接唔到，遲啲再試。";
+    if (code === "PERMISSION_DENIED")
+      return "資料庫唔俾咁做，可能係 Realtime Database 未開或者規則未貼好。";
+    return "出咗問題，請再試一次。" + (code ? "（" + code + "）" : "");
+  }
+
+  /* ---------- auth gate ---------- */
   var authGate = $("authGate"), hub = $("hub");
   var authHome = $("authHome"), signupForm = $("signupForm"), signinForm = $("signinForm");
   function showAuthView(view){
@@ -912,13 +991,38 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
   function screenIn(el){
     el.classList.remove("screen-in"); void el.offsetWidth; el.classList.add("screen-in");
   }
-  $("previewHub").addEventListener("click", function(){
+  function enterHub(preview){
+    isPreview = !!preview;
     authGate.hidden = true; hub.hidden = false; window.scrollTo(0,0);
     screenIn(hub); requestAnimationFrame(moveRailIndicator);
-  });
-  $("logoutBtn").addEventListener("click", function(){
+    renderFriends();
+  }
+  function backToGate(){
     hub.hidden = true; authGate.hidden = false; showAuthView("home"); window.scrollTo(0,0);
     screenIn(authGate);
+  }
+  $("previewHub").addEventListener("click", function(){ enterHub(true); });
+  $("logoutBtn").addEventListener("click", function(){
+    if (currentUser && firebaseReady) {
+      var uid = currentUser.uid;
+      /* 先寫 online=false（等埋佢完成），先至取消 onDisconnect 同 sign out */
+      withTimeout(dbSet("aliblox/users/" + uid + "/online", false), 2500)
+        .catch(function(){})
+        .then(function(){
+          stopUserListeners();
+          return fbAuth.signOut().catch(function(){});
+        })
+        .then(function(){
+          currentUser = null; currentProfile = null;
+          friendsData = {}; friendProfiles = {}; friendRequests = {};
+          updateBellBadge();
+          isPreview = false;
+          backToGate();
+        });
+      return;
+    }
+    isPreview = false;
+    backToGate();
   });
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function authFail(err, notice, inputs, msg, bad){
@@ -932,59 +1036,310 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     inputs.forEach(function(i){ i.classList.toggle("invalid", i === bad); });
     if (bad) bad.focus();
   }
-  function authPending(err, notice, inputs, passInputs){
-    err.classList.remove("show");
-    inputs.forEach(function(i){ i.classList.remove("invalid"); });
-    passInputs.forEach(function(i){ i.value = ""; });
-    var form = notice.closest ? notice.closest("form") : null;
-    var btn = form ? form.querySelector('button[type="submit"]') : null;
-    function showNotice(){
-      notice.textContent = "帳戶系統整緊，Firebase 連接好就可以正式註冊。";
-      notice.classList.remove("show"); void notice.offsetWidth; notice.classList.add("show");
+
+  /* loading -> check morph wrapping the real async auth call */
+  function runAuth(form, err, notice, inputs, passInputs, work){
+    if (authBusy) return;
+    if (!firebaseReady) {
+      authFail(err, notice, inputs,
+        "載入唔到 Firebase，學校網絡可能封咗。可以撳返回，再「先睇下 AliBlox」。", null);
+      return;
     }
-    if (!btn || btn.disabled || reducedMotion.matches){ showNotice(); return; }
-    var original = btn.innerHTML;
+    authBusy = true; suppressAutoEnter = true;
+    err.classList.remove("show"); notice.classList.remove("show");
+    inputs.forEach(function(i){ i.classList.remove("invalid"); });
+    var btn = form.querySelector('button[type="submit"]');
     var back = form.querySelector("[data-auth-back]");
+    var original = btn.innerHTML;
     btn.disabled = true;
     if (back) back.disabled = true;
     btn.setAttribute("aria-busy", "true");
     btn.classList.add("is-loading");
     btn.innerHTML = '<span class="btn-loading"><span class="px-dot"></span><span class="px-dot"></span>' +
       '<span class="px-dot"></span><span>載入緊</span></span>';
-    setTimeout(function(){
+    function restore(){
+      btn.innerHTML = original;
+      btn.classList.remove("is-loading", "is-done");
+      btn.removeAttribute("aria-busy");
+      btn.disabled = false;
+      if (back) back.disabled = false;
+      authBusy = false; suppressAutoEnter = false;
+    }
+    work().then(function(){
+      passInputs.forEach(function(i){ i.value = ""; });
       btn.classList.remove("is-loading");
       btn.classList.add("is-done");
       btn.innerHTML = '<span class="btn-check" aria-hidden="true">✓</span>';
       setTimeout(function(){
-        btn.innerHTML = original;
-        btn.classList.remove("is-done");
-        btn.removeAttribute("aria-busy");
-        btn.disabled = false;
-        if (back) back.disabled = false;
-        showNotice();
-      }, 680);
-    }, 980);
+        restore();
+        enterHub(false);
+      }, reducedMotion.matches ? 60 : 620);
+    }).catch(function(e){
+      restore();
+      passInputs.forEach(function(i){ i.value = ""; });
+      authFail(err, notice, inputs, (e && e.friendly) || mapAuthError(e), null);
+    });
   }
+
+  function defaultProfile(username){
+    return { username: username, displayName: username, bio: "", coins: 0,
+             createdAt: Date.now(), online: true, playing: null };
+  }
+  function updateProfileUI(){
+    if (!currentProfile) return;
+    var name = currentProfile.displayName || currentProfile.username || "Ali";
+    var coins = currentProfile.coins || 0;
+    $("coinBalance").textContent = coins;
+    $("previewCoins").textContent = coins;
+    $("myDisplayName").textContent = name;
+    $("myUsername").textContent = "@" + (currentProfile.username || "");
+    $("railAvatar").textContent = name.charAt(0).toUpperCase();
+  }
+  function setupPresence(uid){
+    if (!fbDb) return;
+    presenceRef = fbDb.ref("aliblox/users/" + uid + "/online");
+    try {
+      presenceRef.onDisconnect().set(false);
+      presenceRef.set(true).catch(function(){});
+    } catch (e) { /* DB 未準備好都唔好 crash */ }
+  }
+  function stopUserListeners(){
+    if (friendsRef) { friendsRef.off(); friendsRef = null; }
+    if (requestsRef) { requestsRef.off(); requestsRef = null; }
+    Object.keys(friendProfileRefs).forEach(function(uid){ friendProfileRefs[uid].off(); });
+    friendProfileRefs = {};
+    if (presenceRef) { try { presenceRef.onDisconnect().cancel(); } catch (e) {} presenceRef = null; }
+  }
+  function startUserListeners(uid){
+    stopUserListeners();
+    friendsRef = fbDb.ref("aliblox/friends/" + uid);
+    friendsRef.on("value", function(snap){
+      friendsData = snap.val() || {};
+      syncFriendProfileListeners();
+      renderFriends();
+    }, function(){ /* 規則未貼好就靜靜地顯示空狀態 */ });
+    requestsRef = fbDb.ref("aliblox/friendRequests/" + uid);
+    requestsRef.on("value", function(snap){
+      friendRequests = snap.val() || {};
+      updateBellBadge();
+    }, function(){});
+  }
+  function syncFriendProfileListeners(){
+    Object.keys(friendsData).forEach(function(fuid){
+      if (friendProfileRefs[fuid]) return;
+      var ref = fbDb.ref("aliblox/users/" + fuid);
+      friendProfileRefs[fuid] = ref;
+      ref.on("value", function(snap){
+        var p = snap.val();
+        if (p) friendProfiles[fuid] = p;
+        renderFriends();
+      }, function(){});
+    });
+    Object.keys(friendProfileRefs).forEach(function(fuid){
+      if (!friendsData[fuid]) {
+        friendProfileRefs[fuid].off();
+        delete friendProfileRefs[fuid];
+        delete friendProfiles[fuid];
+      }
+    });
+  }
+  function loadOrCreateProfile(user, fallbackUsername){
+    return dbGet("aliblox/users/" + user.uid).then(function(p){
+      if (p && p.username) return p;
+      var username = fallbackUsername ||
+        (user.email ? user.email.split("@")[0] : "player");
+      var profile = defaultProfile(username);
+      return dbSet("aliblox/users/" + user.uid, profile)
+        .then(function(){ return profile; })
+        .catch(function(){ return profile; });
+    }).catch(function(){
+      var username = fallbackUsername ||
+        (user.email ? user.email.split("@")[0] : "player");
+      return defaultProfile(username);
+    });
+  }
+  function afterLogin(user, fallbackUsername){
+    currentUser = user;
+    return loadOrCreateProfile(user, fallbackUsername).then(function(profile){
+      currentProfile = profile;
+      updateProfileUI();
+      setupPresence(user.uid);
+      startUserListeners(user.uid);
+      renderFriends();
+    });
+  }
+
   signupForm.addEventListener("submit", function(e){
     e.preventDefault();
     var name = $("signupName"), pass = $("signupPass"), pass2 = $("signupPass2");
     var err = $("signupError"), notice = $("signupNotice"), inputs = [name, pass, pass2];
-    if (!name.value.trim()) return authFail(err, notice, inputs, "用戶名唔可以係空㗎，填返先啦。", name);
+    var username = name.value.trim();
+    if (!username) return authFail(err, notice, inputs, "用戶名唔可以係空㗎，填返先啦。", name);
+    if (!validUsername(username))
+      return authFail(err, notice, inputs, "用戶名要 3–20 個字，只可以用英文、數字同底線 _。", name);
     if (!pass.value) return authFail(err, notice, inputs, "密碼唔可以係空㗎，填返先啦。", pass);
     if (pass.value.length < 6) return authFail(err, notice, inputs, "密碼太短啦，最少要 6 個字。", pass);
     if (!pass2.value) return authFail(err, notice, inputs, "要再打多次密碼確認㗎。", pass2);
     if (pass.value !== pass2.value) return authFail(err, notice, inputs, "兩次打嘅密碼唔一樣，check 清楚再試。", pass2);
-    authPending(err, notice, inputs, [pass, pass2]);
+    var password = pass.value;
+    runAuth(signupForm, err, notice, inputs, [pass, pass2], function(){
+      var lower = username.toLowerCase();
+      /* 先 check 用戶名有冇人用；未登入讀唔到就跳過，靠 email 唯一性把關 */
+      return dbGet("aliblox/usernames/" + lower).catch(function(){ return null; })
+        .then(function(existing){
+          if (existing) {
+            var taken = new Error("taken");
+            taken.friendly = "呢個用戶名已經有人用，諗過第二個啦。";
+            throw taken;
+          }
+          return fbAuth.createUserWithEmailAndPassword(usernameToEmail(username), password);
+        })
+        .then(function(cred){
+          var user = cred.user;
+          var profile = defaultProfile(username);
+          /* claim 用戶名 + 建立 profile；資料庫未準備好都入到 hub，唔 crash */
+          return dbSet("aliblox/usernames/" + lower, user.uid)
+            .catch(function(){})
+            .then(function(){ return dbSet("aliblox/users/" + user.uid, profile).catch(function(){}); })
+            .then(function(){
+              currentUser = user;
+              currentProfile = profile;
+              updateProfileUI();
+              setupPresence(user.uid);
+              startUserListeners(user.uid);
+            });
+        });
+    });
   });
   signinForm.addEventListener("submit", function(e){
     e.preventDefault();
     var name = $("signinName"), pass = $("signinPass");
     var err = $("signinError"), notice = $("signinNotice"), inputs = [name, pass];
-    if (!name.value.trim()) return authFail(err, notice, inputs, "用戶名唔可以係空㗎，填返先啦。", name);
+    var username = name.value.trim();
+    if (!username) return authFail(err, notice, inputs, "用戶名唔可以係空㗎，填返先啦。", name);
+    if (!validUsername(username))
+      return authFail(err, notice, inputs, "用戶名要 3–20 個字，只可以用英文、數字同底線 _。", name);
     if (!pass.value) return authFail(err, notice, inputs, "密碼唔可以係空㗎，填返先啦。", pass);
     if (pass.value.length < 6) return authFail(err, notice, inputs, "密碼太短啦，最少要 6 個字。", pass);
-    authPending(err, notice, inputs, [pass]);
+    var password = pass.value;
+    runAuth(signinForm, err, notice, inputs, [pass], function(){
+      return fbAuth.signInWithEmailAndPassword(usernameToEmail(username), password)
+        .then(function(cred){ return afterLogin(cred.user, username); });
+    });
   });
+
+  /* session persistence: 登入咗就直接入 hub */
+  if (firebaseReady) {
+    fbAuth.onAuthStateChanged(function(user){
+      if (user) {
+        if (suppressAutoEnter) { currentUser = user; return; }
+        if (currentUser && currentUser.uid === user.uid && !hub.hidden) return;
+        afterLogin(user).then(function(){ enterHub(false); });
+      } else if (!isPreview && !hub.hidden && !authBusy) {
+        currentUser = null; currentProfile = null;
+        backToGate();
+      }
+    });
+  }
+
+  /* ---------- friends (real, from Firebase) ---------- */
+  function friendStatusText(p){
+    if (!p) return "";
+    if (p.playing) return "玩緊 " + p.playing;
+    return p.online ? "在線" : "離線";
+  }
+  function renderFriends(){
+    var row = $("friendsRow");
+    if (!row) return;
+    var uids = Object.keys(friendsData || {});
+    var html = '<button class="friend" type="button" id="addFriendBtn">' +
+      '<span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/>' +
+      '<path d="M4 20c0-3.3 2.7-5.5 6-5.5 1.4 0 2.7.4 3.7 1.2M18 15v6M15 18h6"/></svg></span>' +
+      '<span class="fname">新增好友</span></button>';
+    uids.forEach(function(fuid, i){
+      var p = friendProfiles[fuid] || {};
+      var display = p.displayName || p.username || "玩家";
+      html += '<button class="friend" type="button" data-friend-uid="' + escapeHtml(fuid) +
+        '" style="--i:' + (i + 1) + '">' +
+        '<span class="face">' + escapeHtml(display.charAt(0).toUpperCase()) +
+        (p.online || p.playing ? '<span class="online" aria-hidden="true"></span>' : '') + '</span>' +
+        '<span class="fname">' + escapeHtml(display) + '</span>' +
+        '<span class="fstatus">' + escapeHtml(friendStatusText(p)) + '</span></button>';
+    });
+    if (!uids.length) {
+      html += '<p class="friends-hint" id="friendsHint">' +
+        (currentUser ? "未有好友，撳「新增好友」搜尋用戶名。" :
+                       "登入之後就可以加好友，撳「新增好友」試下。") + '</p>';
+    }
+    row.innerHTML = html;
+  }
+  function updateBellBadge(){
+    var badge = $("bellBadge");
+    if (badge) badge.hidden = !Object.keys(friendRequests || {}).length;
+  }
+  function requireLogin(actionText){
+    openSheet("要登入先得",
+      '<div class="empty-box"><span class="big">未登入</span>' +
+      escapeHtml(actionText || "呢個功能") + '要登入 AliBlox 帳戶先用得。</div>' +
+      '<div class="profile-actions"><button type="button" class="btn-green" id="goLoginBtn">去登入</button></div>');
+    $("goLoginBtn").addEventListener("click", function(){
+      closeSheet(); backToGate();
+    });
+  }
+  function profileSheetHtml(p){
+    var display = p.displayName || p.username || "玩家";
+    return '<div class="profile-top">' +
+      '<svg class="char-svg" viewBox="0 0 200 260" role="img" aria-label="角色">' +
+        '<rect x="58" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>' +
+        '<rect x="106" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>' +
+        '<rect x="54" y="242" width="44" height="12" rx="4" fill="#141619"/>' +
+        '<rect x="102" y="242" width="44" height="12" rx="4" fill="#141619"/>' +
+        '<rect x="22" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>' +
+        '<rect x="150" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>' +
+        '<rect x="52" y="98" width="96" height="96" rx="8" fill="#00a344"/>' +
+        '<rect x="62" y="14" width="76" height="76" rx="12" fill="#f2c14e"/>' +
+        '<circle cx="86" cy="48" r="5" fill="#191b1e"/><circle cx="114" cy="48" r="5" fill="#191b1e"/>' +
+        '<path d="M84 66q16 12 32 0" stroke="#191b1e" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '</svg>' +
+      '<div class="profile-name">' + escapeHtml(display) + '</div>' +
+      '<div class="profile-uname">@' + escapeHtml(p.username || "") + '</div>' +
+      '<p class="profile-bio">' + escapeHtml(p.bio || "未有簡介") + '</p>' +
+      '<div class="profile-status">' +
+        ((p.online || p.playing) ? '<span class="dot" aria-hidden="true"></span>' : '') +
+        '<span>' + escapeHtml(friendStatusText(p)) + '</span></div>' +
+    '</div>';
+  }
+  function openFriendProfile(fuid){
+    var p = friendProfiles[fuid];
+    function show(profile){
+      openSheet("個人檔案",
+        profileSheetHtml(profile) +
+        '<div class="profile-actions">' +
+          '<button type="button" class="btn-green" id="joinGameBtn"' +
+            (profile.playing ? "" : " disabled") + '>加入遊戲</button>' +
+          '<button type="button" class="btn-white" id="unfriendBtn">解除好友</button>' +
+        '</div>');
+      $("joinGameBtn").addEventListener("click", function(){
+        showToast("遊戲整緊，敬請期待。");
+      });
+      $("unfriendBtn").addEventListener("click", function(){
+        var myUid = currentUser.uid;
+        Promise.all([
+          dbSet("aliblox/friends/" + myUid + "/" + fuid, null),
+          dbSet("aliblox/friends/" + fuid + "/" + myUid, null)
+        ]).then(function(){
+          closeSheet();
+          showToast("已解除好友");
+        }).catch(function(e){ showToast(mapAuthError(e)); });
+      });
+    }
+    if (p) { show(p); return; }
+    dbGet("aliblox/users/" + fuid).then(function(profile){
+      if (profile) { friendProfiles[fuid] = profile; show(profile); }
+      else showToast("搵唔到呢位玩家。");
+    }).catch(function(e){ showToast(mapAuthError(e)); });
+  }
+
 
   /* ---------- tabs ---------- */
   var TITLES = { home:"", charts:"圖表", chat:"聊天", avatar:"我", more:"更多" };
@@ -1042,7 +1397,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     el.addEventListener("animationend", function h(){ el.classList.remove(cls); el.removeEventListener("animationend", h); });
   }
   $("moneyBtn").addEventListener("click", function(){
-    retrigger($("moneyBtn"), "spin"); showToast("Ali 幣餘額：0");
+    retrigger($("moneyBtn"), "spin"); showToast("Ali 幣餘額：" + ((currentProfile && currentProfile.coins) || 0));
   });
 
   /* ---------- sheet panels ---------- */
@@ -1061,72 +1416,113 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
 
   $("bellBtn").addEventListener("click", function(){
     retrigger($("bellBtn"), "wiggle");
-    openSheet("通知", '<div class="empty-box"><span class="big">暫時冇通知</span>有新消息會喺呢度出現。</div>');
+    if (!currentUser) { requireLogin("通知"); return; }
+    var uids = Object.keys(friendRequests || {});
+    if (!uids.length) {
+      openSheet("通知", '<div class="empty-box"><span class="big">暫時冇通知</span>有人加你做好友會喺呢度出現。</div>');
+      return;
+    }
+    var html = uids.map(function(suid){
+      var r = friendRequests[suid] || {};
+      var display = r.displayName || r.username || "玩家";
+      return '<div class="chat-row" style="cursor:default">' +
+        '<span class="cicon">' + escapeHtml(display.charAt(0).toUpperCase()) + '</span>' +
+        '<span style="flex:1;min-width:0"><span class="ctitle">' + escapeHtml(display) + '</span>' +
+        '<div class="csub">@' + escapeHtml(r.username || "") + ' 想加你做好友</div></span>' +
+        '<button type="button" class="btn-green" data-accept="' + escapeHtml(suid) +
+          '" style="min-height:44px;padding:0 16px;border:0;border-radius:9px;font-weight:800">接受</button>' +
+        '<button type="button" class="btn-ghost" data-reject="' + escapeHtml(suid) +
+          '" style="min-height:44px;padding:0 16px;border-radius:9px;font-weight:800">拒絕</button>' +
+      '</div>';
+    }).join("");
+    openSheet("通知", html);
+    Array.prototype.forEach.call(sheetBody.querySelectorAll("[data-accept]"), function(b){
+      b.addEventListener("click", function(){
+        var suid = b.getAttribute("data-accept"), myUid = currentUser.uid;
+        b.disabled = true;
+        Promise.all([
+          dbSet("aliblox/friends/" + myUid + "/" + suid, true),
+          dbSet("aliblox/friends/" + suid + "/" + myUid, true)
+        ]).then(function(){
+          return dbSet("aliblox/friendRequests/" + myUid + "/" + suid, null);
+        }).then(function(){
+          closeSheet(); showToast("已加好友");
+        }).catch(function(e){ b.disabled = false; showToast(mapAuthError(e)); });
+      });
+    });
+    Array.prototype.forEach.call(sheetBody.querySelectorAll("[data-reject]"), function(b){
+      b.addEventListener("click", function(){
+        var suid = b.getAttribute("data-reject"), myUid = currentUser.uid;
+        b.disabled = true;
+        dbSet("aliblox/friendRequests/" + myUid + "/" + suid, null)
+          .then(function(){ closeSheet(); showToast("已拒絕好友邀請"); })
+          .catch(function(e){ b.disabled = false; showToast(mapAuthError(e)); });
+      });
+    });
   });
 
-  $("addFriendBtn").addEventListener("click", function(){
+  function openAddFriend(){
+    if (!currentUser) { requireLogin("加好友"); return; }
     openSheet("新增好友",
       '<p>打朋友嘅用戶名搜尋，就可以加佢做好友。</p>' +
       '<form class="row" id="addFriendForm"><input id="addFriendInput" type="text" maxlength="20" placeholder="用戶名" aria-label="用戶名" autocomplete="off">' +
       '<button class="btn btn-green" type="submit">搜尋</button></form>' +
-      '<div class="sheet-note" id="addFriendNote" role="status"></div>');
+      '<div class="sheet-note" id="addFriendNote" role="status"></div>' +
+      '<div id="addFriendResult" style="margin-top:16px"></div>');
     $("addFriendForm").addEventListener("submit", function(e){
       e.preventDefault();
-      var note = $("addFriendNote");
-      if (!$("addFriendInput").value.trim()){
-        note.textContent = "用戶名唔可以係空㗎，填返先啦。";
-      } else {
-        note.textContent = "帳戶系統整緊，Firebase 連接好就可以加好友。";
+      var note = $("addFriendNote"), result = $("addFriendResult");
+      var username = $("addFriendInput").value.trim();
+      result.innerHTML = "";
+      function say(msg){ note.textContent = msg; note.classList.add("show"); }
+      if (!username) { say("用戶名唔可以係空㗎，填返先啦。"); return; }
+      if (!validUsername(username)) { say("用戶名要 3–20 個字，只可以用英文、數字同底線 _。"); return; }
+      if (currentProfile && username.toLowerCase() === String(currentProfile.username || "").toLowerCase()) {
+        say("唔可以加自己做好友㗎。"); return;
       }
-      note.classList.add("show");
+      note.classList.remove("show");
+      dbGet("aliblox/usernames/" + username.toLowerCase()).then(function(targetUid){
+        if (!targetUid) { say("搵唔到「" + username + "」，check 下串啱未。"); return null; }
+        return dbGet("aliblox/users/" + targetUid).then(function(profile){
+          if (!profile) { say("搵唔到呢位玩家嘅資料。"); return; }
+          var already = !!friendsData[targetUid];
+          result.innerHTML = profileSheetHtml(profile) +
+            '<div class="profile-actions">' +
+              '<button type="button" class="btn-green" id="sendRequestBtn"' +
+                (already ? " disabled" : "") + '>' + (already ? "已係好友" : "加好友") + '</button>' +
+            '</div>';
+          if (!already) {
+            $("sendRequestBtn").addEventListener("click", function(){
+              var btn = $("sendRequestBtn");
+              btn.disabled = true;
+              dbSet("aliblox/friendRequests/" + targetUid + "/" + currentUser.uid, {
+                username: currentProfile.username,
+                displayName: currentProfile.displayName || currentProfile.username,
+                ts: Date.now()
+              }).then(function(){
+                btn.textContent = "已送出邀請";
+                say("好友邀請送咗俾 " + (profile.displayName || profile.username) + "，等佢接受啦。");
+              }).catch(function(err){
+                btn.disabled = false;
+                say(mapAuthError(err));
+              });
+            });
+          }
+        });
+      }).catch(function(err){ say(mapAuthError(err)); });
     });
+  }
+  /* friends row 用 delegation，render 之後都撳得 */
+  $("friendsRow").addEventListener("click", function(e){
+    if (!e.target.closest) return;
+    if (e.target.closest("#addFriendBtn")) { openAddFriend(); return; }
+    var f = e.target.closest("[data-friend-uid]");
+    if (f) {
+      if (!currentUser) { requireLogin("睇好友檔案"); return; }
+      openFriendProfile(f.getAttribute("data-friend-uid"));
+    }
   });
 
-  /* friend profile preview (demo layout, not a real friend) */
-  var previewPlaying = false, previewFriended = false;
-  $("previewProfileBtn").addEventListener("click", function(){
-    openSheet("個人檔案（預覽）",
-      '<div class="profile-top">' +
-        '<span class="demo-pill">預覽版面 · 唔係真好友</span>' +
-        '<svg class="char-svg" viewBox="0 0 200 260" role="img" aria-label="預覽角色">' +
-          '<rect x="58" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>' +
-          '<rect x="106" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>' +
-          '<rect x="54" y="242" width="44" height="12" rx="4" fill="#141619"/>' +
-          '<rect x="102" y="242" width="44" height="12" rx="4" fill="#141619"/>' +
-          '<rect x="22" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>' +
-          '<rect x="150" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>' +
-          '<rect x="52" y="98" width="96" height="96" rx="8" fill="#00a344"/>' +
-          '<rect x="62" y="14" width="76" height="76" rx="12" fill="#f2c14e"/>' +
-          '<circle cx="86" cy="48" r="5" fill="#191b1e"/><circle cx="114" cy="48" r="5" fill="#191b1e"/>' +
-          '<path d="M84 66q16 12 32 0" stroke="#191b1e" stroke-width="5" fill="none" stroke-linecap="round"/>' +
-          '<path d="M58 30a42 30 0 0 1 84 0z" fill="#00c853"/><rect x="48" y="26" width="104" height="12" rx="6" fill="#00a344"/>' +
-        '</svg>' +
-        '<div class="profile-name">預覽玩家</div>' +
-        '<div class="profile-uname">@preview_player</div>' +
-        '<p class="profile-bio">呢度係好友個人檔案嘅預覽版面，之後真好友嘅角色、簡介同狀態會顯示喺呢度。</p>' +
-        '<div class="profile-status"><span class="dot" aria-hidden="true"></span><span id="previewStatus">在線</span></div>' +
-      '</div>' +
-      '<div class="profile-actions">' +
-        '<button type="button" class="btn-green" id="joinGameBtn" disabled>加入遊戲</button>' +
-        '<button type="button" class="btn-white" id="friendToggleBtn">加好友</button>' +
-      '</div>' +
-      '<button type="button" class="status-toggle" id="statusToggle">預覽切換：扮佢玩緊遊戲</button>');
-    var joinBtn = $("joinGameBtn"), friendBtn = $("friendToggleBtn");
-    function syncPreview(){
-      $("previewStatus").textContent = previewPlaying ? "玩緊遊戲（預覽）" : "在線";
-      joinBtn.disabled = !previewPlaying;
-      friendBtn.textContent = previewFriended ? "解除好友" : "加好友";
-      $("statusToggle").textContent = previewPlaying ? "預覽切換：扮佢冇玩遊戲" : "預覽切換：扮佢玩緊遊戲";
-    }
-    syncPreview();
-    $("statusToggle").addEventListener("click", function(){ previewPlaying = !previewPlaying; syncPreview(); });
-    joinBtn.addEventListener("click", function(){ showToast("預覽版面，遊戲整緊，敬請期待。"); });
-    friendBtn.addEventListener("click", function(){
-      previewFriended = !previewFriended;
-      syncPreview();
-      showToast(previewFriended ? "預覽：已加好友" : "預覽：已解除好友");
-    });
-  });
 
   /* ---------- game placeholder tiles (games made from scratch later) ---------- */
   var PIXEL = '<svg viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path fill="#00e676" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg>';
@@ -1272,7 +1668,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
         act + '</div>';
     }).join("");
     Array.prototype.forEach.call(itemGrid.querySelectorAll("[data-buy]"), function(b){
-      b.addEventListener("click", function(){ showToast("帳戶系統整緊，Firebase 連接好就可以買嘢。"); });
+      b.addEventListener("click", function(){ showToast(currentUser ? "Ali 幣唔夠，買唔到住。" : "登入之後先買到嘢。"); });
     });
     Array.prototype.forEach.call(itemGrid.querySelectorAll("[data-equip]"), function(b){
       b.addEventListener("click", function(){
