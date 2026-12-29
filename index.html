@@ -664,6 +664,83 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
 .profile-top .char-svg{width:170px}
 @media (max-width:640px){.avatar-stage{height:348px}.swatch{width:32px;height:32px}}
 
+
+/* ===== 我頁：市集／自訂雙分頁（舞台 + 底部 sheet） ===== */
+.avatar-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(350px,.95fr);
+  gap:22px;align-items:start}
+.stage-wrap{position:sticky;top:82px;min-width:0}
+.avatar-stage{height:min(72dvh,640px);min-height:460px;margin:0;border-radius:20px}
+#avatar3d{position:absolute;inset:0}
+.stage-toggle{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;
+  display:inline-flex;background:rgba(18,19,21,.74);border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;padding:4px;margin:0;backdrop-filter:blur(6px)}
+.stage-toggle button{min-height:42px;padding:0 26px;border:0;border-radius:999px;background:transparent;
+  font-weight:800;font-size:15.5px;color:#cfd4da;position:relative;z-index:1;
+  transition:color .25s ease,transform .18s var(--ease)}
+.stage-toggle button.active{background:transparent;color:#191b1e}
+.coin-pill{position:absolute;top:14px;right:12px;z-index:5;display:flex;align-items:center;gap:6px;
+  background:rgba(18,19,21,.74);border:1px solid rgba(255,255,255,.16);border-radius:999px;
+  padding:8px 14px;font-weight:800;font-size:15px;backdrop-filter:blur(6px)}
+.coin-pill svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;stroke-linejoin:round}
+.stage-tools{top:66px}
+.stage-rotate{position:absolute;left:12px;bottom:12px;z-index:5;display:flex;gap:2px;
+  background:rgba(18,19,21,.74);border:1px solid rgba(255,255,255,.16);border-radius:999px;
+  padding:4px;backdrop-filter:blur(6px)}
+.stage-rotate button{width:46px;height:42px;border:0;border-radius:999px;background:transparent;
+  color:#fff;font-size:21px;font-weight:900;line-height:1;display:grid;place-items:center}
+.stage-rotate button:hover{background:rgba(0,200,83,.85)}
+.stage-hint{left:auto;right:12px;bottom:16px;transform:none}
+.stage-notice{top:66px;right:64px;font-size:12.5px;padding:7px 11px}
+.stage-fallback .char-svg{width:min(300px,74%);height:auto;max-height:84%}
+html{scrollbar-gutter:stable}
+.avatar-sheet{border:1px solid var(--line);border-radius:20px;background:var(--panel);
+  padding:18px 18px 22px;min-width:0;position:relative;z-index:2}
+.sheet-head2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.sheet-head2 .pname2{font-size:19px;font-weight:900}
+.sheet-head2 .puname{color:var(--muted);font-size:13.5px}
+.avatar-sheet .wearing{margin:0 0 12px;min-height:20px}
+.sheet-panel{display:none}
+.sheet-panel.active{display:block;animation:sheetIn .38s var(--ease)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cat-tabs{flex-wrap:nowrap;justify-content:space-between;overflow:hidden;
+  margin-bottom:16px;padding:0 6px}
+.cat-tabs::-webkit-scrollbar{display:none}
+.cat-tab{flex:none;white-space:nowrap;font-size:16px;padding:0 4px}
+.item-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+.item{padding:10px}
+.item .iact{min-height:40px}
+.sub-panel{display:none}
+.sub-panel.active{display:block;animation:sheetIn .34s var(--ease)}
+.skin-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:4px}
+.skin-dot{aspect-ratio:1/1;border-radius:50%;border:2px solid rgba(255,255,255,.14);padding:0;
+  transition:transform .3s var(--spring),box-shadow .25s ease}
+.skin-dot:hover{transform:scale(1.08)}
+.skin-dot:active{transform:scale(.92)}
+.skin-dot.selected{box-shadow:0 0 0 3px var(--panel),0 0 0 6px #fff;transform:scale(1.05)}
+.custom-note{color:var(--muted);font-size:13px;line-height:1.65;margin:14px 0 0}
+.avatar-sheet .customise{border-top:0;margin-top:0;padding-top:0}
+@media (max-width:900px){
+  .avatar-layout{grid-template-columns:1fr;gap:0;margin:0 -14px}
+  .stage-wrap{position:relative;top:auto}
+  .avatar-stage{height:clamp(340px,46dvh,440px);min-height:0;border-radius:0;border-left:0;border-right:0}
+  .avatar-sheet{margin:-18px 0 0;border-radius:22px 22px 0 0;border-left:0;border-right:0;
+    padding:16px 14px 22px;box-shadow:0 -14px 34px rgba(0,0,0,.4)}
+  .stage-toggle button{padding:0 22px}
+}
+@media (max-width:640px){
+  .item-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .item{padding:8px}
+  .item .iname{font-size:13px}
+  .item .iact{min-height:38px;font-size:13px;margin-top:8px}
+  .item .ithumb{margin-bottom:8px}
+  .coin-pill{padding:7px 11px;font-size:14px}
+  .stage-hint{display:none}
+  .skin-grid{gap:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sheet-panel.active,.sub-panel.active{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -846,24 +923,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       <!-- ===== 我（頭像／市集） ===== -->
       <section class="page" id="page-avatar" aria-label="我">
         <div class="avatar-layout">
-          <div>
-            <div class="market-toggle" role="group" aria-label="市集或擁有">
-              <span class="toggle-thumb" id="toggleThumb" aria-hidden="true"></span>
-              <button type="button" id="toggleMarket" class="active">市集</button>
-              <button type="button" id="toggleOwned">擁有</button>
-            </div>
-            <div class="cat-tabs" id="catTabs" role="group" aria-label="物品分類"><span class="cat-underline" id="catUnderline" aria-hidden="true"></span></div>
-            <div class="item-grid" id="itemGrid"></div>
-            <div class="empty-box" id="itemEmpty" hidden>
-              <span class="big">呢個分類未有物品</span>
-              揀其他分類睇下啦。
-            </div>
-          </div>
-          <aside class="preview-panel" aria-label="角色預覽">
-            <div class="balance">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.2"/></svg>
-              <span id="previewCoins">0</span>
-            </div>
+          <div class="stage-wrap">
             <div class="avatar-stage" id="avatarStage">
               <div id="avatar3d" aria-label="3D 角色預覽，拖動旋轉" role="img"></div>
               <div class="stage-fallback" id="avatarFallback" hidden>
@@ -899,26 +959,80 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
               </div>
               <div class="stage-notice" id="avatar3dNotice" hidden>載入唔到 3D，學校網絡可能封咗。顯示緊平面角色，功能照用得。</div>
               <div class="stage-loading" id="avatarLoading" hidden role="status"><span class="px" aria-hidden="true"><i></i><i></i><i></i></span>載入角色…</div>
+              <div class="stage-toggle market-toggle" role="group" aria-label="市集或自訂">
+                <span class="toggle-thumb" id="toggleThumb" aria-hidden="true"></span>
+                <button type="button" id="toggleMarket" class="active">市集</button>
+                <button type="button" id="toggleOwned">自訂</button>
+              </div>
+              <div class="coin-pill" aria-label="Ali 幣餘額">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.2"/></svg>
+                <span id="previewCoins">0</span>
+              </div>
               <div class="stage-tools">
                 <button type="button" id="zoomInBtn" aria-label="放大角色">+</button>
                 <button type="button" id="zoomOutBtn" aria-label="縮小角色">−</button>
                 <button type="button" id="resetViewBtn" aria-label="重置視角" style="font-size:17px">⟲</button>
               </div>
+              <div class="stage-rotate" role="group" aria-label="旋轉角色">
+                <button type="button" id="rotateLeftBtn" aria-label="向左轉">↺</button>
+                <button type="button" id="rotateRightBtn" aria-label="向右轉">↻</button>
+              </div>
               <div class="stage-hint" id="stageHint">拖動旋轉 · 雙指縮放</div>
             </div>
-            <div class="pname2" id="myDisplayName">Ali</div>
-            <div class="puname" id="myUsername">@ali</div>
-            <div class="wearing" id="wearingLine">未裝備任何物品，去「擁有」度裝備啦。</div>
-            <div class="customise" id="customisePanel">
-              <h3>自訂角色</h3>
-              <p class="save-hint" id="avatarSaveHint">登入先可以儲存你嘅造型。</p>
-              <div id="colorControls"></div>
-              <div class="part-row" style="align-items:flex-start;margin-top:14px">
-                <span class="part-name" style="padding-top:9px">表情</span>
-                <div class="face-row" id="faceControls"></div>
+          </div>
+          <div class="avatar-sheet">
+            <div class="sheet-head2">
+              <span class="pname2" id="myDisplayName">Ali</span>
+              <span class="puname" id="myUsername">@ali</span>
+            </div>
+            <div class="wearing" id="wearingLine">未裝備任何物品，去「自訂」度裝備啦。</div>
+
+            <div class="sheet-panel active" id="marketSheet">
+              <div class="cat-tabs" id="catTabs" role="group" aria-label="市集分類"><span class="cat-underline" id="catUnderline" aria-hidden="true"></span></div>
+              <div class="item-grid" id="itemGrid"></div>
+              <div class="empty-box" id="itemEmpty" hidden>
+                <span class="big">呢個分類未有物品</span>
+                揀其他分類睇下啦。
+              </div>
+              <div class="sub-panel" id="marketSkinPanel">
+                <div class="skin-grid" id="skinGridMarket" role="group" aria-label="膚色"></div>
+                <p class="custom-note">膚色免費，撳就即刻換頭同手嘅顏色。身同腳嘅顏色喺「自訂」度換。</p>
               </div>
             </div>
-          </aside>
+
+            <div class="sheet-panel" id="customSheet">
+              <div class="cat-tabs" id="customCatTabs" role="group" aria-label="自訂分類"><span class="cat-underline" id="customCatUnderline" aria-hidden="true"></span></div>
+
+              <div class="sub-panel active" data-cpanel="臉">
+                <div class="face-row" id="faceControls"></div>
+                <p class="custom-note">呢度係你擁有嘅表情，撳就裝備。未買嘅去「市集」試戴同購買。</p>
+              </div>
+
+              <div class="sub-panel" data-cpanel="服裝">
+                <div class="item-grid" id="ownedClothing"></div>
+                <div class="empty-box" id="clothingEmpty" hidden>
+                  <span class="big">未有服裝</span>
+                  去「市集」睇下啦。
+                </div>
+              </div>
+
+              <div class="sub-panel" data-cpanel="膚色">
+                <div class="skin-grid" id="skinGrid" role="group" aria-label="膚色"></div>
+                <p class="custom-note">揀膚色會一齊換頭同手嘅顏色。</p>
+                <div id="colorControls" style="margin-top:16px"></div>
+              </div>
+
+              <div class="sub-panel" data-cpanel="飾品">
+                <div class="item-grid" id="ownedAccessories"></div>
+                <div class="empty-box" id="accessoriesEmpty" hidden>
+                  <span class="big">未有飾品</span>
+                  去「市集」睇下啦。
+                </div>
+              </div>
+
+              <p class="save-hint custom-note" id="avatarSaveHint">登入先可以儲存你嘅造型。</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1459,7 +1573,12 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     });
     requestAnimationFrame(function(){
       moveRailIndicator();
-      if (tab === "avatar"){ moveToggleThumb(); moveCatUnderline(); initAvatar3D(); }
+      if (tab === "avatar"){
+        moveToggleThumb(); moveCatUnderline();
+        if (typeof moveCustomUnderline === "function") moveCustomUnderline();
+        initAvatar3D();
+        if (typeof resizeAvatar3D === "function") resizeAvatar3D();
+      }
     });
     $("topLogo").hidden = tab !== "home";
     $("topTitle").hidden = tab === "home";
@@ -1689,27 +1808,27 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
   /* Ali 俾嘅真表情圖（透明底 PNG，經 jsDelivr 載入）。
      笑臉同型男臉免費、人人道具欄一開始就有；其餘六張喺市集買。
      bbox = 圖入面五官範圍（1024 座標，量度過）；w/top = 貼上頭時
-     五官喺 512 貼圖座標嘅闊度同頂位，跟返笑臉版式：五官佔頭正面
-     中間約一半闊、眼喺中上、嘴低。闊臉（臉紅／型男）俾闊啲，
-     但封頂唔好繞去頭側面。 */
+     五官喺 512 貼圖座標嘅闊度同頂位：五官佔頭正面約 55% 闊、
+     眼喺中上、嘴喺中下、成張臉置中。sx = 橫向拉闊倍數，
+     高身臉（笑臉嗰類）靠佢加闊，唔使拉高到爆貼圖。 */
   var FACE_BASE = "https://cdn.jsdelivr.net/gh/mypassis/aliblox@main/avatar/";
   var AVATAR_FACES = [
     { id:"smile",      name:"笑臉",       price:0,   free:true,  file:"face-smile.png",
-      bbox:[276,206,730,835],  w:297, top:50 },
+      bbox:[276,206,730,835],  w:330, top:35,  sx:1.15 },
     { id:"man",        name:"型男臉",     price:0,   free:true,  file:"faces/face-man.png",
-      bbox:[203,312,788,720],  w:340, top:110 },
+      bbox:[203,312,788,720],  w:420, top:125, sx:1 },
     { id:"uwu",        name:"UwU 臉",     price:50,  free:false, file:"faces/face-uwu.png",
-      bbox:[318,294,712,818],  w:290, top:64 },
+      bbox:[318,294,712,818],  w:330, top:55,  sx:1.12 },
     { id:"sunglasses", name:"太陽眼鏡臉", price:100, free:false, file:"faces/face-sunglasses.png",
-      bbox:[229,217,780,741],  w:350, top:76 },
+      bbox:[229,217,780,741],  w:430, top:70,  sx:1 },
     { id:"silly",      name:"傻笑臉",     price:50,  free:false, file:"faces/face-silly.png",
-      bbox:[298,114,727,793],  w:260, top:48 },
+      bbox:[298,114,727,793],  w:290, top:40,  sx:1.25 },
     { id:"vampire",    name:"吸血鬼臉",   price:150, free:false, file:"faces/face-vampire.png",
-      bbox:[287,206,730,829],  w:285, top:56 },
+      bbox:[287,206,730,829],  w:320, top:45,  sx:1.12 },
     { id:"blush",      name:"臉紅笑臉",   price:80,  free:false, file:"faces/face-blush.png",
-      bbox:[175,264,856,812],  w:370, top:96 },
+      bbox:[175,264,856,812],  w:440, top:105, sx:1 },
     { id:"grin",       name:"大笑臉",     price:120, free:false, file:"faces/face-grin.png",
-      bbox:[253,219,777,852],  w:315, top:66 }
+      bbox:[253,219,777,852],  w:360, top:55,  sx:1.1 }
   ];
   function faceDef(id){
     for (var i = 0; i < AVATAR_FACES.length; i++)
@@ -1779,11 +1898,11 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
      唔會出破圖 icon，圖載入好先顯示蓋住底層。 */
   function faceSvgInner(face, cx, cy, s){
     var def = faceDef(face), entry = faceImgs[def.id];
-    var eye = function(x){ return '<ellipse cx="' + x + '" cy="' + cy + '" rx="' + (2.4*s) +
-      '" ry="' + (5.2*s) + '" fill="#191b1e"/>'; };
-    var base = eye(cx - 6.6*s) + eye(cx + 6.6*s) +
-      '<path d="M' + (cx-15*s) + ' ' + (cy+23.6*s) + 'q' + (15*s) + ' ' + (24.8*s) +
-      ' ' + (30*s) + ' 0" stroke="#191b1e" stroke-width="' + (2.4*s) +
+    var eye = function(x){ return '<ellipse cx="' + x + '" cy="' + cy + '" rx="' + (2.7*s) +
+      '" ry="' + (5.8*s) + '" fill="#191b1e"/>'; };
+    var base = eye(cx - 7.6*s) + eye(cx + 7.6*s) +
+      '<path d="M' + (cx-17.5*s) + ' ' + (cy+24*s) + 'q' + (17.5*s) + ' ' + (27*s) +
+      ' ' + (35*s) + ' 0" stroke="#191b1e" stroke-width="' + (2.7*s) +
       '" fill="none" stroke-linecap="round"/>';
     if (entry.failed) return base;
     var scale = def.w / (def.bbox[2] - def.bbox[0]);      /* 1024 圖 -> 512 貼圖 */
@@ -1791,11 +1910,11 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     var imgSize = 1024 * scale * k;
     var imgCx = (def.bbox[0] + def.bbox[2]) / 2;
     var imgTop512 = def.top - def.bbox[1] * scale;
-    var x = cx - imgCx * scale * k;
-    var y = cy - 22.2*s + (imgTop512 + 85) * k;
+    var x = cx - imgCx * scale * (def.sx || 1) * k;
+    var y = cy - 22.2*s + (imgTop512 + 55) * k;
     return base +
       '<image data-face-img="' + def.id + '" href="' + faceUrl(def) + '" x="' + x +
-      '" y="' + y + '" width="' + imgSize + '" height="' + imgSize +
+      '" y="' + y + '" width="' + (imgSize * (def.sx || 1)) + '" height="' + imgSize +
       '" style="opacity:' + (entry.loaded ? "1" : "0") + '"/>';
   }
   function avatarSvg(cfg, cls){
@@ -1817,8 +1936,8 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
   }
 
   /* ----- customise controls ----- */
+  /* 膚色圓圈管頭同手；下面兩行管身同腳 */
   var PARTS = [
-    { key: "headColor", name: "頭" }, { key: "armColor", name: "手" },
     { key: "torsoColor", name: "身" }, { key: "legColor", name: "腳" }
   ];
   (function buildCustomise(){
@@ -1844,6 +1963,31 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       row.appendChild(sw); wrap.appendChild(row);
     });
     buildFaceControls(true);
+  })();
+
+  /* 膚色大圓圈：膚色 + 鮮色，揀咗一齊換頭同手 */
+  var SKIN_COLORS = ["#3b2a1e","#5a4030","#f7d117","#6b5546","#9a7b4f",
+    "#b98d5e","#c9a189","#e0ac82","#f1c27d","#ffdbac",
+    "#ffffff","#ff5c5c","#b45f06","#ff8a3d","#ffe28a",
+    "#b6e61e","#4daf2e","#00a344","#57c7ff","#7de8e0",
+    "#ff7eb6","#9b6bff","#2e7cc4","#8a8f98","#191b1e"];
+  (function buildSkinGrid(){
+    [$("skinGrid"), $("skinGridMarket")].forEach(function(grid){
+    if (!grid) return;
+    SKIN_COLORS.forEach(function(color){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "skin-dot"; b.style.background = color;
+      b.setAttribute("data-skin", color);
+      b.setAttribute("aria-label", "膚色 " + color);
+      b.addEventListener("click", function(){
+        if (!avatarConfig) avatarConfig = defaultAvatar();
+        avatarConfig.headColor = color;
+        avatarConfig.armColor = color;
+        refreshAvatarUI(); saveAvatarSoon();
+      });
+      grid.appendChild(b);
+    });
+    });
   })();
 
   /* 自訂角色嘅表情行：只列已擁有嘅臉（免費 + 買咗嘅），撳就裝備。
@@ -1898,6 +2042,10 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     var a = normalizeAvatar(avatarConfig); avatarConfig = a;
     Array.prototype.forEach.call(document.querySelectorAll(".swatch"), function(b){
       b.classList.toggle("selected", a[b.getAttribute("data-part")] === b.getAttribute("data-color"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".skin-dot"), function(b){
+      b.classList.toggle("selected",
+        a.headColor === b.getAttribute("data-skin") && a.armColor === b.getAttribute("data-skin"));
     });
     Array.prototype.forEach.call(document.querySelectorAll(".face-btn"), function(b){
       b.classList.toggle("active", a.face === b.getAttribute("data-face"));
@@ -1982,23 +2130,24 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     var g = c.getContext("2d");
     g.clearRect(0, 0, c.width, c.height);
     if (!decal) {
-      g.translate(256, 0); g.scale(0.70, 416 / 512); g.translate(-256, 0);
+      g.translate(256, 0); g.scale(0.82, 416 / 512); g.translate(-256, 0);
     }
     var def = faceDef(face), entry = faceImgs[def.id];
     if (entry.loaded && entry.img.naturalWidth) {
       var scale = def.w / (def.bbox[2] - def.bbox[0]);
       var size = 1024 * scale;
-      var dx = 256 - ((def.bbox[0] + def.bbox[2]) / 2) * scale;
+      var sizeX = size * (def.sx || 1);
+      var dx = 256 - ((def.bbox[0] + def.bbox[2]) / 2) * scale * (def.sx || 1);
       var dy = def.top - def.bbox[1] * scale;
-      g.drawImage(entry.img, dx, dy, size, size);
+      g.drawImage(entry.img, dx, dy, sizeX, size);
     } else {
       g.fillStyle = "#191b1e"; g.strokeStyle = "#191b1e";
       g.lineCap = "round"; g.lineJoin = "round";
-      [194, 318].forEach(function(x){
-        g.beginPath(); g.ellipse(x, 111, 20, 45, 0, 0, Math.PI * 2); g.fill();
+      [186, 326].forEach(function(x){
+        g.beginPath(); g.ellipse(x, 122, 23, 50, 0, 0, Math.PI * 2); g.fill();
       });
-      g.lineWidth = 20; g.beginPath(); g.moveTo(124, 319);
-      g.quadraticCurveTo(256, 581, 388, 319); g.stroke();
+      g.lineWidth = 23; g.beginPath(); g.moveTo(108, 338);
+      g.quadraticCurveTo(256, 602, 404, 338); g.stroke();
     }
     var tex = new THREE.CanvasTexture(c);
     tex.anisotropy = 4;
@@ -2088,9 +2237,9 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     var faceMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false });
     var faceArc = 1.55;
     var facePatch = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.664, 0.640, 0.82, 40, 1, true, -faceArc / 2, faceArc),
+      new THREE.CylinderGeometry(0.664, 0.640, 0.90, 40, 1, true, -faceArc / 2, faceArc),
       faceMat);
-    facePatch.position.set(0, 0.02, 0); headGroup.add(facePatch);
+    facePatch.position.set(0, -0.02, 0); headGroup.add(facePatch);
     var equip = buildEquip(THREE, mat, {
       head: headGroup, torso: torso,
       hatY: 0.36, domeR: 0.67, brimR: 0.82,
@@ -2145,8 +2294,10 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     };
     var faceMat = nodes.Face.material;
     faceMat.transparent = true; faceMat.depthWrite = false;
-    /* 貼圖半徑同頭表面幾乎一樣，眼位會俾頭遮住；徑向推前 2.5% */
-    nodes.Face.scale.set(1.025, 1, 1.025);
+    /* 貼圖半徑同頭表面幾乎一樣，眼位會俾頭遮住；推前少少，
+       再橫向拉闊 + 移低，五官先夠大夠置中（約佔頭正面 55% 闊） */
+    nodes.Face.scale.set(1.14, 1.05, 1.06);
+    nodes.Face.position.y = -0.045;
     model.position.x = -0.016;
     char.add(model);
     /* 裝備跟返模型節點：頭 pivot 喺頸（y=4.0）、身 pivot 喺腰（y=2.0） */
@@ -2185,8 +2336,8 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       var scene = new THREE.Scene();
       scene.background = new THREE.Color(0x20262d);
       scene.fog = new THREE.Fog(0x20262d, 16, 30);
-      var camera = new THREE.PerspectiveCamera(37, 1, 0.1, 60);
-      var camDist = 11.4;
+      var camera = new THREE.PerspectiveCamera(37, 1, 0.1, 80);
+      var camDist = 11.4; /* 模型載入後會按 bounding box 重新計 fit 距離 */
       camera.position.set(0, 3.1, camDist);
 
       scene.add(new THREE.HemisphereLight(0xdfe8f2, 0x2a2f26, 0.72));
@@ -2223,6 +2374,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
         mats: null, faceMat: null, faceMode: null,
         hat: null, glasses: null, backpack: null, hoodieBits: null,
         rotY: -0.32, tilt: 0.04, camDist: camDist,
+        fitDist: null, bounds: null, centerX: 0, centerY: 2.52, userZoom: false,
         dragging: false, lastInteract: 0, faceShown: null };
 
       /* 開「我」頁先載入 Ali 個 rig；載入唔到就用後備角色，唔會白畫面 */
@@ -2244,6 +2396,8 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
           notice.hidden = false;
         }
         applyAvatar3D();
+        measureAvatar();       /* 量度成隻角色，計啱 fit 距離先顯示 */
+        resizeAvatar3D();
       };
       loadGltfLoader().then(function(){
         new THREE.GLTFLoader().load(AVATAR_MODEL_URL, function(gltf){
@@ -2261,7 +2415,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       /* 拖動旋轉 + 雙指縮放 */
       var pointers = {}, pinchDist = 0;
       stage.addEventListener("pointerdown", function(e){
-        if (e.target.closest && e.target.closest(".stage-tools")) return;
+        if (e.target.closest && e.target.closest(".stage-tools,.stage-toggle,.coin-pill,.stage-rotate")) return;
         pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
         three.dragging = true; three.lastInteract = performance.now();
         try { stage.setPointerCapture(e.pointerId); } catch (err) {}
@@ -2276,7 +2430,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
         if (ids.length === 2) {
           var a = pointers[ids[0]], b = pointers[ids[1]];
           var d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (pinchDist) three.camDist = Math.max(7.6, Math.min(15.5, three.camDist * pinchDist / d));
+          if (pinchDist) { three.camDist = clampCamDist(three.camDist * pinchDist / d); three.userZoom = true; }
           pinchDist = d;
         } else {
           three.rotY += dx * 0.011;
@@ -2292,16 +2446,23 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       stage.addEventListener("pointercancel", endPointer);
       stage.addEventListener("wheel", function(e){
         e.preventDefault();
-        three.camDist = Math.max(7.6, Math.min(15.5, three.camDist + e.deltaY * 0.012));
+        three.camDist = clampCamDist(three.camDist + e.deltaY * 0.012); three.userZoom = true;
         three.lastInteract = performance.now();
       }, { passive: false });
       $("zoomInBtn").addEventListener("click", function(){
-        three.camDist = Math.max(7.6, three.camDist - 1.1); three.lastInteract = performance.now(); });
+        three.camDist = clampCamDist(three.camDist - (three.fitDist || 11.4) * 0.14);
+        three.userZoom = true; three.lastInteract = performance.now(); });
       $("zoomOutBtn").addEventListener("click", function(){
-        three.camDist = Math.min(15.5, three.camDist + 1.1); three.lastInteract = performance.now(); });
+        three.camDist = clampCamDist(three.camDist + (three.fitDist || 11.4) * 0.14);
+        three.userZoom = true; three.lastInteract = performance.now(); });
       $("resetViewBtn").addEventListener("click", function(){
-        three.rotY = -0.32; three.tilt = 0.04; three.camDist = 11.4;
+        three.rotY = -0.32; three.tilt = 0.04; three.userZoom = false;
+        if (three.fitDist) three.camDist = three.fitDist;
         three.lastInteract = performance.now(); });
+      $("rotateLeftBtn").addEventListener("click", function(){
+        three.rotY -= 0.6; three.lastInteract = performance.now(); });
+      $("rotateRightBtn").addEventListener("click", function(){
+        three.rotY += 0.6; three.lastInteract = performance.now(); });
 
       resizeAvatar3D();
       applyAvatar3D();
@@ -2323,8 +2484,9 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
         }
         if (three.headGroup)
           three.headGroup.rotation.y = reducedMotion.matches ? 0 : Math.sin(t * 0.7) * 0.05;
-        three.camera.position.set(0, 3.1 + three.tilt * 2.2, three.camDist);
-        three.camera.lookAt(0, 2.62, 0);
+        three.camera.position.set(three.centerX,
+          three.centerY + 0.55 + three.tilt * 2.2, three.camDist);
+        three.camera.lookAt(three.centerX, three.centerY, 0);
         three.renderer.render(three.scene, three.camera);
       })();
     } catch (err) {
@@ -2334,6 +2496,48 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       $("stageHint").hidden = true;
     }
   }
+  /* 按角色 bounding box + 舞台闊高比計 fit 距離：成隻角色
+     （頭頂到腳、左右手）都入鏡，窄屏自動退遠啲，四邊留舒服邊距 */
+  function avatarFitDistance(){
+    if (!three || !three.bounds) return null;
+    var tan = Math.tan(three.camera.fov * Math.PI / 360);
+    var aspect = three.camera.aspect || 1;
+    var margin = 1.22;
+    var distV = (three.bounds.y / 2 * margin) / tan;
+    var distH = (three.bounds.x / 2 * margin) / (tan * aspect);
+    return Math.max(distV, distH) + three.bounds.z * 0.35;
+  }
+  function clampCamDist(d){
+    var fit = (three && three.fitDist) || 11.4;
+    return Math.max(fit * 0.45, Math.min(fit * 1.9, d));
+  }
+  function measureAvatar(){
+    var THREE = window.THREE;
+    if (!three || !THREE || !three.char) return;
+    three.char.updateMatrixWorld(true);
+    var box = new THREE.Box3(), tmp = new THREE.Box3(), any = false;
+    three.char.traverse(function(o){
+      if (!o.isMesh || !o.geometry) return;
+      var n = o, vis = true;
+      while (n) { if (!n.visible) { vis = false; break; } n = n.parent; }
+      if (!vis) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      tmp.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+      if (any) box.union(tmp); else { box.copy(tmp); any = true; }
+    });
+    if (!any) return;
+    var size = new THREE.Vector3(), centre = new THREE.Vector3();
+    box.getSize(size); box.getCenter(centre);
+    three.bounds = { x: size.x, y: size.y, z: size.z };
+    three.centerX = centre.x; three.centerY = centre.y;
+  }
+  function refreshFit(){
+    var fit = avatarFitDistance();
+    if (!fit) return;
+    three.fitDist = fit;
+    if (three.scene.fog) { three.scene.fog.near = fit * 1.6; three.scene.fog.far = fit * 3; }
+    three.camDist = three.userZoom ? clampCamDist(three.camDist) : fit;
+  }
   function resizeAvatar3D(){
     if (!three) return;
     var stage = $("avatarStage");
@@ -2342,6 +2546,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     three.renderer.setSize(w, h, false);
     three.camera.aspect = w / h;
     three.camera.updateProjectionMatrix();
+    refreshFit();
   }
   function applyAvatar3D(){
     if (!three || !three.mats) return;
@@ -2363,6 +2568,8 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       three.backpack.userData[k].visible = a.backpack;
     });
     three.hoodieBits.visible = a.hoodie;
+    /* 裝備改變咗角色大細（帽／背包）就重新量度，未手動縮放就保持 fit */
+    if (three.bounds) { measureAvatar(); refreshFit(); }
   }
   window.addEventListener("resize", resizeAvatar3D);
   avatarConfig = defaultAvatar();
@@ -2370,7 +2577,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
 
 
   /* ---------- avatar market / owned ---------- */
-  var CATS = ["全部","虛擬人偶","背景","身體","服裝","飾品","動畫","臉"];
+  var CATS = ["臉","服裝","膚色","飾品"];
   var ICONS = {
     hat: '<svg viewBox="0 0 100 100"><path d="M18 58a32 26 0 0 1 64 0z" fill="#00c853"/><rect x="10" y="54" width="80" height="12" rx="6" fill="#00a344"/></svg>',
     glasses: '<svg viewBox="0 0 100 100"><rect x="12" y="38" width="32" height="24" rx="5" fill="rgba(125,184,255,.35)" stroke="#f2f3f5" stroke-width="5"/><rect x="56" y="38" width="32" height="24" rx="5" fill="rgba(125,184,255,.35)" stroke="#f2f3f5" stroke-width="5"/><path d="M44 46h12" stroke="#f2f3f5" stroke-width="5"/></svg>',
@@ -2406,7 +2613,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     });
     buildFaceControls(false);
   }
-  var marketMode = "market", activeCat = "全部";
+  var marketMode = "market", activeCat = "臉";
   var catTabs = $("catTabs"), itemGrid = $("itemGrid"), itemEmpty = $("itemEmpty");
   CATS.forEach(function(c){
     var b = document.createElement("button");
@@ -2438,8 +2645,40 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     marketMode = mode;
     $("toggleMarket").classList.toggle("active", mode === "market");
     $("toggleOwned").classList.toggle("active", mode === "owned");
-    requestAnimationFrame(moveToggleThumb);
-    renderItems();
+    $("marketSheet").classList.toggle("active", mode === "market");
+    $("customSheet").classList.toggle("active", mode === "owned");
+    requestAnimationFrame(function(){
+      moveToggleThumb(); moveCatUnderline(); moveCustomUnderline();
+    });
+    if (mode === "market") renderItems(); else renderOwned();
+  }
+
+  /* 自訂分類 tabs：同市集一樣，只有臉／服裝／膚色／飾品 */
+  var CUSTOM_CATS = ["臉","服裝","膚色","飾品"], activeCustomCat = "臉";
+  var customCatTabs = $("customCatTabs");
+  CUSTOM_CATS.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cat-tab" + (c === activeCustomCat ? " active" : "");
+    b.textContent = c;
+    b.addEventListener("click", function(){
+      activeCustomCat = c;
+      Array.prototype.forEach.call(customCatTabs.querySelectorAll(".cat-tab"), function(x){
+        x.classList.toggle("active", x.textContent === c);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-cpanel]"), function(panel){
+        panel.classList.toggle("active", panel.getAttribute("data-cpanel") === c);
+      });
+      requestAnimationFrame(moveCustomUnderline);
+      if (c === "服裝" || c === "飾品") renderOwned();
+    });
+    customCatTabs.appendChild(b);
+  });
+  function moveCustomUnderline(){
+    var active = customCatTabs.querySelector(".cat-tab.active"), line = $("customCatUnderline");
+    if (!active || !line || !active.offsetWidth) return;
+    line.style.width = active.offsetWidth + "px";
+    line.style.transform = "translate(" + active.offsetLeft + "px," +
+      (active.offsetTop + active.offsetHeight - 2) + "px)";
   }
   $("toggleMarket").addEventListener("click", function(){ setMarketMode("market"); });
   $("toggleOwned").addEventListener("click", function(){ setMarketMode("owned"); });
@@ -2447,10 +2686,13 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
   var COIN_SVG = '<svg viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.2"/></svg>';
   function renderItems(){
     syncFaceItems();
+    var skinTab = activeCat === "膚色";
+    $("marketSkinPanel").classList.toggle("active", skinTab);
+    itemGrid.hidden = skinTab;
+    if (skinTab) { itemEmpty.hidden = true; return; }
     var list = ITEMS.filter(function(it){
-      if (marketMode === "owned" && !it.owned) return false;
-      if (marketMode === "market" && it.owned) return false;
-      return activeCat === "全部" || it.cat === activeCat;
+      if (it.owned) return false;               /* 市集只列未擁有嘅 */
+      return it.cat === activeCat;
     });
     itemEmpty.hidden = list.length > 0;
     itemGrid.innerHTML = list.map(function(it, idx){
@@ -2459,40 +2701,33 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
         var def = faceDef(it.faceId);
         var trying = tryOnFaceId === it.faceId;
         thumb = '<button class="ithumb face-thumb" type="button" data-tryon="' + it.faceId +
-          '" aria-label="' + (marketMode === "market" ? "試戴" : "") + it.name +
+          '" aria-label="試戴' + it.name +
           '"><img src="' + faceUrl(def) + '" alt="' +
           it.name + '" loading="lazy" onerror="this.style.display=\'none\'">' +
           (trying ? '<span class="tryon-badge">試戴中</span>' : '') + '</button>';
-        priceLine = marketMode === "owned"
-          ? '<span class="iprice">' + (it.free ? "免費" : "已擁有") + '</span>'
-          : '<span class="iprice">' + COIN_SVG + it.price + '</span>';
-        if (marketMode === "owned") {
-          act = it.equipped
-            ? (it.faceId === "smile"
-                ? '<button class="iact btn-ghost" type="button" disabled>裝備緊</button>'
-                : '<button class="iact btn-ghost" type="button" data-unequip-face="' + it.faceId + '">卸下</button>')
-            : '<button class="iact btn-green" type="button" data-equip-face="' + it.faceId + '">裝備</button>';
-        } else {
-          act = '<button class="iact btn-white" type="button" data-buy-face="' + it.faceId + '">購買</button>';
-        }
+        priceLine = '<span class="iprice">' + COIN_SVG + it.price + '</span>';
+        act = '<button class="iact btn-white" type="button" data-buy-face="' + it.faceId + '">購買</button>';
         return '<div class="item' + (trying ? ' trying' : '') + '" data-face-item="' + it.faceId +
           '" style="--i:' + idx + '">' + thumb +
           '<span class="iname">' + it.name + '</span>' + priceLine + act + '</div>';
       }
       thumb = '<span class="ithumb">' + ICONS[it.id] + '</span>';
       priceLine = '<span class="iprice">' + COIN_SVG + it.price + '</span>';
-      act = marketMode === "owned"
-        ? '<button class="iact ' + (it.equipped ? "btn-ghost" : "btn-green") + '" type="button" data-equip="' + it.id + '">' + (it.equipped ? "卸下" : "裝備") + '</button>'
-        : '<button class="iact btn-white" type="button" data-buy="' + it.id + '">購買</button>';
-      return '<div class="item" style="--i:' + idx + '">' + thumb +
+      act = '<button class="iact btn-white" type="button" data-buy="' + it.id + '">購買</button>';
+      return '<div class="item" data-item="' + it.id + '" style="--i:' + idx + '">' + thumb +
         '<span class="iname">' + it.name + '</span>' + priceLine + act + '</div>';
     }).join("");
-    /* 撳臉卡（市集）即刻試戴，再撳一次還原；買掣唔觸發試戴 */
+    /* 撳臉卡即刻試戴，再撳一次還原；買掣唔觸發試戴 */
     Array.prototype.forEach.call(itemGrid.querySelectorAll("[data-face-item]"), function(card){
-      if (marketMode !== "market") return;
       card.addEventListener("click", function(e){
         if (e.target.closest && e.target.closest("[data-buy-face]")) return;
         setTryOnFace(card.getAttribute("data-face-item"));
+      });
+    });
+    Array.prototype.forEach.call(itemGrid.querySelectorAll("[data-item]"), function(card){
+      card.addEventListener("click", function(e){
+        if (e.target.closest && e.target.closest("[data-buy]")) return;
+        showToast("呢件未有試戴整好，買咗先戴到。");
       });
     });
     Array.prototype.forEach.call(itemGrid.querySelectorAll("[data-buy-face]"), function(b){
@@ -2501,30 +2736,36 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
         buyFace(b.getAttribute("data-buy-face"), b);
       });
     });
-    Array.prototype.forEach.call(itemGrid.querySelectorAll("[data-equip-face]"), function(b){
-      b.addEventListener("click", function(){
-        var id = b.getAttribute("data-equip-face");
-        equipFace(id);
-        showToast("裝備咗「" + faceDef(id).name + "」");
-      });
-    });
-    Array.prototype.forEach.call(itemGrid.querySelectorAll("[data-unequip-face]"), function(b){
-      b.addEventListener("click", function(){
-        var id = b.getAttribute("data-unequip-face");
-        equipFace("smile");
-        showToast("卸下咗「" + faceDef(id).name + "」");
-      });
-    });
     Array.prototype.forEach.call(itemGrid.querySelectorAll("[data-buy]"), function(b){
       b.addEventListener("click", function(){ showToast(currentUser ? "Ali 幣唔夠，買唔到住。" : "登入之後先買到嘢。"); });
     });
-    Array.prototype.forEach.call(itemGrid.querySelectorAll("[data-equip]"), function(b){
-      b.addEventListener("click", function(){
-        var it = ITEMS.filter(function(x){ return x.id === b.getAttribute("data-equip"); })[0];
-        it.equipped = !it.equipped;
-        syncCharacter(it.id);
-        renderItems();
-        showToast(it.equipped ? "裝備咗「" + it.name + "」" : "卸下咗「" + it.name + "」");
+  }
+
+  /* 自訂：擁有嘅服裝／飾品裝備格（臉喺「臉」分頁） */
+  function renderOwned(){
+    syncFaceItems();
+    [["服裝", $("ownedClothing"), $("clothingEmpty")],
+     ["飾品", $("ownedAccessories"), $("accessoriesEmpty")]].forEach(function(row){
+      var list = ITEMS.filter(function(it){
+        return !it.faceId && it.owned && it.cat === row[0];
+      });
+      row[2].hidden = list.length > 0;
+      row[1].innerHTML = list.map(function(it, idx){
+        return '<div class="item" style="--i:' + idx + '">' +
+          '<span class="ithumb">' + ICONS[it.id] + '</span>' +
+          '<span class="iname">' + it.name + '</span>' +
+          '<span class="iprice">' + (it.equipped ? "裝備緊" : "已擁有") + '</span>' +
+          '<button class="iact ' + (it.equipped ? "btn-ghost" : "btn-green") +
+          '" type="button" data-equip="' + it.id + '">' +
+          (it.equipped ? "卸下" : "裝備") + '</button></div>';
+      }).join("");
+      Array.prototype.forEach.call(row[1].querySelectorAll("[data-equip]"), function(b){
+        b.addEventListener("click", function(){
+          var it = ITEMS.filter(function(x){ return x.id === b.getAttribute("data-equip"); })[0];
+          it.equipped = !it.equipped;
+          syncCharacter(it.id);
+          showToast(it.equipped ? "裝備咗「" + it.name + "」" : "卸下咗「" + it.name + "」");
+        });
       });
     });
   }
@@ -2603,7 +2844,8 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       ? "試戴緊「" + faceDef(tryOnFaceId).name + "」，未買㗎。再撳一次張卡就還原。"
       : worn.length
         ? "裝備緊：" + worn.join("、")
-        : "未裝備任何物品，去「擁有」度裝備啦。";
+        : "未裝備任何物品，去「自訂」度裝備啦。";
+    if (typeof renderOwned === "function") renderOwned();
   }
   renderItems(); syncCharacter();
 
@@ -2665,6 +2907,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
 
   window.addEventListener("resize", function(){
     moveRailIndicator(); moveToggleThumb(); moveCatUnderline();
+    if (typeof moveCustomUnderline === "function") moveCustomUnderline();
   });
   onSoon(document);
 })();
