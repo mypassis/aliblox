@@ -601,6 +601,47 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     transform:none}
 }
 
+
+/* --- 3D avatar stage + customise --- */
+.avatar-stage{position:relative;margin:10px -6px 6px;border-radius:16px;overflow:hidden;
+  background:radial-gradient(420px 300px at 50% 18%,#39424c 0%,#232a31 55%,#171c21 100%);
+  border:1px solid var(--line);height:392px;touch-action:none;cursor:grab}
+.avatar-stage:active{cursor:grabbing}
+.avatar-stage canvas{display:block;width:100%;height:100%}
+.stage-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:14px}
+.stage-fallback .char-svg{width:min(210px,72%);margin:0}
+.stage-tools{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.stage-tools button{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(18,21,25,.72);color:#fff;font-size:20px;font-weight:900;line-height:1;
+  display:grid;place-items:center;backdrop-filter:blur(4px)}
+.stage-tools button:hover{background:rgba(0,200,83,.85)}
+.stage-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;white-space:nowrap;
+  background:rgba(18,21,25,.66);color:#e8ecf0;font-size:12.5px;font-weight:700;
+  padding:6px 14px;border-radius:999px;pointer-events:none}
+.stage-notice{position:absolute;left:10px;right:64px;top:10px;z-index:3;text-align:left;
+  background:rgba(255,92,92,.16);border:1px solid rgba(255,92,92,.55);color:#ffc4c4;
+  border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.5}
+.customise{margin-top:16px;text-align:left;border-top:1px solid var(--line);padding-top:16px}
+.customise h3{margin:0 0 4px;font-size:16px;font-weight:900}
+.customise .save-hint{color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 12px}
+.part-row{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.part-row .part-name{flex:none;width:26px;font-weight:900;font-size:14px}
+.swatches{display:flex;flex-wrap:wrap;gap:7px}
+.swatch{width:30px;height:30px;border-radius:9px;border:2px solid rgba(255,255,255,.18);padding:0;flex:none;
+  transition:transform .25s var(--bounce),border-color .2s ease,box-shadow .2s ease}
+.swatch:hover{transform:translateY(-2px) scale(1.1)}
+.swatch:active{transform:scale(.88)}
+.swatch.selected{border-color:#fff;box-shadow:0 0 0 3px rgba(0,230,118,.75);transform:scale(1.1)}
+.face-row{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+.face-btn{display:flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-weight:800;font-size:14px}
+.face-btn svg{width:22px;height:22px}
+.face-btn.active{background:#fff;color:#191b1e;border-color:#fff}
+.friend .face{overflow:hidden}
+.friend .face svg.mini-avatar{width:88%;height:88%;stroke:none}
+.profile-top .char-svg{width:170px}
+@media (max-width:640px){.avatar-stage{height:348px}.swatch{width:32px;height:32px}}
+
 </style>
 </head>
 <body>
@@ -801,42 +842,59 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.2"/></svg>
               <span id="previewCoins">0</span>
             </div>
+            <div class="avatar-stage" id="avatarStage">
+              <div id="avatar3d" aria-label="3D 角色預覽，拖動旋轉" role="img"></div>
+              <div class="stage-fallback" id="avatarFallback" hidden>
             <svg class="char-svg" viewBox="0 0 200 260" role="img" aria-label="你嘅方塊角色">
               <g id="eq-backpack" hidden>
-                <rect x="34" y="104" width="24" height="74" rx="7" fill="#ffd21f"/>
-                <rect x="142" y="104" width="24" height="74" rx="7" fill="#ffd21f"/>
-                <rect x="40" y="126" width="12" height="26" rx="4" fill="#e0ae00"/>
-                <rect x="148" y="126" width="12" height="26" rx="4" fill="#e0ae00"/>
+                <rect x="30" y="100" width="26" height="80" rx="8" fill="#ffd21f"/>
+                <rect x="144" y="100" width="26" height="80" rx="8" fill="#ffd21f"/>
+                <rect x="37" y="124" width="12" height="28" rx="4" fill="#e0ae00"/>
+                <rect x="151" y="124" width="12" height="28" rx="4" fill="#e0ae00"/>
               </g>
-              <rect x="58" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>
-              <rect x="106" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>
-              <rect x="54" y="242" width="44" height="12" rx="4" fill="#141619"/>
-              <rect x="102" y="242" width="44" height="12" rx="4" fill="#141619"/>
-              <rect x="22" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>
-              <rect x="150" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>
-              <rect id="charTorso" x="52" y="98" width="96" height="96" rx="8" fill="#3a3e45"/>
+              <rect id="fb-legL" x="56" y="190" width="42" height="64" rx="5" fill="#4db02f"/>
+              <rect id="fb-legR" x="102" y="190" width="42" height="64" rx="5" fill="#4db02f"/>
+              <rect id="fb-armL" x="14" y="98" width="40" height="94" rx="6" fill="#f7d117"/>
+              <rect id="fb-armR" x="146" y="98" width="40" height="94" rx="6" fill="#f7d117"/>
+              <rect id="fb-torso" x="54" y="98" width="92" height="94" rx="6" fill="#1b7fc1"/>
               <g id="eq-hoodie" hidden>
-                <rect x="52" y="98" width="96" height="96" rx="8" fill="#00a344"/>
-                <rect x="76" y="156" width="48" height="28" rx="6" fill="#00873a"/>
+                <rect x="54" y="98" width="92" height="94" rx="6" fill="#00a344"/>
+                <rect x="76" y="154" width="48" height="30" rx="6" fill="#00873a"/>
                 <path d="M88 104v22M112 104v22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
               </g>
-              <rect x="62" y="14" width="76" height="76" rx="12" fill="#f2c14e"/>
-              <circle cx="86" cy="48" r="5" fill="#191b1e"/>
-              <circle cx="114" cy="48" r="5" fill="#191b1e"/>
-              <path d="M84 66q16 12 32 0" stroke="#191b1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <rect id="fb-head" x="64" y="16" width="72" height="78" rx="20" fill="#f7d117"/>
+              <g id="fb-face"></g>
               <g id="eq-glasses" hidden>
-                <rect x="68" y="36" width="26" height="20" rx="4" fill="rgba(20,22,25,.35)" stroke="#191b1e" stroke-width="5"/>
-                <rect x="106" y="36" width="26" height="20" rx="4" fill="rgba(20,22,25,.35)" stroke="#191b1e" stroke-width="5"/>
-                <path d="M94 44h12" stroke="#191b1e" stroke-width="5"/>
+                <rect x="68" y="40" width="27" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/>
+                <rect x="105" y="40" width="27" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/>
+                <path d="M95 48h10" stroke="#191b1e" stroke-width="5"/>
               </g>
               <g id="eq-hat" hidden>
-                <path d="M58 30a42 30 0 0 1 84 0z" fill="#00c853"/>
-                <rect x="48" y="26" width="104" height="12" rx="6" fill="#00a344"/>
+                <path d="M60 34a40 30 0 0 1 80 0z" fill="#00c853"/>
+                <rect x="50" y="30" width="100" height="12" rx="6" fill="#00a344"/>
               </g>
             </svg>
+              </div>
+              <div class="stage-notice" id="avatar3dNotice" hidden>載入唔到 3D，學校網絡可能封咗。顯示緊平面角色，功能照用得。</div>
+              <div class="stage-tools">
+                <button type="button" id="zoomInBtn" aria-label="放大角色">+</button>
+                <button type="button" id="zoomOutBtn" aria-label="縮小角色">−</button>
+                <button type="button" id="resetViewBtn" aria-label="重置視角" style="font-size:17px">⟲</button>
+              </div>
+              <div class="stage-hint" id="stageHint">拖動旋轉 · 雙指縮放</div>
+            </div>
             <div class="pname2" id="myDisplayName">Ali</div>
             <div class="puname" id="myUsername">@ali</div>
             <div class="wearing" id="wearingLine">未裝備任何物品，去「擁有」度裝備啦。</div>
+            <div class="customise" id="customisePanel">
+              <h3>自訂角色</h3>
+              <p class="save-hint" id="avatarSaveHint">登入先可以儲存你嘅造型。</p>
+              <div id="colorControls"></div>
+              <div class="part-row" style="align-items:flex-start;margin-top:14px">
+                <span class="part-name" style="padding-top:9px">表情</span>
+                <div class="face-row" id="faceControls"></div>
+              </div>
+            </div>
           </aside>
         </div>
       </section>
@@ -867,6 +925,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
@@ -993,6 +1052,8 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
   }
   function enterHub(preview){
     isPreview = !!preview;
+    if (preview) applyAvatarConfig(defaultAvatar());
+    else refreshAvatarUI();
     authGate.hidden = true; hub.hidden = false; window.scrollTo(0,0);
     screenIn(hub); requestAnimationFrame(moveRailIndicator);
     renderFriends();
@@ -1014,6 +1075,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
         })
         .then(function(){
           currentUser = null; currentProfile = null;
+          applyAvatarConfig(defaultAvatar());
           friendsData = {}; friendProfiles = {}; friendRequests = {};
           updateBellBadge();
           isPreview = false;
@@ -1083,7 +1145,8 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
 
   function defaultProfile(username){
     return { username: username, displayName: username, bio: "", coins: 0,
-             createdAt: Date.now(), online: true, playing: null };
+             createdAt: Date.now(), online: true, playing: null,
+             avatar: defaultAvatar() };
   }
   function updateProfileUI(){
     if (!currentProfile) return;
@@ -1145,7 +1208,13 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
   }
   function loadOrCreateProfile(user, fallbackUsername){
     return dbGet("aliblox/users/" + user.uid).then(function(p){
-      if (p && p.username) return p;
+      if (p && p.username) {
+        if (!p.avatar) {
+          p.avatar = defaultAvatar();
+          dbSet("aliblox/users/" + user.uid + "/avatar", p.avatar).catch(function(){});
+        }
+        return p;
+      }
       var username = fallbackUsername ||
         (user.email ? user.email.split("@")[0] : "player");
       var profile = defaultProfile(username);
@@ -1163,6 +1232,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     return loadOrCreateProfile(user, fallbackUsername).then(function(profile){
       currentProfile = profile;
       updateProfileUI();
+      applyAvatarConfig(profile.avatar);
       setupPresence(user.uid);
       startUserListeners(user.uid);
       renderFriends();
@@ -1205,6 +1275,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
               currentUser = user;
               currentProfile = profile;
               updateProfileUI();
+              applyAvatarConfig(profile.avatar);
               setupPresence(user.uid);
               startUserListeners(user.uid);
             });
@@ -1261,7 +1332,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       var display = p.displayName || p.username || "玩家";
       html += '<button class="friend" type="button" data-friend-uid="' + escapeHtml(fuid) +
         '" style="--i:' + (i + 1) + '">' +
-        '<span class="face">' + escapeHtml(display.charAt(0).toUpperCase()) +
+        '<span class="face">' + avatarSvg(p.avatar, "mini-avatar") +
         (p.online || p.playing ? '<span class="online" aria-hidden="true"></span>' : '') + '</span>' +
         '<span class="fname">' + escapeHtml(display) + '</span>' +
         '<span class="fstatus">' + escapeHtml(friendStatusText(p)) + '</span></button>';
@@ -1289,18 +1360,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
   function profileSheetHtml(p){
     var display = p.displayName || p.username || "玩家";
     return '<div class="profile-top">' +
-      '<svg class="char-svg" viewBox="0 0 200 260" role="img" aria-label="角色">' +
-        '<rect x="58" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>' +
-        '<rect x="106" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>' +
-        '<rect x="54" y="242" width="44" height="12" rx="4" fill="#141619"/>' +
-        '<rect x="102" y="242" width="44" height="12" rx="4" fill="#141619"/>' +
-        '<rect x="22" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>' +
-        '<rect x="150" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>' +
-        '<rect x="52" y="98" width="96" height="96" rx="8" fill="#00a344"/>' +
-        '<rect x="62" y="14" width="76" height="76" rx="12" fill="#f2c14e"/>' +
-        '<circle cx="86" cy="48" r="5" fill="#191b1e"/><circle cx="114" cy="48" r="5" fill="#191b1e"/>' +
-        '<path d="M84 66q16 12 32 0" stroke="#191b1e" stroke-width="5" fill="none" stroke-linecap="round"/>' +
-      '</svg>' +
+      avatarSvg(p.avatar) +
       '<div class="profile-name">' + escapeHtml(display) + '</div>' +
       '<div class="profile-uname">@' + escapeHtml(p.username || "") + '</div>' +
       '<p class="profile-bio">' + escapeHtml(p.bio || "未有簡介") + '</p>' +
@@ -1368,7 +1428,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     });
     requestAnimationFrame(function(){
       moveRailIndicator();
-      if (tab === "avatar"){ moveToggleThumb(); moveCatUnderline(); }
+      if (tab === "avatar"){ moveToggleThumb(); moveCatUnderline(); initAvatar3D(); }
     });
     $("topLogo").hidden = tab !== "home";
     $("topTitle").hidden = tab === "home";
@@ -1589,6 +1649,440 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
   }
   renderContinue(PLAYED_GAMES);
 
+  /* ---------- 3D avatar: 人人由預設方塊角色開始 ---------- */
+  var DEFAULT_AVATAR = {
+    headColor: "#f7d117", armColor: "#f7d117",
+    torsoColor: "#1b7fc1", legColor: "#4db02f",
+    face: "smile", hat: false, glasses: false, backpack: false, hoodie: false
+  };
+  var AVATAR_FACES = [
+    { id: "smile", name: "笑臉" }, { id: "wink", name: "眨眼" },
+    { id: "cool", name: "酷" }, { id: "surprised", name: "驚訝" }
+  ];
+  var AVATAR_PALETTE = ["#f7d117","#f2c14e","#ff8a3d","#ff5c5c","#ff7eb6","#9b6bff",
+    "#1b7fc1","#57c7ff","#00c853","#4db02f","#f2f3f5","#8a8f98","#3a3e45","#191b1e"];
+  var avatarConfig = null, avatarSaveTimer = null, applyingAvatar = false;
+
+  function defaultAvatar(){
+    var o = {}; Object.keys(DEFAULT_AVATAR).forEach(function(k){ o[k] = DEFAULT_AVATAR[k]; });
+    return o;
+  }
+  function safeColor(v, fallback){
+    return (typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v)) ? v : fallback;
+  }
+  function normalizeAvatar(a){
+    var d = defaultAvatar(); if (!a || typeof a !== "object") return d;
+    d.headColor = safeColor(a.headColor, d.headColor);
+    d.armColor = safeColor(a.armColor, d.armColor);
+    d.torsoColor = safeColor(a.torsoColor, d.torsoColor);
+    d.legColor = safeColor(a.legColor, d.legColor);
+    if (AVATAR_FACES.some(function(f){ return f.id === a.face; })) d.face = a.face;
+    d.hat = !!a.hat; d.glasses = !!a.glasses;
+    d.backpack = !!a.backpack; d.hoodie = !!a.hoodie;
+    return d;
+  }
+  /* 2D 方塊角色（好友行／個人檔案／3D fallback 共用同一造型） */
+  function faceSvgInner(face, cx, cy, s){
+    var eye = function(x){ return '<ellipse cx="' + x + '" cy="' + cy + '" rx="' + (4.2*s) +
+      '" ry="' + (7*s) + '" fill="#191b1e"/>'; };
+    if (face === "wink") return eye(cx - 15*s) +
+      '<path d="M' + (cx+7*s) + ' ' + cy + 'q' + (8*s) + ' ' + (-6*s) + ' ' + (16*s) + ' 0" stroke="#191b1e" stroke-width="' + (5*s) + '" fill="none" stroke-linecap="round"/>' +
+      '<path d="M' + (cx-14*s) + ' ' + (cy+16*s) + 'q' + (14*s) + ' ' + (13*s) + ' ' + (30*s) + ' ' + (2*s) + '" stroke="#191b1e" stroke-width="' + (5.5*s) + '" fill="none" stroke-linecap="round"/>';
+    if (face === "cool") return '<path d="M' + (cx-26*s) + ' ' + (cy-8*s) + 'h' + (52*s) + '" stroke="#191b1e" stroke-width="' + (6*s) + '" stroke-linecap="round"/>' +
+      '<rect x="' + (cx-25*s) + '" y="' + (cy-7*s) + '" width="' + (22*s) + '" height="' + (15*s) + '" rx="' + (4*s) + '" fill="#191b1e"/>' +
+      '<rect x="' + (cx+3*s) + '" y="' + (cy-7*s) + '" width="' + (22*s) + '" height="' + (15*s) + '" rx="' + (4*s) + '" fill="#191b1e"/>' +
+      '<path d="M' + (cx-8*s) + ' ' + (cy+20*s) + 'q' + (16*s) + ' ' + (6*s) + ' ' + (26*s) + ' ' + (-4*s) + '" stroke="#191b1e" stroke-width="' + (5.5*s) + '" fill="none" stroke-linecap="round"/>';
+    if (face === "surprised") return '<circle cx="' + (cx-15*s) + '" cy="' + cy + '" r="' + (6*s) + '" fill="#191b1e"/>' +
+      '<circle cx="' + (cx+15*s) + '" cy="' + cy + '" r="' + (6*s) + '" fill="#191b1e"/>' +
+      '<ellipse cx="' + cx + '" cy="' + (cy+19*s) + '" rx="' + (8*s) + '" ry="' + (10*s) + '" fill="#191b1e"/>';
+    return eye(cx - 15*s) + eye(cx + 15*s) +
+      '<path d="M' + (cx-16*s) + ' ' + (cy+15*s) + 'q' + (16*s) + ' ' + (16*s) + ' ' + (32*s) + ' 0" stroke="#191b1e" stroke-width="' + (5.5*s) + '" fill="none" stroke-linecap="round"/>';
+  }
+  function avatarSvg(cfg, cls){
+    var a = normalizeAvatar(cfg);
+    var torso = a.hoodie ? "#00a344" : a.torsoColor;
+    return '<svg class="' + (cls || "char-svg") + '" viewBox="0 0 200 260" role="img" aria-label="方塊角色">' +
+      (a.backpack ? '<rect x="30" y="100" width="26" height="80" rx="8" fill="#ffd21f"/><rect x="144" y="100" width="26" height="80" rx="8" fill="#ffd21f"/>' : "") +
+      '<rect x="56" y="190" width="42" height="64" rx="5" fill="' + a.legColor + '"/>' +
+      '<rect x="102" y="190" width="42" height="64" rx="5" fill="' + a.legColor + '"/>' +
+      '<rect x="14" y="98" width="40" height="94" rx="6" fill="' + a.armColor + '"/>' +
+      '<rect x="146" y="98" width="40" height="94" rx="6" fill="' + a.armColor + '"/>' +
+      '<rect x="54" y="98" width="92" height="94" rx="6" fill="' + torso + '"/>' +
+      (a.hoodie ? '<rect x="76" y="154" width="48" height="30" rx="6" fill="#00873a"/><path d="M88 104v22M112 104v22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' : "") +
+      '<rect x="64" y="16" width="72" height="78" rx="20" fill="' + a.headColor + '"/>' +
+      faceSvgInner(a.face, 100, 50, 1) +
+      (a.glasses ? '<rect x="68" y="40" width="27" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/><rect x="105" y="40" width="27" height="21" rx="4" fill="rgba(20,22,25,.30)" stroke="#191b1e" stroke-width="5"/><path d="M95 48h10" stroke="#191b1e" stroke-width="5"/>' : "") +
+      (a.hat ? '<path d="M60 34a40 30 0 0 1 80 0z" fill="#00c853"/><rect x="50" y="30" width="100" height="12" rx="6" fill="#00a344"/>' : "") +
+      '</svg>';
+  }
+
+  /* ----- customise controls ----- */
+  var PARTS = [
+    { key: "headColor", name: "頭" }, { key: "armColor", name: "手" },
+    { key: "torsoColor", name: "身" }, { key: "legColor", name: "腳" }
+  ];
+  (function buildCustomise(){
+    var wrap = $("colorControls");
+    PARTS.forEach(function(part){
+      var row = document.createElement("div"); row.className = "part-row";
+      var label = document.createElement("span"); label.className = "part-name";
+      label.textContent = part.name; row.appendChild(label);
+      var sw = document.createElement("div"); sw.className = "swatches";
+      sw.setAttribute("role", "group"); sw.setAttribute("aria-label", part.name + "顏色");
+      AVATAR_PALETTE.forEach(function(color){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "swatch"; b.style.background = color;
+        b.setAttribute("data-part", part.key); b.setAttribute("data-color", color);
+        b.setAttribute("aria-label", part.name + "顏色 " + color);
+        b.addEventListener("click", function(){
+          if (!avatarConfig) avatarConfig = defaultAvatar();
+          avatarConfig[part.key] = color;
+          refreshAvatarUI(); saveAvatarSoon();
+        });
+        sw.appendChild(b);
+      });
+      row.appendChild(sw); wrap.appendChild(row);
+    });
+    var faces = $("faceControls");
+    AVATAR_FACES.forEach(function(f){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "face-btn"; b.setAttribute("data-face", f.id);
+      b.innerHTML = '<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="4" width="48" height="52" rx="14" fill="#f7d117"/>' +
+        faceSvgInner(f.id, 30, 26, 0.62) + '</svg><span>' + f.name + '</span>';
+      b.addEventListener("click", function(){
+        if (!avatarConfig) avatarConfig = defaultAvatar();
+        avatarConfig.face = f.id;
+        refreshAvatarUI(); saveAvatarSoon();
+      });
+      faces.appendChild(b);
+    });
+  })();
+
+  function refreshAvatarUI(){
+    var a = normalizeAvatar(avatarConfig); avatarConfig = a;
+    Array.prototype.forEach.call(document.querySelectorAll(".swatch"), function(b){
+      b.classList.toggle("selected", a[b.getAttribute("data-part")] === b.getAttribute("data-color"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".face-btn"), function(b){
+      b.classList.toggle("active", a.face === b.getAttribute("data-face"));
+    });
+    /* 2D fallback 同步 */
+    var set = function(id, fill){ var el = $(id); if (el) el.setAttribute("fill", fill); };
+    set("fb-head", a.headColor); set("fb-armL", a.armColor); set("fb-armR", a.armColor);
+    set("fb-torso", a.torsoColor); set("fb-legL", a.legColor); set("fb-legR", a.legColor);
+    var ff = $("fb-face"); if (ff) ff.innerHTML = faceSvgInner(a.face, 100, 50, 1);
+    applyAvatar3D();
+    var hint = $("avatarSaveHint");
+    if (hint) hint.textContent = currentUser
+      ? "改完會自動儲存，登入邊部機都係呢個造型。"
+      : "登入先可以儲存你嘅造型，而家改嘅只會喺呢頁見到。";
+  }
+  function saveAvatarSoon(){
+    if (applyingAvatar) return;
+    if (currentProfile) currentProfile.avatar = normalizeAvatar(avatarConfig);
+    if (!currentUser || !firebaseReady || !fbDb) return;
+    clearTimeout(avatarSaveTimer);
+    avatarSaveTimer = setTimeout(function(){
+      dbSet("aliblox/users/" + currentUser.uid + "/avatar", normalizeAvatar(avatarConfig))
+        .then(function(){ showToast("已儲存"); })
+        .catch(function(){ showToast("儲存唔到造型，check 下網絡再試。"); });
+    }, 650);
+  }
+  function applyAvatarConfig(cfg){
+    applyingAvatar = true;
+    avatarConfig = normalizeAvatar(cfg);
+    if (typeof ITEMS !== "undefined") {
+      ITEMS.forEach(function(it){
+        if (it.id === "hat") it.equipped = avatarConfig.hat;
+        if (it.id === "glasses") it.equipped = avatarConfig.glasses;
+        if (it.id === "backpack") it.equipped = avatarConfig.backpack;
+        if (it.id === "hoodie") it.equipped = avatarConfig.hoodie;
+      });
+      if (typeof renderItems === "function") renderItems();
+      if (typeof syncCharacter === "function") syncCharacter();
+    }
+    refreshAvatarUI();
+    applyingAvatar = false;
+  }
+
+  /* ----- Three.js 3D preview ----- */
+  var three = null;
+  function roundedBox(THREE, w, h, d, r){
+    r = Math.min(r, w/2 - 0.01, h/2 - 0.01);
+    var x = -w/2, y = -h/2, shape = new THREE.Shape();
+    shape.moveTo(x + r, y);
+    shape.lineTo(x + w - r, y); shape.quadraticCurveTo(x + w, y, x + w, y + r);
+    shape.lineTo(x + w, y + h - r); shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    shape.lineTo(x + r, y + h); shape.quadraticCurveTo(x, y + h, x, y + h - r);
+    shape.lineTo(x, y + r); shape.quadraticCurveTo(x, y, x + r, y);
+    var bevel = Math.min(0.09, d * 0.22);
+    var geo = new THREE.ExtrudeGeometry(shape, {
+      depth: Math.max(0.1, d - bevel * 2), bevelEnabled: true,
+      bevelThickness: bevel, bevelSize: bevel * 0.92, bevelSegments: 3, curveSegments: 8
+    });
+    geo.center();
+    return geo;
+  }
+  function drawFaceTexture(THREE, face){
+    var c = document.createElement("canvas"); c.width = c.height = 512;
+    var g = c.getContext("2d");
+    g.clearRect(0, 0, 512, 512);
+    g.fillStyle = "#191b1e"; g.strokeStyle = "#191b1e";
+    g.lineCap = "round"; g.lineJoin = "round";
+    var eye = function(x){ g.beginPath(); g.ellipse(x, 205, 27, 46, 0, 0, Math.PI * 2); g.fill(); };
+    if (face === "wink") {
+      eye(165);
+      g.lineWidth = 30; g.beginPath(); g.moveTo(300, 205);
+      g.quadraticCurveTo(350, 168, 400, 205); g.stroke();
+      g.lineWidth = 34; g.beginPath(); g.moveTo(168, 308);
+      g.quadraticCurveTo(258, 392, 356, 322); g.stroke();
+    } else if (face === "cool") {
+      g.lineWidth = 34; g.beginPath(); g.moveTo(88, 168); g.lineTo(424, 168); g.stroke();
+      g.beginPath();
+      if (g.roundRect) { g.roundRect(96, 176, 138, 92, 26); g.roundRect(278, 176, 138, 92, 26); }
+      else { g.rect(96, 176, 138, 92); g.rect(278, 176, 138, 92); }
+      g.fill();
+      g.lineWidth = 34; g.beginPath(); g.moveTo(208, 338);
+      g.quadraticCurveTo(300, 374, 362, 318); g.stroke();
+    } else if (face === "surprised") {
+      g.beginPath(); g.arc(165, 205, 38, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(347, 205, 38, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(256, 338, 48, 62, 0, 0, Math.PI * 2); g.fill();
+    } else {
+      eye(165); eye(347);
+      g.lineWidth = 36; g.beginPath(); g.moveTo(160, 302);
+      g.quadraticCurveTo(256, 402, 352, 302); g.stroke();
+    }
+    var tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    return tex;
+  }
+  function initAvatar3D(){
+    if (three) { resizeAvatar3D(); return; }
+    var stage = $("avatarStage"), mount = $("avatar3d");
+    if (!window.THREE) {
+      $("avatarFallback").hidden = false;
+      $("avatar3dNotice").hidden = false;
+      $("stageHint").hidden = true;
+      return;
+    }
+    try {
+      var THREE = window.THREE;
+      var renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      mount.appendChild(renderer.domElement);
+
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x20262d);
+      scene.fog = new THREE.Fog(0x20262d, 16, 30);
+      var camera = new THREE.PerspectiveCamera(37, 1, 0.1, 60);
+      var camDist = 11.4;
+      camera.position.set(0, 3.1, camDist);
+
+      scene.add(new THREE.HemisphereLight(0xdfe8f2, 0x2a2f26, 0.72));
+      var key = new THREE.DirectionalLight(0xffffff, 0.92);
+      key.position.set(5, 9, 7); key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.camera.left = -6; key.shadow.camera.right = 6;
+      key.shadow.camera.top = 8; key.shadow.camera.bottom = -3;
+      key.shadow.radius = 4;
+      scene.add(key);
+      var rim = new THREE.DirectionalLight(0x9fd8ff, 0.45);
+      rim.position.set(-6, 5, -6); scene.add(rim);
+
+      /* 背景灰色方塊 + 地面 */
+      var blockMats = [0x39414b, 0x313943, 0x454e59, 0x2b333d].map(function(c){
+        return new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 });
+      });
+      [[-5.4,1.6,-4.5,2.6,3.2,2],[-3.4,2.6,-5.5,2.2,5.2,2],[3.8,2.2,-5,2.8,4.4,2],
+       [5.8,1.3,-4,2.2,2.6,2],[-1.4,3.4,-6.5,3,6.8,2],[1.8,1.1,-4.2,2,2.2,1.6],
+       [-6.4,0.8,-2.6,1.8,1.6,1.8],[6.6,0.7,-2.4,1.6,1.4,1.6]].forEach(function(b, i){
+        var m = new THREE.Mesh(new THREE.BoxGeometry(b[3], b[4], b[5]), blockMats[i % 4]);
+        m.position.set(b[0], b[1], b[2]); m.receiveShadow = true; scene.add(m);
+      });
+      var ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 26),
+        new THREE.MeshStandardMaterial({ color: 0x343a42, roughness: 1 }));
+      ground.rotation.x = -Math.PI / 2; ground.position.z = -3;
+      ground.receiveShadow = true; scene.add(ground);
+
+      var mat = function(color){ return new THREE.MeshStandardMaterial({
+        color: color, roughness: 0.52, metalness: 0.02 }); };
+      var mats = {
+        head: mat(0xf7d117), arm: mat(0xf7d117),
+        torso: mat(0x1b7fc1), leg: mat(0x4db02f)
+      };
+      var char = new THREE.Group(); scene.add(char);
+      var part = function(geo, material, x, y, z, parent){
+        var m = new THREE.Mesh(geo, material);
+        m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+        (parent || char).add(m); return m;
+      };
+      /* 腳（貼埋）→ 身 → 手（同身同高）→ 頭（窄過身，圓角） */
+      part(roundedBox(THREE, 0.98, 2.0, 1.0, 0.10), mats.leg, -0.51, 1.0, 0);
+      part(roundedBox(THREE, 0.98, 2.0, 1.0, 0.10), mats.leg,  0.51, 1.0, 0);
+      part(roundedBox(THREE, 2.0, 2.0, 1.0, 0.10), mats.torso, 0, 3.0, 0);
+      var armGeo = roundedBox(THREE, 1.0, 2.0, 1.0, 0.10);
+      var armL = new THREE.Group(); armL.position.set(-1.52, 3.96, 0); char.add(armL);
+      var armR = new THREE.Group(); armR.position.set( 1.52, 3.96, 0); char.add(armR);
+      part(armGeo, mats.arm, 0, -0.96, 0, armL);
+      part(armGeo, mats.arm, 0, -0.96, 0, armR);
+      var headGroup = new THREE.Group(); headGroup.position.set(0, 4.62, 0); char.add(headGroup);
+      part(roundedBox(THREE, 1.28, 1.22, 1.18, 0.34), mats.head, 0, 0, 0, headGroup);
+      var faceMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false });
+      var facePlane = new THREE.Mesh(new THREE.PlaneGeometry(1.06, 1.06), faceMat);
+      facePlane.position.set(0, -0.02, 0.605); headGroup.add(facePlane);
+
+      /* 裝備 */
+      var hat = new THREE.Group(); hat.position.set(0, 0.52, 0); headGroup.add(hat);
+      var dome = new THREE.Mesh(new THREE.SphereGeometry(0.72, 28, 16, 0, Math.PI*2, 0, Math.PI/2), mat(0x00c853));
+      dome.scale.set(1, 0.72, 1); dome.castShadow = true; hat.add(dome);
+      var brim = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 0.10, 32), mat(0x00a344));
+      brim.position.y = 0.01; brim.castShadow = true; hat.add(brim);
+
+      var glasses = new THREE.Group(); glasses.position.set(0, 0.10, 0.64); headGroup.add(glasses);
+      var frameMat = mat(0x191b1e);
+      [-0.30, 0.30].forEach(function(x){
+        var lens = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.36),
+          new THREE.MeshBasicMaterial({ color: 0x7db8ff, transparent: true, opacity: 0.28, depthWrite: false }));
+        lens.position.set(x, 0, 0.01); glasses.add(lens);
+        [[0,0.20,0.52,0.07],[0,-0.20,0.52,0.07],[-0.245,0,0.07,0.46],[0.245,0,0.07,0.46]].forEach(function(b){
+          var bar = new THREE.Mesh(new THREE.BoxGeometry(b[2], b[3], 0.06), frameMat);
+          bar.position.set(x + b[0], b[1], 0.02); glasses.add(bar);
+        });
+      });
+      var bridge = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.07, 0.06), frameMat);
+      bridge.position.set(0, 0.06, 0.02); glasses.add(bridge);
+
+      var backpack = new THREE.Group(); backpack.position.set(0, 3.05, -0.82); char.add(backpack);
+      part(roundedBox(THREE, 1.45, 1.65, 0.62, 0.16), mat(0xffd21f), 0, 0, 0, backpack);
+      part(roundedBox(THREE, 0.92, 0.78, 0.18, 0.09), mat(0xe0ae00), 0, -0.28, -0.38, backpack);
+      [-0.58, 0.58].forEach(function(x){
+        var strap = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.55, 0.08), mat(0xe0ae00));
+        strap.position.set(x, 3.18, 0.54); strap.castShadow = true; char.add(strap);
+        backpack.userData["strap" + x] = strap;
+      });
+      var hoodieBits = new THREE.Group(); char.add(hoodieBits);
+      part(roundedBox(THREE, 1.02, 0.62, 0.14, 0.08), mat(0x00873a), 0, 2.42, 0.54, hoodieBits);
+      [-0.24, 0.24].forEach(function(x){
+        var cord = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.52, 10), mat(0xffffff));
+        cord.position.set(x, 3.62, 0.56); hoodieBits.add(cord);
+      });
+
+      three = { renderer: renderer, scene: scene, camera: camera, char: char,
+        armL: armL, armR: armR, headGroup: headGroup, mats: mats,
+        faceMat: faceMat, hat: hat, glasses: glasses, backpack: backpack,
+        hoodieBits: hoodieBits, rotY: -0.32, tilt: 0.04, camDist: camDist,
+        dragging: false, lastInteract: 0, faceShown: null };
+
+      /* 拖動旋轉 + 雙指縮放 */
+      var pointers = {}, pinchDist = 0;
+      stage.addEventListener("pointerdown", function(e){
+        if (e.target.closest && e.target.closest(".stage-tools")) return;
+        pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+        three.dragging = true; three.lastInteract = performance.now();
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      stage.addEventListener("pointermove", function(e){
+        if (!pointers[e.pointerId]) return;
+        var prev = pointers[e.pointerId];
+        var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+        pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+        three.lastInteract = performance.now();
+        var ids = Object.keys(pointers);
+        if (ids.length === 2) {
+          var a = pointers[ids[0]], b = pointers[ids[1]];
+          var d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (pinchDist) three.camDist = Math.max(7.6, Math.min(15.5, three.camDist * pinchDist / d));
+          pinchDist = d;
+        } else {
+          three.rotY += dx * 0.011;
+          three.tilt = Math.max(-0.28, Math.min(0.42, three.tilt + dy * 0.004));
+        }
+      });
+      var endPointer = function(e){
+        delete pointers[e.pointerId]; pinchDist = 0;
+        if (!Object.keys(pointers).length) three.dragging = false;
+        three.lastInteract = performance.now();
+      };
+      stage.addEventListener("pointerup", endPointer);
+      stage.addEventListener("pointercancel", endPointer);
+      stage.addEventListener("wheel", function(e){
+        e.preventDefault();
+        three.camDist = Math.max(7.6, Math.min(15.5, three.camDist + e.deltaY * 0.012));
+        three.lastInteract = performance.now();
+      }, { passive: false });
+      $("zoomInBtn").addEventListener("click", function(){
+        three.camDist = Math.max(7.6, three.camDist - 1.1); three.lastInteract = performance.now(); });
+      $("zoomOutBtn").addEventListener("click", function(){
+        three.camDist = Math.min(15.5, three.camDist + 1.1); three.lastInteract = performance.now(); });
+      $("resetViewBtn").addEventListener("click", function(){
+        three.rotY = -0.32; three.tilt = 0.04; three.camDist = 11.4;
+        three.lastInteract = performance.now(); });
+
+      resizeAvatar3D();
+      applyAvatar3D();
+      var clock = new THREE.Clock();
+      (function animate(){
+        requestAnimationFrame(animate);
+        if (!three || hub.hidden || !$("page-avatar").classList.contains("active")) return;
+        var t = clock.getElapsedTime();
+        var idle = performance.now() - three.lastInteract > 2600;
+        if (idle && !three.dragging && !reducedMotion.matches) three.rotY += 0.0038;
+        three.char.rotation.y = three.rotY;
+        three.char.rotation.x = three.tilt * 0.35;
+        var bob = reducedMotion.matches ? 0 : Math.sin(t * 1.9) * 0.055;
+        three.char.position.y = bob;
+        var sway = reducedMotion.matches ? 0 : Math.sin(t * 1.9) * 0.055;
+        three.armL.rotation.x = sway; three.armR.rotation.x = -sway;
+        three.headGroup.rotation.y = reducedMotion.matches ? 0 : Math.sin(t * 0.7) * 0.05;
+        three.camera.position.set(0, 3.1 + three.tilt * 2.2, three.camDist);
+        three.camera.lookAt(0, 2.62, 0);
+        three.renderer.render(three.scene, three.camera);
+      })();
+    } catch (err) {
+      three = null;
+      $("avatarFallback").hidden = false;
+      $("avatar3dNotice").hidden = false;
+      $("stageHint").hidden = true;
+    }
+  }
+  function resizeAvatar3D(){
+    if (!three) return;
+    var stage = $("avatarStage");
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    three.renderer.setSize(w, h, false);
+    three.camera.aspect = w / h;
+    three.camera.updateProjectionMatrix();
+  }
+  function applyAvatar3D(){
+    if (!three) return;
+    var a = normalizeAvatar(avatarConfig);
+    three.mats.head.color.set(a.headColor);
+    three.mats.arm.color.set(a.armColor);
+    three.mats.torso.color.set(a.hoodie ? "#00a344" : a.torsoColor);
+    three.mats.leg.color.set(a.legColor);
+    if (three.faceShown !== a.face) {
+      if (three.faceMat.map) three.faceMat.map.dispose();
+      three.faceMat.map = drawFaceTexture(window.THREE, a.face);
+      three.faceMat.needsUpdate = true;
+      three.faceShown = a.face;
+    }
+    three.hat.visible = a.hat;
+    three.glasses.visible = a.glasses;
+    three.backpack.visible = a.backpack;
+    Object.keys(three.backpack.userData).forEach(function(k){
+      three.backpack.userData[k].visible = a.backpack;
+    });
+    three.hoodieBits.visible = a.hoodie;
+  }
+  window.addEventListener("resize", resizeAvatar3D);
+  avatarConfig = defaultAvatar();
+  refreshAvatarUI();
+
+
   /* ---------- avatar market / owned ---------- */
   var CATS = ["全部","虛擬人偶","背景","身體","服裝","飾品","動畫","妝容"];
   var ICONS = {
@@ -1685,6 +2179,15 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       var g = $("eq-" + it.id);
       if (g) g.hidden = !it.equipped;
     });
+    if (!avatarConfig) avatarConfig = defaultAvatar();
+    ITEMS.forEach(function(it){
+      if (it.id === "hat") avatarConfig.hat = it.equipped;
+      if (it.id === "glasses") avatarConfig.glasses = it.equipped;
+      if (it.id === "backpack") avatarConfig.backpack = it.equipped;
+      if (it.id === "hoodie") avatarConfig.hoodie = it.equipped;
+    });
+    applyAvatar3D();
+    if (changedId) saveAvatarSoon();
     if (changedId){
       var cg = $("eq-" + changedId);
       if (cg && !cg.hidden){
