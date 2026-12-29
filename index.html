@@ -1694,22 +1694,48 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     d.backpack = !!a.backpack; d.hoodie = !!a.hoodie;
     return d;
   }
-  /* 2D 方塊角色（好友行／個人檔案／3D fallback 共用同一造型） */
+  /* Ali 俾嘅笑臉圖（透明底）：預設笑臉直接用呢張，唔再自己畫。
+     圖入面五官範圍 x310–713、y230–816（眼心 420/598,298），下面所有
+     表情都跟返呢個比例：細橢圓眼、眼距窄、笑弧闊而低。 */
+  var FACE_SMILE_URL = "https://cdn.jsdelivr.net/gh/mypassis/aliblox@main/avatar/face-smile.png";
+  var faceSmileImg = new Image();
+  var faceSmileLoaded = false, faceSmileFailed = false;
+  faceSmileImg.crossOrigin = "anonymous";
+  faceSmileImg.onload = function(){
+    faceSmileLoaded = true;
+    Array.prototype.forEach.call(document.querySelectorAll("image[data-face-smile]"),
+      function(el){ el.style.opacity = "1"; });
+    if (typeof three !== "undefined" && three && three.faceShown === "smile") {
+      three.faceShown = null; applyAvatar3D();
+    }
+  };
+  faceSmileImg.onerror = function(){ faceSmileFailed = true; };
+  faceSmileImg.src = FACE_SMILE_URL;
+
+  /* 2D 方塊角色（好友行／個人檔案／3D fallback 共用同一造型）
+     cy = 眼心高度；笑臉圖五官闊 30s，啱啱佔頭正面中間約一半。 */
   function faceSvgInner(face, cx, cy, s){
-    var eye = function(x){ return '<ellipse cx="' + x + '" cy="' + cy + '" rx="' + (4.2*s) +
-      '" ry="' + (7*s) + '" fill="#191b1e"/>'; };
-    if (face === "wink") return eye(cx - 15*s) +
-      '<path d="M' + (cx+7*s) + ' ' + cy + 'q' + (8*s) + ' ' + (-6*s) + ' ' + (16*s) + ' 0" stroke="#191b1e" stroke-width="' + (5*s) + '" fill="none" stroke-linecap="round"/>' +
-      '<path d="M' + (cx-14*s) + ' ' + (cy+16*s) + 'q' + (14*s) + ' ' + (13*s) + ' ' + (30*s) + ' ' + (2*s) + '" stroke="#191b1e" stroke-width="' + (5.5*s) + '" fill="none" stroke-linecap="round"/>';
-    if (face === "cool") return '<path d="M' + (cx-26*s) + ' ' + (cy-8*s) + 'h' + (52*s) + '" stroke="#191b1e" stroke-width="' + (6*s) + '" stroke-linecap="round"/>' +
-      '<rect x="' + (cx-25*s) + '" y="' + (cy-7*s) + '" width="' + (22*s) + '" height="' + (15*s) + '" rx="' + (4*s) + '" fill="#191b1e"/>' +
-      '<rect x="' + (cx+3*s) + '" y="' + (cy-7*s) + '" width="' + (22*s) + '" height="' + (15*s) + '" rx="' + (4*s) + '" fill="#191b1e"/>' +
-      '<path d="M' + (cx-8*s) + ' ' + (cy+20*s) + 'q' + (16*s) + ' ' + (6*s) + ' ' + (26*s) + ' ' + (-4*s) + '" stroke="#191b1e" stroke-width="' + (5.5*s) + '" fill="none" stroke-linecap="round"/>';
-    if (face === "surprised") return '<circle cx="' + (cx-15*s) + '" cy="' + cy + '" r="' + (6*s) + '" fill="#191b1e"/>' +
-      '<circle cx="' + (cx+15*s) + '" cy="' + cy + '" r="' + (6*s) + '" fill="#191b1e"/>' +
-      '<ellipse cx="' + cx + '" cy="' + (cy+19*s) + '" rx="' + (8*s) + '" ry="' + (10*s) + '" fill="#191b1e"/>';
-    return eye(cx - 15*s) + eye(cx + 15*s) +
-      '<path d="M' + (cx-16*s) + ' ' + (cy+15*s) + 'q' + (16*s) + ' ' + (16*s) + ' ' + (32*s) + ' 0" stroke="#191b1e" stroke-width="' + (5.5*s) + '" fill="none" stroke-linecap="round"/>';
+    var eye = function(x){ return '<ellipse cx="' + x + '" cy="' + cy + '" rx="' + (2.4*s) +
+      '" ry="' + (5.2*s) + '" fill="#191b1e"/>'; };
+    var smile = '<path d="M' + (cx-15*s) + ' ' + (cy+23.6*s) + 'q' + (15*s) + ' ' + (24.8*s) +
+      ' ' + (30*s) + ' 0" stroke="#191b1e" stroke-width="' + (2.4*s) +
+      '" fill="none" stroke-linecap="round"/>';
+    if (face === "wink") return eye(cx - 6.6*s) +
+      '<path d="M' + (cx+1.1*s) + ' ' + cy + 'q' + (5.5*s) + ' ' + (-4.5*s) + ' ' + (11*s) + ' 0" stroke="#191b1e" stroke-width="' + (2.2*s) + '" fill="none" stroke-linecap="round"/>' + smile;
+    if (face === "cool") return '<path d="M' + (cx-17*s) + ' ' + (cy-6*s) + 'h' + (34*s) + '" stroke="#191b1e" stroke-width="' + (2.6*s) + '" stroke-linecap="round"/>' +
+      '<rect x="' + (cx-16*s) + '" y="' + (cy-5*s) + '" width="' + (15*s) + '" height="' + (11*s) + '" rx="' + (3*s) + '" fill="#191b1e"/>' +
+      '<rect x="' + (cx+1*s) + '" y="' + (cy-5*s) + '" width="' + (15*s) + '" height="' + (11*s) + '" rx="' + (3*s) + '" fill="#191b1e"/>' +
+      '<path d="M' + (cx-7*s) + ' ' + (cy+26*s) + 'q' + (9*s) + ' ' + (7*s) + ' ' + (18*s) + ' ' + (-3*s) + '" stroke="#191b1e" stroke-width="' + (2.4*s) + '" fill="none" stroke-linecap="round"/>';
+    if (face === "surprised") return '<circle cx="' + (cx-6.6*s) + '" cy="' + cy + '" r="' + (3.4*s) + '" fill="#191b1e"/>' +
+      '<circle cx="' + (cx+6.6*s) + '" cy="' + cy + '" r="' + (3.4*s) + '" fill="#191b1e"/>' +
+      '<ellipse cx="' + cx + '" cy="' + (cy+27*s) + '" rx="' + (4.5*s) + '" ry="' + (5.8*s) + '" fill="#191b1e"/>';
+    /* 底層手畫同比例笑臉：圖未載入／俾網絡封咗都唔會出破圖 icon；
+       圖載入好先顯示，啱啱蓋住底層。 */
+    return eye(cx - 6.6*s) + eye(cx + 6.6*s) + smile +
+      (faceSmileFailed ? "" :
+        '<image data-face-smile href="' + FACE_SMILE_URL + '" x="' + (cx-38.1*s) +
+        '" y="' + (cy-22.2*s) + '" width="' + (76.2*s) + '" height="' + (76.2*s) +
+        '" style="opacity:' + (faceSmileLoaded ? "1" : "0") + '"/>');
   }
   function avatarSvg(cfg, cls){
     var a = normalizeAvatar(cfg);
@@ -1761,7 +1787,7 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
       var b = document.createElement("button");
       b.type = "button"; b.className = "face-btn"; b.setAttribute("data-face", f.id);
       b.innerHTML = '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 26Q7 11 30 10Q53 11 54 26L52 44Q51 50 44 50L16 50Q9 50 8 44Z" fill="#f7d117"/>' +
-        faceSvgInner(f.id, 30, 27, 0.62) + '</svg><span>' + f.name + '</span>';
+        faceSvgInner(f.id, 30, 25, 0.62) + '</svg><span>' + f.name + '</span>';
       b.addEventListener("click", function(){
         if (!avatarConfig) avatarConfig = defaultAvatar();
         avatarConfig.face = f.id;
@@ -1846,7 +1872,10 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     ].map(function(p){ return new THREE.Vector2(p[0], p[1]); });
     return new THREE.LatheGeometry(profile, 56);
   }
-  /* 表情版式跟返 rig 原本笑臉貼圖：眼心 (135,175)/(377,175)、眼 60×140、笑弧 y324–425。
+  /* 表情版式跟返 Ali 俾嘅笑臉圖比例（512 座標）：五官佔中間約一半闊，
+     眼心 (194,111)/(318,111)、眼 40×90 細橢圓、笑弧 x124–388、y319–450 闊而低。
+     笑臉直接貼佢張圖（等比例，唔拉伸）；圖未載入／載入唔到先用同比例手畫版。
+     其他表情跟同一版式，轉表情唔會跳位。
      mode "decal" = 模型 Face 貼圖（512×512，flipY 跟 glTF）；
      mode "patch" = 後備角色曲面貼片，橫向收窄令五官比例同模型一致。 */
   function drawFaceTexture(THREE, face, mode){
@@ -1860,29 +1889,34 @@ button:disabled{transform:none!important;box-shadow:none!important;cursor:not-al
     }
     g.fillStyle = "#191b1e"; g.strokeStyle = "#191b1e";
     g.lineCap = "round"; g.lineJoin = "round";
-    var eye = function(x){ g.beginPath(); g.ellipse(x, 175, 30, 70, 0, 0, Math.PI * 2); g.fill(); };
+    var eye = function(x){ g.beginPath(); g.ellipse(x, 111, 20, 45, 0, 0, Math.PI * 2); g.fill(); };
+    var smile = function(){
+      g.lineWidth = 20; g.beginPath(); g.moveTo(124, 319);
+      g.quadraticCurveTo(256, 581, 388, 319); g.stroke();
+    };
     if (face === "wink") {
-      eye(135);
-      g.lineWidth = 32; g.beginPath(); g.moveTo(322, 175);
-      g.quadraticCurveTo(377, 128, 432, 175); g.stroke();
-      g.lineWidth = 34; g.beginPath(); g.moveTo(132, 338);
-      g.quadraticCurveTo(262, 478, 392, 344); g.stroke();
+      eye(194);
+      g.lineWidth = 18; g.beginPath(); g.moveTo(276, 111);
+      g.quadraticCurveTo(318, 77, 360, 111); g.stroke();
+      smile();
     } else if (face === "cool") {
-      g.lineWidth = 30; g.beginPath(); g.moveTo(70, 148); g.lineTo(442, 148); g.stroke();
+      g.lineWidth = 16; g.beginPath(); g.moveTo(150, 78); g.lineTo(362, 78); g.stroke();
       g.beginPath();
-      if (g.roundRect) { g.roundRect(78, 140, 158, 108, 28); g.roundRect(276, 140, 158, 108, 28); }
-      else { g.rect(78, 140, 158, 108); g.rect(276, 140, 158, 108); }
+      if (g.roundRect) { g.roundRect(152, 72, 96, 74, 18); g.roundRect(264, 72, 96, 74, 18); }
+      else { g.rect(152, 72, 96, 74); g.rect(264, 72, 96, 74); }
       g.fill();
-      g.lineWidth = 34; g.beginPath(); g.moveTo(196, 362);
-      g.quadraticCurveTo(300, 406, 382, 338); g.stroke();
+      g.lineWidth = 20; g.beginPath(); g.moveTo(196, 356);
+      g.quadraticCurveTo(266, 400, 328, 330); g.stroke();
     } else if (face === "surprised") {
-      g.beginPath(); g.arc(135, 175, 44, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(377, 175, 44, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.ellipse(256, 372, 54, 66, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(194, 111, 27, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(318, 111, 27, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(256, 382, 36, 46, 0, 0, Math.PI * 2); g.fill();
+    } else if (faceSmileImg.complete && faceSmileImg.naturalWidth) {
+      /* 圖入面五官 x310–713、y230–816，縮到 x124–388、y66–450 */
+      g.drawImage(faceSmileImg, -79, -85, 671, 671);
     } else {
-      eye(135); eye(377);
-      g.lineWidth = 34; g.beginPath(); g.moveTo(122, 332);
-      g.quadraticCurveTo(256, 478, 390, 332); g.stroke();
+      eye(194); eye(318);
+      smile();
     }
     var tex = new THREE.CanvasTexture(c);
     tex.anisotropy = 4;
