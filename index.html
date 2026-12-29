@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/mypassis/aliblox@main/icon.png">
 <title>AliBlox</title>
 <style>
 *{box-sizing:border-box}
@@ -25,10 +25,11 @@ a{color:inherit;text-decoration:none}
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;
   height:60px;padding:0 18px;background:#121315;border-bottom:1px solid var(--line)}
-.wordmark{font-size:24px;font-weight:900;letter-spacing:.5px;white-space:nowrap;line-height:1}
-.wordmark .blox{color:var(--green)}
-.wordmark .tilt{display:inline-block;transform:rotate(-8deg);color:var(--green)}
-.search{flex:1;max-width:520px;margin:0 auto;position:relative}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-icon{width:34px;height:34px;border-radius:8px;display:block;flex:none}
+.wordmark{font-size:24px;font-weight:900;letter-spacing:.5px;white-space:nowrap;line-height:1;color:#fff}
+.pixel-a{width:.72em;height:.72em;vertical-align:baseline;margin-right:.07em;shape-rendering:crispEdges}
+.search{flex:1;min-width:0;max-width:520px;margin:0 auto;position:relative}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2.4;stroke-linecap:round}
 .search input{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;
   background:var(--panel);color:var(--text);padding:0 38px 0 38px;font-size:15px}
@@ -178,6 +179,8 @@ footer .wordmark{font-size:16px;color:var(--text)}
   main{padding:16px 16px 48px}
   .topbar{gap:10px;padding:0 12px}
   .wordmark{font-size:20px}
+  .brand{gap:8px}
+  .brand-icon{width:30px;height:30px}
   .player .edit-hint{display:none}
   .player .pname{max-width:76px}
   .hero{min-height:440px}
@@ -202,7 +205,10 @@ footer .wordmark{font-size:16px;color:var(--text)}
 <body>
 
 <header class="topbar">
-  <div class="wordmark" aria-label="AliBlox">ALI<span class="blox">BL<span class="tilt">O</span>X</span></div>
+  <div class="brand">
+    <img class="brand-icon" src="https://cdn.jsdelivr.net/gh/mypassis/aliblox@main/icon.png" alt="" width="34" height="34">
+    <div class="wordmark" role="img" aria-label="AliBlox"><svg class="pixel-a" viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path fill="#00e676" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg><span aria-hidden="true">LIBLOX</span></div>
+  </div>
   <div class="search" id="searchWrap">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
     <input id="searchInput" type="search" placeholder="搜尋遊戲…" aria-label="搜尋遊戲" autocomplete="off">
@@ -342,7 +348,7 @@ footer .wordmark{font-size:16px;color:var(--text)}
     </div>
 
     <footer>
-      <span class="wordmark">ALI<span class="blox">BLOX</span></span>
+      <span class="wordmark" role="img" aria-label="AliBlox"><svg class="pixel-a" viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path fill="#00e676" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg><span aria-hidden="true">LIBLOX</span></span>
       <span>· 自己整嘅遊戲平台</span>
     </footer>
   </main>
@@ -485,6 +491,8 @@ footer .wordmark{font-size:16px;color:var(--text)}
   var heroTitle = document.querySelector(".hero-title");
   if (heroLogo) imgFallback(heroLogo, function(){ if (heroTitle) heroTitle.hidden = false; });
   Array.prototype.forEach.call(document.querySelectorAll(".thumb img"), function(img){ imgFallback(img); });
+  var brandIcon = document.querySelector(".brand-icon");
+  if (brandIcon) imgFallback(brandIcon);
 
   /* in-page player: game loads on click only, nothing embedded in this file */
   var playerView = document.getElementById("playerView");
