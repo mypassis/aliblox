@@ -108,6 +108,51 @@ footer .wordmark{font-size:16px;color:var(--text)}
   max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* auth gate */
+[hidden]{display:none!important}
+.auth{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
+  padding:32px 20px calc(32px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#141619;overflow:hidden}
+.auth-blocks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.auth-inner{position:relative;z-index:1;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.auth-icon{width:92px;height:92px;border-radius:22px;background:var(--green);display:grid;place-items:center;
+  box-shadow:0 18px 42px rgba(0,0,0,.45);margin-bottom:22px}
+.auth-icon svg{width:60px;height:60px;shape-rendering:crispEdges}
+.auth-wordmark{font-size:clamp(44px,11vw,64px);font-weight:900;letter-spacing:1px;line-height:1;color:#fff;margin:0 0 40px}
+.auth-view{width:100%}
+.auth-bigbtn{display:block;width:100%;min-height:56px;border-radius:10px;font-size:17px;font-weight:800;padding:0 20px}
+.auth-bigbtn + .auth-bigbtn{margin-top:14px}
+.auth-btn-white{background:#fff;color:#191b1e;border:2px solid #fff}
+.auth-btn-white:hover{background:#e8eaed}
+.auth-btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85)}
+.auth-btn-outline:hover{background:rgba(255,255,255,.1)}
+.auth-links{margin-top:22px;display:flex;gap:26px;justify-content:center}
+.auth-link{border:0;background:transparent;color:#7db8ff;font-size:14px;font-weight:700;
+  min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+.auth-preview{margin-top:10px;color:var(--muted);text-decoration:none}
+.auth-preview:hover{color:#fff}
+.auth-card{width:100%;background:rgba(35,37,41,.92);border:1px solid var(--line);border-radius:18px;
+  padding:28px 24px;text-align:left;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.auth-card h2{margin:0 0 22px;font-size:26px;font-weight:900;text-align:center}
+.auth-field{margin-bottom:16px}
+.auth-field label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.auth-field input{width:100%;height:52px;border:1px solid var(--line);border-radius:10px;
+  background:#141619;color:var(--text);padding:0 14px;font-size:16px}
+.auth-field input::placeholder{color:#6f757e}
+.auth-field input.invalid{border-color:#ff5c5c}
+.auth-error{display:none;background:rgba(255,92,92,.14);border:1px solid rgba(255,92,92,.55);color:#ffb3b3;
+  border-radius:10px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.55;margin-bottom:16px}
+.auth-error.show{display:block}
+.auth-notice{display:none;background:rgba(0,200,83,.14);border:1px solid rgba(0,200,83,.55);color:#a7f0c2;
+  border-radius:10px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.6;margin-bottom:16px}
+.auth-notice.show{display:block}
+.auth-back{display:block;width:100%;min-height:48px;margin-top:14px;border:0;background:transparent;
+  color:var(--muted);font-size:15px;font-weight:800}
+.auth-back:hover{color:#fff}
+.topbar-login{flex:none;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.8);
+  background:transparent;color:#fff;font-weight:800;font-size:15px}
+.topbar-login:hover{background:rgba(255,255,255,.1)}
+
 @media (max-width:820px){
   .sidebar{display:none}
   main{padding:18px 16px 48px}
@@ -122,6 +167,12 @@ footer .wordmark{font-size:16px;color:var(--text)}
   .pixel-mark{width:82px;height:82px;border-radius:19px}
   .pixel-mark svg{width:54px;height:54px}
   .empty-panel p{font-size:16px}
+  .auth{padding-left:16px;padding-right:16px}
+  .auth-icon{width:80px;height:80px;border-radius:19px}
+  .auth-icon svg{width:52px;height:52px}
+  .auth-wordmark{margin-bottom:34px}
+  .auth-card{padding:24px 18px}
+  .topbar-login{padding:0 14px}
 }
 @media (prefers-reduced-motion:reduce){
   .toast{transition:none}
@@ -130,6 +181,75 @@ footer .wordmark{font-size:16px;color:var(--text)}
 </head>
 <body>
 
+<section class="auth" id="authGate" aria-label="AliBlox 登入">
+  <svg class="auth-blocks" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <rect x="60" y="70" width="54" height="54" fill="#1d2b1f"/><rect x="150" y="180" width="30" height="30" fill="#232529"/>
+    <rect x="90" y="420" width="70" height="70" fill="#1a241c"/><rect x="240" y="560" width="38" height="38" fill="#26302a"/>
+    <rect x="330" y="90" width="26" height="26" fill="#2b2e33"/><rect x="430" y="640" width="58" height="58" fill="#1d2b1f"/>
+    <rect x="560" y="60" width="34" height="34" fill="#232529"/><rect x="700" y="680" width="30" height="30" fill="#26302a"/>
+    <rect x="820" y="110" width="62" height="62" fill="#1a241c"/><rect x="960" y="300" width="34" height="34" fill="#2b2e33"/>
+    <rect x="1040" y="90" width="48" height="48" fill="#1d2b1f"/><rect x="1080" y="520" width="72" height="72" fill="#20261f"/>
+    <rect x="900" y="620" width="40" height="40" fill="#232529"/><rect x="180" y="690" width="46" height="46" fill="#20261f"/>
+    <rect x="40" y="260" width="28" height="28" fill="#26302a"/><rect x="1140" y="360" width="30" height="30" fill="#1d2b1f"/>
+    <rect x="640" y="120" width="20" height="20" fill="#2e4a33"/><rect x="300" y="330" width="20" height="20" fill="#2e4a33"/>
+    <rect x="880" y="450" width="22" height="22" fill="#2e4a33"/><rect x="480" y="180" width="18" height="18" fill="#363a40"/>
+    <rect x="760" y="240" width="18" height="18" fill="#363a40"/><rect x="140" y="540" width="18" height="18" fill="#2e4a33"/>
+  </svg>
+  <div class="auth-inner">
+    <div class="auth-icon" aria-hidden="true">
+      <svg viewBox="0 0 5 5" focusable="false"><path fill="#10240f" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg>
+    </div>
+    <h1 class="auth-wordmark" role="img" aria-label="AliBlox"><svg class="pixel-a" viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path fill="#00e676" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg><span aria-hidden="true">LIBLOX</span></h1>
+
+    <div class="auth-view" id="authHome">
+      <button class="auth-bigbtn auth-btn-white" type="button" id="goSignup">建立帳號</button>
+      <button class="auth-bigbtn auth-btn-outline" type="button" id="goSignin">登入</button>
+      <div class="auth-links">
+        <button class="auth-link" type="button" data-auth-soon="條款">條款</button>
+        <button class="auth-link" type="button" data-auth-soon="隱私權">隱私權</button>
+      </div>
+      <button class="auth-link auth-preview" type="button" id="previewHub">先睇下 AliBlox</button>
+    </div>
+
+    <form class="auth-view auth-card" id="signupForm" hidden novalidate>
+      <h2>建立帳號</h2>
+      <div class="auth-error" id="signupError" role="alert"></div>
+      <div class="auth-notice" id="signupNotice" role="status"></div>
+      <div class="auth-field">
+        <label for="signupName">用戶名</label>
+        <input id="signupName" type="text" maxlength="20" autocomplete="username" placeholder="諗個用戶名">
+      </div>
+      <div class="auth-field">
+        <label for="signupPass">密碼</label>
+        <input id="signupPass" type="password" autocomplete="new-password" placeholder="最少 6 個字">
+      </div>
+      <div class="auth-field">
+        <label for="signupPass2">確認密碼</label>
+        <input id="signupPass2" type="password" autocomplete="new-password" placeholder="再打多次密碼">
+      </div>
+      <button class="auth-bigbtn auth-btn-white" type="submit">建立帳號</button>
+      <button class="auth-back" type="button" data-auth-back>返回</button>
+    </form>
+
+    <form class="auth-view auth-card" id="signinForm" hidden novalidate>
+      <h2>登入</h2>
+      <div class="auth-error" id="signinError" role="alert"></div>
+      <div class="auth-notice" id="signinNotice" role="status"></div>
+      <div class="auth-field">
+        <label for="signinName">用戶名</label>
+        <input id="signinName" type="text" maxlength="20" autocomplete="username" placeholder="你嘅用戶名">
+      </div>
+      <div class="auth-field">
+        <label for="signinPass">密碼</label>
+        <input id="signinPass" type="password" autocomplete="current-password" placeholder="你嘅密碼">
+      </div>
+      <button class="auth-bigbtn auth-btn-white" type="submit">登入</button>
+      <button class="auth-back" type="button" data-auth-back>返回</button>
+    </form>
+  </div>
+</section>
+
+<div id="hub" hidden>
 <header class="topbar">
   <div class="brand">
     <img class="brand-icon" src="https://cdn.jsdelivr.net/gh/mypassis/aliblox@main/icon.png" alt="" width="34" height="34">
@@ -145,6 +265,7 @@ footer .wordmark{font-size:16px;color:var(--text)}
     <span class="pname" id="playerName">Ali</span>
     <span class="edit-hint">✎</span>
   </button>
+  <button class="topbar-login" id="hubLogin" type="button">登入</button>
   <form class="name-pop" id="namePop">
     <label for="nameInput">玩家名</label>
     <input id="nameInput" type="text" maxlength="16" autocomplete="off">
@@ -207,6 +328,8 @@ footer .wordmark{font-size:16px;color:var(--text)}
   </main>
 </div>
 
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -221,6 +344,87 @@ footer .wordmark{font-size:16px;color:var(--text)}
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
   }
+
+  /* auth gate: UI only until the shared AliBlox Firebase is connected.
+     Nothing is stored and no login is faked. */
+  var authGate = document.getElementById("authGate");
+  var hub = document.getElementById("hub");
+  var authHome = document.getElementById("authHome");
+  var signupForm = document.getElementById("signupForm");
+  var signinForm = document.getElementById("signinForm");
+
+  function showAuthView(view){
+    authHome.hidden = view !== "home";
+    signupForm.hidden = view !== "signup";
+    signinForm.hidden = view !== "signin";
+    if (view === "signup") document.getElementById("signupName").focus();
+    if (view === "signin") document.getElementById("signinName").focus();
+  }
+  document.getElementById("goSignup").addEventListener("click", function(){ showAuthView("signup"); });
+  document.getElementById("goSignin").addEventListener("click", function(){ showAuthView("signin"); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-auth-back]"), function(el){
+    el.addEventListener("click", function(){ showAuthView("home"); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-auth-soon]"), function(el){
+    el.addEventListener("click", function(){
+      showToast(el.getAttribute("data-auth-soon") + " 敬請期待");
+    });
+  });
+  document.getElementById("previewHub").addEventListener("click", function(){
+    authGate.hidden = true;
+    hub.hidden = false;
+    window.scrollTo(0, 0);
+  });
+  document.getElementById("hubLogin").addEventListener("click", function(){
+    hub.hidden = true;
+    authGate.hidden = false;
+    showAuthView("home");
+    window.scrollTo(0, 0);
+  });
+
+  function authFail(errorEl, noticeEl, inputs, msg, badInput){
+    noticeEl.classList.remove("show");
+    errorEl.textContent = msg;
+    errorEl.classList.add("show");
+    inputs.forEach(function(i){ i.classList.toggle("invalid", i === badInput); });
+    if (badInput) badInput.focus();
+  }
+  function authPending(errorEl, noticeEl, inputs, passInputs){
+    errorEl.classList.remove("show");
+    inputs.forEach(function(i){ i.classList.remove("invalid"); });
+    passInputs.forEach(function(i){ i.value = ""; });
+    noticeEl.textContent = "帳戶系統整緊，Firebase 連接好就可以正式註冊。";
+    noticeEl.classList.add("show");
+  }
+
+  signupForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("signupName");
+    var pass = document.getElementById("signupPass");
+    var pass2 = document.getElementById("signupPass2");
+    var err = document.getElementById("signupError");
+    var notice = document.getElementById("signupNotice");
+    var inputs = [name, pass, pass2];
+    if (!name.value.trim()) return authFail(err, notice, inputs, "用戶名唔可以係空㗎，填返先啦。", name);
+    if (!pass.value) return authFail(err, notice, inputs, "密碼唔可以係空㗎，填返先啦。", pass);
+    if (pass.value.length < 6) return authFail(err, notice, inputs, "密碼太短啦，最少要 6 個字。", pass);
+    if (!pass2.value) return authFail(err, notice, inputs, "要再打多次密碼確認㗎。", pass2);
+    if (pass.value !== pass2.value) return authFail(err, notice, inputs, "兩次打嘅密碼唔一樣，check 清楚再試。", pass2);
+    authPending(err, notice, inputs, [pass, pass2]);
+  });
+
+  signinForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("signinName");
+    var pass = document.getElementById("signinPass");
+    var err = document.getElementById("signinError");
+    var notice = document.getElementById("signinNotice");
+    var inputs = [name, pass];
+    if (!name.value.trim()) return authFail(err, notice, inputs, "用戶名唔可以係空㗎，填返先啦。", name);
+    if (!pass.value) return authFail(err, notice, inputs, "密碼唔可以係空㗎，填返先啦。", pass);
+    if (pass.value.length < 6) return authFail(err, notice, inputs, "密碼太短啦，最少要 6 個字。", pass);
+    authPending(err, notice, inputs, [pass]);
+  });
 
   /* categories: no games yet, every category shows the same empty state */
   var catButtons = Array.prototype.slice.call(document.querySelectorAll("[data-cat]"));
