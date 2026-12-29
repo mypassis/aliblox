@@ -11,105 +11,19 @@
 :root{
   --bg:#191b1e;--panel:#232529;--panel2:#2b2e33;--line:#363a40;
   --text:#f2f3f5;--muted:#a8adb5;--green:#00c853;--green2:#00a344;
-  --lime:#b6e61e;--yellow:#ffd21f;
+  --lime:#b6e61e;--yellow:#ffd21f;--blue:#7db8ff;
 }
 body{margin:0;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","PingFang TC","Microsoft JhengHei",sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-
-/* top bar */
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;
-  min-height:60px;padding:8px 18px;background:#121315;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;flex:none}
-.brand-icon{width:34px;height:34px;border-radius:8px;display:block;flex:none}
-.wordmark{font-size:24px;font-weight:900;letter-spacing:.5px;white-space:nowrap;line-height:1;color:#fff}
-.pixel-a{width:.72em;height:.72em;vertical-align:baseline;margin-right:.07em;shape-rendering:crispEdges}
-.search{flex:1;min-width:0;max-width:520px;margin:0 auto;position:relative}
-.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;
-  stroke:var(--muted);fill:none;stroke-width:2.4;stroke-linecap:round;pointer-events:none}
-.search input{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;
-  background:var(--panel);color:var(--text);padding:0 38px;font-size:15px}
-.search input::placeholder{color:var(--muted)}
-.search .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;
-  border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:18px;display:none}
-.search.has-text .clear{display:block}
-.player{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--text);
-  padding:6px 4px 6px 6px;border-radius:999px;min-height:44px;flex:none}
-.player:hover{background:var(--panel)}
-.avatar{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:linear-gradient(145deg,var(--lime),var(--green2));color:#10240f;font-weight:900;font-size:17px}
-.player .pname{font-weight:700;font-size:15px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.player .edit-hint{color:var(--muted);font-size:12px}
-.name-pop{position:absolute;top:66px;right:14px;z-index:60;width:min(300px,calc(100vw - 28px));
-  background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;
-  box-shadow:0 18px 44px rgba(0,0,0,.55);display:none}
-.name-pop.open{display:block}
-.name-pop label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700}
-.name-pop input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;
-  background:var(--bg);color:var(--text);padding:0 12px;font-size:16px}
-.name-pop .row{display:flex;gap:8px;margin-top:12px}
-.btn{border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:800;font-size:15px;
-  display:inline-flex;align-items:center;justify-content:center}
-.btn-green{background:var(--green);color:#fff}
-.btn-green:hover{background:var(--green2)}
-.btn-ghost{background:var(--panel);color:var(--text);border:1px solid var(--line)}
-.name-pop .btn{flex:1}
-
-/* layout */
-.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto}
-.sidebar{position:sticky;top:60px;width:212px;flex:none;height:calc(100vh - 60px);
-  padding:18px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
-.nav-item{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 14px;
-  border:0;border-radius:10px;background:transparent;color:var(--text);font-size:15px;font-weight:700;text-align:left}
-.nav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;
-  stroke-linecap:round;stroke-linejoin:round;flex:none}
-.nav-item:hover{background:var(--panel)}
-.nav-item.active{background:var(--panel2)}
-.nav-item.soon{color:var(--muted)}
-.soon-pill{margin-left:auto;font-size:11px;font-weight:800;color:#191b1e;background:var(--yellow);
-  border-radius:999px;padding:3px 8px;white-space:nowrap}
-.side-foot{margin-top:auto;padding:12px 14px;color:var(--muted);font-size:12px;line-height:1.6}
-main{flex:1;min-width:0;padding:26px 26px 56px}
-
-/* empty state */
-.section-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px}
-.section-head h2{margin:0;font-size:24px;font-weight:900}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
-.chip{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);
-  background:var(--panel);color:var(--text);font-weight:800;font-size:14px}
-.chip:hover{background:var(--panel2)}
-.chip.active{background:#fff;color:#191b1e;border-color:#fff}
-.empty-panel{min-height:min(560px,calc(100vh - 190px));display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;padding:56px 24px;
-  background:radial-gradient(720px 420px at 50% 0%,#22301f 0%,var(--panel) 58%);
-  border:1px solid var(--line);border-radius:20px}
-.pixel-mark{width:96px;height:96px;border-radius:22px;background:var(--green);
-  display:grid;place-items:center;margin-bottom:28px;box-shadow:0 18px 38px rgba(0,0,0,.35)}
-.pixel-mark svg{width:62px;height:62px;shape-rendering:crispEdges}
-.empty-panel h1{margin:0;font-size:clamp(32px,5vw,52px);line-height:1.2;font-weight:900;letter-spacing:1px}
-.empty-panel p{margin:18px 0 0;max-width:520px;color:var(--muted);font-size:17px;line-height:1.75}
-.pixel-row{display:flex;gap:8px;margin-top:34px}
-.pixel-row span{width:12px;height:12px;background:#3a3e45}
-.pixel-row span:nth-child(2){background:var(--green)}
-.pixel-row span:nth-child(3){background:var(--lime)}
-.pixel-row span:nth-child(4){background:var(--yellow)}
-footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);
-  color:var(--muted);font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-footer .wordmark{font-size:16px;color:var(--text)}
-
-/* toast */
-.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  transform:translate(-50%,16px);z-index:80;background:#fff;color:#191b1e;font-weight:800;font-size:15px;
-  border-radius:999px;padding:13px 22px;box-shadow:0 14px 36px rgba(0,0,0,.5);
-  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
-  max-width:calc(100vw - 32px);text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-/* auth gate */
 [hidden]{display:none!important}
+.pixel-a{width:.72em;height:.72em;vertical-align:baseline;margin-right:.07em;shape-rendering:crispEdges}
+.wordmark{font-weight:900;letter-spacing:.5px;line-height:1;color:#fff;white-space:nowrap}
+
+/* ---------- auth gate ---------- */
 .auth{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
   padding:32px 20px calc(32px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:#141619;overflow:hidden}
@@ -118,7 +32,7 @@ footer .wordmark{font-size:16px;color:var(--text)}
 .auth-icon{width:92px;height:92px;border-radius:22px;background:var(--green);display:grid;place-items:center;
   box-shadow:0 18px 42px rgba(0,0,0,.45);margin-bottom:22px}
 .auth-icon svg{width:60px;height:60px;shape-rendering:crispEdges}
-.auth-wordmark{font-size:clamp(44px,11vw,64px);font-weight:900;letter-spacing:1px;line-height:1;color:#fff;margin:0 0 40px}
+.auth-wordmark{font-size:clamp(44px,11vw,64px);margin:0 0 40px}
 .auth-view{width:100%}
 .auth-bigbtn{display:block;width:100%;min-height:56px;border-radius:10px;font-size:17px;font-weight:800;padding:0 20px}
 .auth-bigbtn + .auth-bigbtn{margin-top:14px}
@@ -127,7 +41,7 @@ footer .wordmark{font-size:16px;color:var(--text)}
 .auth-btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85)}
 .auth-btn-outline:hover{background:rgba(255,255,255,.1)}
 .auth-links{margin-top:22px;display:flex;gap:26px;justify-content:center}
-.auth-link{border:0;background:transparent;color:#7db8ff;font-size:14px;font-weight:700;
+.auth-link{border:0;background:transparent;color:var(--blue);font-size:14px;font-weight:700;
   min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px}
 .auth-preview{margin-top:10px;color:var(--muted);text-decoration:none}
 .auth-preview:hover{color:#fff}
@@ -149,38 +63,234 @@ footer .wordmark{font-size:16px;color:var(--text)}
 .auth-back{display:block;width:100%;min-height:48px;margin-top:14px;border:0;background:transparent;
   color:var(--muted);font-size:15px;font-weight:800}
 .auth-back:hover{color:#fff}
-.topbar-login{flex:none;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.8);
-  background:transparent;color:#fff;font-weight:800;font-size:15px}
-.topbar-login:hover{background:rgba(255,255,255,.1)}
 
-@media (max-width:820px){
-  .sidebar{display:none}
-  main{padding:18px 16px 48px}
-  .topbar{gap:10px;padding:8px 12px}
-  .wordmark{font-size:20px}
-  .brand{gap:8px}
-  .brand-icon{width:30px;height:30px}
-  .player .edit-hint,.player .pname{display:none}
-  .section-head h2{font-size:21px}
-  .chips{margin-left:0}
-  .empty-panel{min-height:calc(100vh - 210px);padding:44px 20px}
-  .pixel-mark{width:82px;height:82px;border-radius:19px}
-  .pixel-mark svg{width:54px;height:54px}
-  .empty-panel p{font-size:16px}
-  .auth{padding-left:16px;padding-right:16px}
-  .auth-icon{width:80px;height:80px;border-radius:19px}
-  .auth-icon svg{width:52px;height:52px}
-  .auth-wordmark{margin-bottom:34px}
-  .auth-card{padding:24px 18px}
-  .topbar-login{padding:0 14px}
+/* ---------- app shell: left tab bar + main column ---------- */
+.shell{display:flex;align-items:stretch;min-height:100vh;min-height:100dvh}
+.rail{position:sticky;top:0;height:100vh;height:100dvh;width:84px;flex:none;
+  display:flex;flex-direction:column;align-items:stretch;gap:6px;
+  padding:16px 8px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#121315;border-right:1px solid var(--line);z-index:40}
+.rail-tab{display:flex;flex-direction:column;align-items:center;gap:5px;
+  min-height:64px;padding:10px 2px;border:0;border-radius:12px;background:transparent;
+  color:var(--muted);font-size:12px;font-weight:700}
+.rail-tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.rail-tab:hover{background:var(--panel);color:var(--text)}
+.rail-tab.active{background:var(--panel2);color:#fff}
+.rail-avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--lime),var(--green2));color:#10240f;font-weight:900;font-size:14px}
+.maincol{flex:1;min-width:0;display:flex;flex-direction:column}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;
+  min-height:60px;padding:8px 18px;background:rgba(18,19,21,.96);border-bottom:1px solid var(--line)}
+.topbar .wordmark{font-size:22px;flex:none}
+.page-title{font-size:21px;font-weight:900;flex:none;margin:0}
+.search{flex:1;min-width:0;max-width:520px;margin:0 auto;position:relative}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;
+  stroke:var(--muted);fill:none;stroke-width:2.4;stroke-linecap:round;pointer-events:none}
+.search input{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;
+  background:var(--panel);color:var(--text);padding:0 38px;font-size:15px}
+.search input::placeholder{color:var(--muted)}
+.search .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;
+  border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:16px;display:none}
+.search.has-text .clear{display:block}
+.top-actions{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
+.money-btn{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border:0;
+  border-radius:10px;background:transparent;font-weight:800;font-size:15px}
+.money-btn:hover{background:var(--panel)}
+.money-btn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linejoin:round}
+.icon-btn{position:relative;width:44px;height:44px;border:0;border-radius:10px;background:transparent;
+  display:grid;place-items:center}
+.icon-btn:hover{background:var(--panel)}
+.icon-btn svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge-dot{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;
+  background:#2f7bff;border:2px solid #121315}
+
+main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:22px 22px 56px}
+.page{display:none}
+.page.active{display:block}
+.sec-head{display:flex;align-items:center;gap:8px;margin:30px 0 14px}
+.sec-head:first-child{margin-top:2px}
+.sec-head h2{margin:0;font-size:20px;font-weight:900}
+.sec-head .chev{color:var(--muted);font-size:18px;font-weight:900}
+.sec-sub{color:var(--muted);font-size:13px;margin:-8px 0 14px}
+
+/* friends row */
+.friends-row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.friend{display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;
+  border:0;background:transparent;padding:2px 0;text-align:center}
+.friend .face{position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+  background:var(--panel2);font-size:30px;font-weight:900;color:#fff}
+.friend .face svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.friend .online{position:absolute;right:2px;bottom:4px;width:16px;height:16px;border-radius:50%;
+  background:#2ee06f;border:3px solid var(--bg)}
+.friend .fname{font-size:13px;font-weight:700;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.friend .fstatus{font-size:11.5px;color:var(--muted);max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.friend.preview .face{background:linear-gradient(145deg,#2e4a33,var(--panel2));border:2px dashed #4a7a52}
+.friends-hint{flex-basis:100%;color:var(--muted);font-size:14px;line-height:1.6;margin:2px 0 0}
+
+/* game tiles */
+.tile-grid-wide{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tile-grid-sq{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{border:0;background:transparent;padding:0;text-align:left;min-width:0}
+.tile .thumb{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);
+  background:
+    linear-gradient(45deg,rgba(0,200,83,.20) 25%,transparent 25%,transparent 75%,rgba(0,200,83,.20) 75%),
+    linear-gradient(45deg,rgba(182,230,30,.14) 25%,transparent 25%,transparent 75%,rgba(182,230,30,.14) 75%),
+    radial-gradient(420px 240px at 50% 0%,#26302a 0%,var(--panel) 65%);
+  background-size:36px 36px,36px 36px,100% 100%;
+  background-position:0 0,18px 18px,0 0;
+  display:grid;place-items:center}
+.tile.wide .thumb{aspect-ratio:16/9}
+.tile.sq .thumb{aspect-ratio:1/1}
+.tile .thumb svg{width:52px;height:52px;shape-rendering:crispEdges;opacity:.9}
+.tile:hover .thumb{border-color:#4a7a52}
+.tile .gname{display:block;margin-top:9px;font-size:14.5px;font-weight:700;line-height:1.35}
+.tile .gmeta{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}
+
+/* filter pills */
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 6px}
+.pill{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);font-weight:800;font-size:14px}
+.pill:hover{background:var(--panel2)}
+.pill.solid{background:#fff;color:#191b1e;border-color:#fff}
+
+/* chat */
+.chat-search{max-width:none;margin:0 0 16px}
+.chat-row{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;
+  border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left;margin-bottom:10px}
+.chat-row:hover{background:var(--panel2)}
+.chat-row .cicon{width:44px;height:44px;border-radius:12px;background:var(--panel2);flex:none;
+  display:grid;place-items:center}
+.chat-row .cicon svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chat-row .ctitle{font-weight:800;font-size:15.5px}
+.chat-row .csub{color:var(--muted);font-size:13px;margin-top:2px}
+.empty-box{border:1px dashed var(--line);border-radius:16px;padding:44px 22px;text-align:center;
+  color:var(--muted);font-size:15.5px;line-height:1.75;background:var(--panel)}
+.empty-box .big{font-size:19px;font-weight:900;color:var(--text);display:block;margin-bottom:6px}
+
+/* avatar / market */
+.avatar-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.market-toggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:4px;margin-bottom:16px}
+.market-toggle button{min-height:40px;padding:0 26px;border:0;border-radius:999px;background:transparent;
+  font-weight:800;font-size:15px;color:var(--muted)}
+.market-toggle button.active{background:#fff;color:#191b1e}
+.cat-tabs{display:flex;flex-wrap:wrap;gap:4px 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.cat-tab{min-height:44px;padding:0 2px;border:0;background:transparent;color:var(--muted);
+  font-weight:800;font-size:15px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.cat-tab.active{color:#fff;border-bottom-color:#fff}
+.item-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.item{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px;text-align:left}
+.item .ithumb{aspect-ratio:1/1;border-radius:10px;background:radial-gradient(220px 160px at 50% 0%,#2b332c,var(--panel2) 70%);
+  display:grid;place-items:center;margin-bottom:11px}
+.item .ithumb svg{width:64px;height:64px}
+.item .iname{display:block;font-weight:800;font-size:14.5px;line-height:1.35}
+.item .iprice{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:13px;font-weight:700;margin-top:4px}
+.item .iprice svg{width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linejoin:round}
+.item .iact{margin-top:11px;width:100%;min-height:42px;border-radius:9px;border:0;font-weight:800;font-size:14px}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green2)}
+.btn-ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn-white{background:#fff;color:#191b1e}
+.preview-panel{position:sticky;top:82px;border:1px solid var(--line);border-radius:18px;
+  background:radial-gradient(360px 260px at 50% 0%,#26302a,var(--panel) 68%);padding:20px;text-align:center}
+.preview-panel .balance{display:flex;justify-content:flex-end;align-items:center;gap:6px;
+  font-weight:800;font-size:15px}
+.preview-panel .balance svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;stroke-linejoin:round}
+.char-svg{width:min(220px,70vw);height:auto;margin:8px auto 4px;display:block}
+.preview-panel .pname2{font-size:18px;font-weight:900}
+.preview-panel .puname{color:var(--muted);font-size:13.5px;margin-top:2px}
+.wearing{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.7;min-height:22px}
+
+/* more grid */
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.more-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  min-height:118px;border:1px solid var(--line);border-radius:14px;background:var(--panel);
+  font-weight:800;font-size:15px;padding:16px 8px}
+.more-tile:hover{background:var(--panel2)}
+.more-tile svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.logout-btn{display:block;width:100%;min-height:54px;margin-top:26px;border-radius:10px;
+  border:2px solid rgba(255,255,255,.75);background:transparent;color:#fff;font-weight:800;font-size:16px}
+.logout-btn:hover{background:rgba(255,255,255,.08)}
+.more-links{display:flex;gap:26px;justify-content:center;margin-top:18px}
+.more-links button{border:0;background:transparent;color:var(--muted);font-size:13.5px;font-weight:700;
+  min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+
+/* modal panels */
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.62);display:none;
+  align-items:flex-end;justify-content:center;padding:0}
+.overlay.open{display:flex}
+.sheet{width:min(480px,100%);max-height:88vh;max-height:88dvh;overflow:auto;background:var(--panel);
+  border:1px solid var(--line);border-radius:20px 20px 0 0;padding:24px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sheet-head h3{margin:0;font-size:19px;font-weight:900;flex:1}
+.sheet-close{width:40px;height:40px;border:0;border-radius:10px;background:var(--panel2);
+  color:var(--muted);font-size:17px;flex:none}
+.sheet p{color:var(--muted);line-height:1.7;font-size:14.5px}
+.sheet .row{display:flex;gap:10px}
+.sheet .row input{flex:1;min-width:0;height:48px;border:1px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--text);padding:0 13px;font-size:16px}
+.sheet .row .btn{min-height:48px;padding:0 22px;border-radius:10px;border:0;font-weight:800;flex:none}
+.sheet-note{display:none;margin-top:14px;background:rgba(0,200,83,.13);border:1px solid rgba(0,200,83,.5);
+  color:#a7f0c2;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.6}
+.sheet-note.show{display:block}
+.profile-top{display:flex;flex-direction:column;align-items:center;text-align:center}
+.profile-top .char-svg{width:150px}
+.demo-pill{display:inline-block;background:var(--yellow);color:#191b1e;font-size:12px;font-weight:900;
+  border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.profile-name{font-size:22px;font-weight:900;margin-top:6px}
+.profile-uname{color:var(--muted);font-size:14px;margin-top:2px}
+.profile-bio{color:var(--text);font-size:14.5px;line-height:1.7;margin:14px 0 0}
+.profile-status{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:12px;
+  font-size:14px;font-weight:700;color:var(--muted)}
+.profile-status .dot{width:11px;height:11px;border-radius:50%;background:#2ee06f}
+.profile-actions{display:flex;gap:10px;margin-top:20px}
+.profile-actions button{flex:1;min-height:50px;border-radius:10px;border:0;font-weight:800;font-size:15px}
+.profile-actions button:disabled{background:var(--panel2);color:#6f757e;cursor:not-allowed}
+.status-toggle{margin-top:14px;width:100%;min-height:44px;border:1px dashed var(--line);border-radius:10px;
+  background:transparent;color:var(--muted);font-weight:700;font-size:13.5px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);z-index:90;background:#fff;color:#191b1e;font-weight:800;font-size:15px;
+  border-radius:999px;padding:13px 22px;box-shadow:0 14px 36px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:700px){
+  .overlay{align-items:center;padding:22px}
+  .sheet{border-radius:20px}
 }
-@media (prefers-reduced-motion:reduce){
-  .toast{transition:none}
+@media (max-width:900px){
+  .avatar-layout{grid-template-columns:1fr}
+  .preview-panel{position:static;order:-1}
+  .item-grid{grid-template-columns:repeat(3,1fr)}
 }
+@media (max-width:640px){
+  .rail{width:62px;padding:12px 4px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .rail-tab{min-height:58px;font-size:11px}
+  .rail-tab svg{width:22px;height:22px}
+  .topbar{gap:8px;padding:8px 10px}
+  .topbar .wordmark{font-size:17px}
+  .page-title{font-size:18px}
+  .money-btn{padding:0 4px}
+  main{padding:18px 14px 48px}
+  .tile-grid-wide{grid-template-columns:1fr}
+  .tile-grid-sq{grid-template-columns:repeat(2,1fr);gap:14px}
+  .more-grid{grid-template-columns:repeat(2,1fr)}
+  .item-grid{grid-template-columns:repeat(2,1fr)}
+  .friend{width:80px}
+  .friend .face{width:66px;height:66px}
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
 
+<!-- ============ auth gate ============ -->
 <section class="auth" id="authGate" aria-label="AliBlox 登入">
   <svg class="auth-blocks" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <rect x="60" y="70" width="54" height="54" fill="#1d2b1f"/><rect x="150" y="180" width="30" height="30" fill="#232529"/>
@@ -199,14 +309,14 @@ footer .wordmark{font-size:16px;color:var(--text)}
     <div class="auth-icon" aria-hidden="true">
       <svg viewBox="0 0 5 5" focusable="false"><path fill="#10240f" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg>
     </div>
-    <h1 class="auth-wordmark" role="img" aria-label="AliBlox"><svg class="pixel-a" viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path fill="#00e676" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg><span aria-hidden="true">LIBLOX</span></h1>
+    <h1 class="wordmark auth-wordmark" role="img" aria-label="AliBlox"><svg class="pixel-a" viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path fill="#00e676" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg><span aria-hidden="true">LIBLOX</span></h1>
 
     <div class="auth-view" id="authHome">
       <button class="auth-bigbtn auth-btn-white" type="button" id="goSignup">建立帳號</button>
       <button class="auth-bigbtn auth-btn-outline" type="button" id="goSignin">登入</button>
       <div class="auth-links">
-        <button class="auth-link" type="button" data-auth-soon="條款">條款</button>
-        <button class="auth-link" type="button" data-auth-soon="隱私權">隱私權</button>
+        <button class="auth-link" type="button" data-soon="條款">條款</button>
+        <button class="auth-link" type="button" data-soon="隱私權">隱私權</button>
       </div>
       <button class="auth-link auth-preview" type="button" id="previewHub">先睇下 AliBlox</button>
     </div>
@@ -249,85 +359,197 @@ footer .wordmark{font-size:16px;color:var(--text)}
   </div>
 </section>
 
-<div id="hub" hidden>
-<header class="topbar">
-  <div class="brand">
-    <img class="brand-icon" src="https://cdn.jsdelivr.net/gh/mypassis/aliblox@main/icon.png" alt="" width="34" height="34">
-    <div class="wordmark" role="img" aria-label="AliBlox"><svg class="pixel-a" viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path fill="#00e676" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg><span aria-hidden="true">LIBLOX</span></div>
-  </div>
-  <div class="search" id="searchWrap">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-    <input id="searchInput" type="search" placeholder="搜尋遊戲…" aria-label="搜尋遊戲" autocomplete="off">
-    <button class="clear" id="searchClear" type="button" aria-label="清除搜尋">✕</button>
-  </div>
-  <button class="player" id="playerBtn" type="button" aria-haspopup="true" aria-expanded="false" title="改玩家名">
-    <span class="avatar" id="avatar">A</span>
-    <span class="pname" id="playerName">Ali</span>
-    <span class="edit-hint">✎</span>
-  </button>
-  <button class="topbar-login" id="hubLogin" type="button">登入</button>
-  <form class="name-pop" id="namePop">
-    <label for="nameInput">玩家名</label>
-    <input id="nameInput" type="text" maxlength="16" autocomplete="off">
-    <div class="row">
-      <button class="btn btn-ghost" type="button" id="nameCancel">取消</button>
-      <button class="btn btn-green" type="submit">儲存</button>
-    </div>
-  </form>
-</header>
-
-<div class="layout">
-  <nav class="sidebar" aria-label="分類">
-    <button class="nav-item active" type="button" data-cat="all">
-      <svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>首頁
+<!-- ============ app shell ============ -->
+<div class="shell" id="hub" hidden>
+  <nav class="rail" aria-label="主要分頁">
+    <button class="rail-tab active" type="button" data-tab="home">
+      <svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
+      <span>首頁</span>
     </button>
-    <button class="nav-item" type="button" data-cat="multi">
-      <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.7.8 2.5 2.4 2.5 5.1"/></svg>多人遊戲
+    <button class="rail-tab" type="button" data-tab="charts">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+      <span>圖表</span>
     </button>
-    <button class="nav-item" type="button" data-cat="horror">
-      <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 1 7 7v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 20V10a7 7 0 0 1 7-7z"/><circle cx="9.5" cy="11" r=".6" fill="currentColor"/><circle cx="14.5" cy="11" r=".6" fill="currentColor"/></svg>恐怖
+    <button class="rail-tab" type="button" data-tab="chat">
+      <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+      <span>聊天</span>
     </button>
-    <button class="nav-item" type="button" data-cat="sim">
-      <svg viewBox="0 0 24 24"><path d="M4 21V9l6-5v17M10 21V12h6v9M16 21V7l4 3v11M2 21h20"/></svg>模擬
+    <button class="rail-tab" type="button" data-tab="avatar">
+      <span class="rail-avatar" aria-hidden="true">A</span>
+      <span>我</span>
     </button>
-    <button class="nav-item soon" type="button" data-soon="朋友">
-      <svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c0-3.3 2.7-5.5 6-5.5 1.4 0 2.7.4 3.7 1.2M18 15v6M15 18h6"/></svg>朋友
-      <span class="soon-pill">即將推出</span>
+    <button class="rail-tab" type="button" data-tab="more">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/><circle cx="16" cy="12" r=".8" fill="currentColor"/></svg>
+      <span>更多</span>
     </button>
-    <button class="nav-item soon" type="button" data-soon="排行榜">
-      <svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 21h7M12 17l-2 4h4z"/></svg>排行榜
-      <span class="soon-pill">即將推出</span>
-    </button>
-    <div class="side-foot">新遊戲由零開始製作，<br>做好就會放喺呢度。</div>
   </nav>
 
-  <main>
-    <div class="section-head">
-      <h2>遊戲一覽</h2>
-      <div class="chips" role="group" aria-label="遊戲分類">
-        <button class="chip active" type="button" data-cat="all">全部</button>
-        <button class="chip" type="button" data-cat="multi">多人</button>
-        <button class="chip" type="button" data-cat="horror">恐怖</button>
-        <button class="chip" type="button" data-cat="sim">模擬</button>
+  <div class="maincol">
+    <header class="topbar">
+      <div class="wordmark" id="topLogo" role="img" aria-label="AliBlox"><svg class="pixel-a" viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path fill="#00e676" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg><span aria-hidden="true">LIBLOX</span></div>
+      <h1 class="page-title" id="topTitle" hidden>圖表</h1>
+      <div class="search" id="searchWrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" placeholder="搜尋" aria-label="搜尋" autocomplete="off">
+        <button class="clear" id="searchClear" type="button" aria-label="清除搜尋">✕</button>
       </div>
-    </div>
-
-    <section class="empty-panel" aria-label="暫時未有遊戲">
-      <div class="pixel-mark" aria-hidden="true">
-        <svg viewBox="0 0 5 5" focusable="false"><path fill="#10240f" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg>
+      <div class="top-actions">
+        <button class="money-btn" id="moneyBtn" type="button" aria-label="Ali 幣餘額">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.2"/></svg>
+          <span>0</span>
+        </button>
+        <button class="icon-btn" id="bellBtn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16H6c1.2-1.6 2-3 2-6a4 4 0 0 1 8 0c0 3 .8 4.4 2 6zM10 19a2.2 2.2 0 0 0 4 0"/></svg>
+          <span class="badge-dot" aria-hidden="true"></span>
+        </button>
       </div>
-      <h1>遊戲整緊，敬請期待。</h1>
-      <p>AliBlox 嘅新遊戲會由零開始製作。整好之後，第一時間會放喺呢度俾大家玩。</p>
-      <div class="pixel-row" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-    </section>
+    </header>
 
-    <footer>
-      <span class="wordmark" role="img" aria-label="AliBlox"><svg class="pixel-a" viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path fill="#00e676" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg><span aria-hidden="true">LIBLOX</span></span>
-      <span>· 自己整嘅遊戲平台</span>
-    </footer>
-  </main>
+    <main>
+      <!-- ===== 首頁 ===== -->
+      <section class="page active" id="page-home" aria-label="首頁">
+        <div class="sec-head"><h2>好友</h2><span class="chev" aria-hidden="true">›</span></div>
+        <div class="friends-row">
+          <button class="friend" type="button" id="addFriendBtn">
+            <span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c0-3.3 2.7-5.5 6-5.5 1.4 0 2.7.4 3.7 1.2M18 15v6M15 18h6"/></svg></span>
+            <span class="fname">新增好友</span>
+          </button>
+          <button class="friend preview" type="button" id="previewProfileBtn">
+            <span class="face">預<span class="online" aria-hidden="true"></span></span>
+            <span class="fname">預覽個人檔案</span>
+            <span class="fstatus">示範版面</span>
+          </button>
+          <p class="friends-hint">未有好友，撳「新增好友」搜尋用戶名。</p>
+        </div>
+
+        <!-- Continue section is added by JS only after a game has been played -->
+        <div id="continueSlot"></div>
+
+        <div class="sec-head"><h2>推薦給您</h2></div>
+        <div class="tile-grid-wide" data-tiles="wide:2"></div>
+
+        <div class="sec-head"><h2>為您精選</h2></div>
+        <div class="tile-grid-sq" data-tiles="sq:4"></div>
+      </section>
+
+      <!-- ===== 圖表 ===== -->
+      <section class="page" id="page-charts" aria-label="圖表">
+        <div class="pills">
+          <button class="pill solid" type="button" data-pill="標準平板">標準平板 ▾</button>
+          <button class="pill" type="button" data-pill="所有位置">所有位置 ▾</button>
+        </div>
+        <div class="sec-head"><h2>熱門趨勢</h2><span class="chev" aria-hidden="true">›</span></div>
+        <div class="tile-grid-sq" data-tiles="sq:4"></div>
+        <div class="sec-head"><h2>迅速崛起</h2><span class="chev" aria-hidden="true">›</span></div>
+        <div class="tile-grid-sq" data-tiles="sq:4"></div>
+        <div class="sec-head"><h2>目前熱門遊戲</h2><span class="chev" aria-hidden="true">›</span></div>
+        <p class="sec-sub">所有裝置和地點的結果</p>
+        <div class="tile-grid-sq" data-tiles="sq:4"></div>
+      </section>
+
+      <!-- ===== 聊天 ===== -->
+      <section class="page" id="page-chat" aria-label="聊天">
+        <div class="search chat-search" id="chatSearchWrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="chatSearchInput" type="search" placeholder="搜尋" aria-label="搜尋對話" autocomplete="off">
+          <button class="clear" id="chatSearchClear" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+        <button class="chat-row" type="button" data-soon="建立隊伍">
+          <span class="cicon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.7.8 2.5 2.4 2.5 5.1"/></svg></span>
+          <span><span class="ctitle">建立隊伍</span><div class="csub">一齊加入體驗</div></span>
+        </button>
+        <button class="chat-row" type="button" data-soon="社群">
+          <span class="cicon"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14.5 15.4c2.8.2 5 2.1 5 4.6"/></svg></span>
+          <span><span class="ctitle">社群</span><div class="csub">建立和探索社群</div></span>
+        </button>
+        <div class="empty-box">
+          <span class="big">未有對話</span>
+          加咗好友就可以開始聊天。
+        </div>
+      </section>
+
+      <!-- ===== 我（頭像／市集） ===== -->
+      <section class="page" id="page-avatar" aria-label="我">
+        <div class="avatar-layout">
+          <div>
+            <div class="market-toggle" role="group" aria-label="市集或擁有">
+              <button type="button" id="toggleMarket" class="active">市集</button>
+              <button type="button" id="toggleOwned">擁有</button>
+            </div>
+            <div class="cat-tabs" id="catTabs" role="group" aria-label="物品分類"></div>
+            <div class="item-grid" id="itemGrid"></div>
+            <div class="empty-box" id="itemEmpty" hidden>
+              <span class="big">呢個分類未有物品</span>
+              揀其他分類睇下啦。
+            </div>
+          </div>
+          <aside class="preview-panel" aria-label="角色預覽">
+            <div class="balance">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.2"/></svg>
+              <span>0</span>
+            </div>
+            <svg class="char-svg" viewBox="0 0 200 260" role="img" aria-label="你嘅方塊角色">
+              <g id="eq-backpack" hidden>
+                <rect x="34" y="104" width="24" height="74" rx="7" fill="#ffd21f"/>
+                <rect x="142" y="104" width="24" height="74" rx="7" fill="#ffd21f"/>
+                <rect x="40" y="126" width="12" height="26" rx="4" fill="#e0ae00"/>
+                <rect x="148" y="126" width="12" height="26" rx="4" fill="#e0ae00"/>
+              </g>
+              <rect x="58" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>
+              <rect x="106" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>
+              <rect x="54" y="242" width="44" height="12" rx="4" fill="#141619"/>
+              <rect x="102" y="242" width="44" height="12" rx="4" fill="#141619"/>
+              <rect x="22" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>
+              <rect x="150" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>
+              <rect id="charTorso" x="52" y="98" width="96" height="96" rx="8" fill="#3a3e45"/>
+              <g id="eq-hoodie" hidden>
+                <rect x="52" y="98" width="96" height="96" rx="8" fill="#00a344"/>
+                <rect x="76" y="156" width="48" height="28" rx="6" fill="#00873a"/>
+                <path d="M88 104v22M112 104v22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <rect x="62" y="14" width="76" height="76" rx="12" fill="#f2c14e"/>
+              <circle cx="86" cy="48" r="5" fill="#191b1e"/>
+              <circle cx="114" cy="48" r="5" fill="#191b1e"/>
+              <path d="M84 66q16 12 32 0" stroke="#191b1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <g id="eq-glasses" hidden>
+                <rect x="68" y="36" width="26" height="20" rx="4" fill="rgba(20,22,25,.35)" stroke="#191b1e" stroke-width="5"/>
+                <rect x="106" y="36" width="26" height="20" rx="4" fill="rgba(20,22,25,.35)" stroke="#191b1e" stroke-width="5"/>
+                <path d="M94 44h12" stroke="#191b1e" stroke-width="5"/>
+              </g>
+              <g id="eq-hat" hidden>
+                <path d="M58 30a42 30 0 0 1 84 0z" fill="#00c853"/>
+                <rect x="48" y="26" width="104" height="12" rx="6" fill="#00a344"/>
+              </g>
+            </svg>
+            <div class="pname2">Ali</div>
+            <div class="puname">@ali</div>
+            <div class="wearing" id="wearingLine">未裝備任何物品，去「擁有」度裝備啦。</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===== 更多 ===== -->
+      <section class="page" id="page-more" aria-label="更多">
+        <div class="more-grid" id="moreGrid"></div>
+        <button class="logout-btn" type="button" id="logoutBtn">登出</button>
+        <div class="more-links">
+          <button type="button" data-soon="條款">條款</button>
+          <button type="button" data-soon="隱私權">隱私權</button>
+        </div>
+      </section>
+    </main>
+  </div>
 </div>
 
+<!-- ============ panels ============ -->
+<div class="overlay" id="overlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h3 id="sheetTitle">通知</h3>
+      <button class="sheet-close" type="button" id="sheetClose" aria-label="關閉">✕</button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -335,76 +557,60 @@ footer .wordmark{font-size:16px;color:var(--text)}
 <script>
 (function(){
   "use strict";
-  var toast = document.getElementById("toast");
-  var toastTimer = null;
-
+  var $ = function(id){ return document.getElementById(id); };
+  var toast = $("toast"), toastTimer = null;
   function showToast(msg){
     toast.textContent = msg;
     toast.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
   }
+  function onSoon(scope){
+    Array.prototype.forEach.call(scope.querySelectorAll("[data-soon]"), function(el){
+      el.addEventListener("click", function(){
+        showToast(el.getAttribute("data-soon") + " 敬請期待");
+      });
+    });
+  }
 
-  /* auth gate: UI only until the shared AliBlox Firebase is connected.
-     Nothing is stored and no login is faked. */
-  var authGate = document.getElementById("authGate");
-  var hub = document.getElementById("hub");
-  var authHome = document.getElementById("authHome");
-  var signupForm = document.getElementById("signupForm");
-  var signinForm = document.getElementById("signinForm");
-
+  /* ---------- auth gate (UI only until AliBlox Firebase is connected) ---------- */
+  var authGate = $("authGate"), hub = $("hub");
+  var authHome = $("authHome"), signupForm = $("signupForm"), signinForm = $("signinForm");
   function showAuthView(view){
     authHome.hidden = view !== "home";
     signupForm.hidden = view !== "signup";
     signinForm.hidden = view !== "signin";
-    if (view === "signup") document.getElementById("signupName").focus();
-    if (view === "signin") document.getElementById("signinName").focus();
+    if (view === "signup") $("signupName").focus();
+    if (view === "signin") $("signinName").focus();
   }
-  document.getElementById("goSignup").addEventListener("click", function(){ showAuthView("signup"); });
-  document.getElementById("goSignin").addEventListener("click", function(){ showAuthView("signin"); });
+  $("goSignup").addEventListener("click", function(){ showAuthView("signup"); });
+  $("goSignin").addEventListener("click", function(){ showAuthView("signin"); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-auth-back]"), function(el){
     el.addEventListener("click", function(){ showAuthView("home"); });
   });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-auth-soon]"), function(el){
-    el.addEventListener("click", function(){
-      showToast(el.getAttribute("data-auth-soon") + " 敬請期待");
-    });
+  $("previewHub").addEventListener("click", function(){
+    authGate.hidden = true; hub.hidden = false; window.scrollTo(0,0);
   });
-  document.getElementById("previewHub").addEventListener("click", function(){
-    authGate.hidden = true;
-    hub.hidden = false;
-    window.scrollTo(0, 0);
+  $("logoutBtn").addEventListener("click", function(){
+    hub.hidden = true; authGate.hidden = false; showAuthView("home"); window.scrollTo(0,0);
   });
-  document.getElementById("hubLogin").addEventListener("click", function(){
-    hub.hidden = true;
-    authGate.hidden = false;
-    showAuthView("home");
-    window.scrollTo(0, 0);
-  });
-
-  function authFail(errorEl, noticeEl, inputs, msg, badInput){
-    noticeEl.classList.remove("show");
-    errorEl.textContent = msg;
-    errorEl.classList.add("show");
-    inputs.forEach(function(i){ i.classList.toggle("invalid", i === badInput); });
-    if (badInput) badInput.focus();
+  function authFail(err, notice, inputs, msg, bad){
+    notice.classList.remove("show");
+    err.textContent = msg; err.classList.add("show");
+    inputs.forEach(function(i){ i.classList.toggle("invalid", i === bad); });
+    if (bad) bad.focus();
   }
-  function authPending(errorEl, noticeEl, inputs, passInputs){
-    errorEl.classList.remove("show");
+  function authPending(err, notice, inputs, passInputs){
+    err.classList.remove("show");
     inputs.forEach(function(i){ i.classList.remove("invalid"); });
     passInputs.forEach(function(i){ i.value = ""; });
-    noticeEl.textContent = "帳戶系統整緊，Firebase 連接好就可以正式註冊。";
-    noticeEl.classList.add("show");
+    notice.textContent = "帳戶系統整緊，Firebase 連接好就可以正式註冊。";
+    notice.classList.add("show");
   }
-
   signupForm.addEventListener("submit", function(e){
     e.preventDefault();
-    var name = document.getElementById("signupName");
-    var pass = document.getElementById("signupPass");
-    var pass2 = document.getElementById("signupPass2");
-    var err = document.getElementById("signupError");
-    var notice = document.getElementById("signupNotice");
-    var inputs = [name, pass, pass2];
+    var name = $("signupName"), pass = $("signupPass"), pass2 = $("signupPass2");
+    var err = $("signupError"), notice = $("signupNotice"), inputs = [name, pass, pass2];
     if (!name.value.trim()) return authFail(err, notice, inputs, "用戶名唔可以係空㗎，填返先啦。", name);
     if (!pass.value) return authFail(err, notice, inputs, "密碼唔可以係空㗎，填返先啦。", pass);
     if (pass.value.length < 6) return authFail(err, notice, inputs, "密碼太短啦，最少要 6 個字。", pass);
@@ -412,96 +618,308 @@ footer .wordmark{font-size:16px;color:var(--text)}
     if (pass.value !== pass2.value) return authFail(err, notice, inputs, "兩次打嘅密碼唔一樣，check 清楚再試。", pass2);
     authPending(err, notice, inputs, [pass, pass2]);
   });
-
   signinForm.addEventListener("submit", function(e){
     e.preventDefault();
-    var name = document.getElementById("signinName");
-    var pass = document.getElementById("signinPass");
-    var err = document.getElementById("signinError");
-    var notice = document.getElementById("signinNotice");
-    var inputs = [name, pass];
+    var name = $("signinName"), pass = $("signinPass");
+    var err = $("signinError"), notice = $("signinNotice"), inputs = [name, pass];
     if (!name.value.trim()) return authFail(err, notice, inputs, "用戶名唔可以係空㗎，填返先啦。", name);
     if (!pass.value) return authFail(err, notice, inputs, "密碼唔可以係空㗎，填返先啦。", pass);
     if (pass.value.length < 6) return authFail(err, notice, inputs, "密碼太短啦，最少要 6 個字。", pass);
     authPending(err, notice, inputs, [pass]);
   });
 
-  /* categories: no games yet, every category shows the same empty state */
-  var catButtons = Array.prototype.slice.call(document.querySelectorAll("[data-cat]"));
-  function setCat(cat){
-    catButtons.forEach(function(btn){
-      btn.classList.toggle("active", btn.getAttribute("data-cat") === cat);
+  /* ---------- tabs ---------- */
+  var TITLES = { home:"", charts:"圖表", chat:"聊天", avatar:"我", more:"更多" };
+  var railTabs = Array.prototype.slice.call(document.querySelectorAll(".rail-tab"));
+  function switchTab(tab){
+    railTabs.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab") === tab); });
+    ["home","charts","chat","avatar","more"].forEach(function(t){
+      $("page-" + t).classList.toggle("active", t === tab);
+    });
+    $("topLogo").hidden = tab !== "home";
+    $("topTitle").hidden = tab === "home";
+    $("topTitle").textContent = TITLES[tab];
+    window.scrollTo(0,0);
+  }
+  railTabs.forEach(function(b){
+    b.addEventListener("click", function(){ switchTab(b.getAttribute("data-tab")); });
+  });
+
+  /* ---------- top bar: search / money / bell ---------- */
+  function wireSearch(inputId, wrapId, clearId){
+    var input = $(inputId), wrap = $(wrapId);
+    input.addEventListener("input", function(){ wrap.classList.toggle("has-text", !!input.value); });
+    input.addEventListener("keydown", function(e){
+      if (e.key === "Enter" && input.value.trim()) showToast("未搵到「" + input.value.trim() + "」，遊戲整緊，敬請期待。");
+    });
+    $(clearId).addEventListener("click", function(){
+      input.value = ""; wrap.classList.remove("has-text"); input.focus();
     });
   }
-  catButtons.forEach(function(btn){
-    btn.addEventListener("click", function(){
-      setCat(btn.getAttribute("data-cat"));
-      showToast("遊戲整緊，敬請期待。");
+  wireSearch("searchInput", "searchWrap", "searchClear");
+  wireSearch("chatSearchInput", "chatSearchWrap", "chatSearchClear");
+  $("moneyBtn").addEventListener("click", function(){ showToast("Ali 幣餘額：0"); });
+
+  /* ---------- sheet panels ---------- */
+  var overlay = $("overlay"), sheetTitle = $("sheetTitle"), sheetBody = $("sheetBody");
+  function openSheet(title, html){
+    sheetTitle.textContent = title;
+    sheetBody.innerHTML = html;
+    overlay.classList.add("open");
+    var f = sheetBody.querySelector("input,button");
+    if (f) f.focus();
+  }
+  function closeSheet(){ overlay.classList.remove("open"); }
+  $("sheetClose").addEventListener("click", closeSheet);
+  overlay.addEventListener("click", function(e){ if (e.target === overlay) closeSheet(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
+
+  $("bellBtn").addEventListener("click", function(){
+    openSheet("通知", '<div class="empty-box"><span class="big">暫時冇通知</span>有新消息會喺呢度出現。</div>');
+  });
+
+  $("addFriendBtn").addEventListener("click", function(){
+    openSheet("新增好友",
+      '<p>打朋友嘅用戶名搜尋，就可以加佢做好友。</p>' +
+      '<form class="row" id="addFriendForm"><input id="addFriendInput" type="text" maxlength="20" placeholder="用戶名" aria-label="用戶名" autocomplete="off">' +
+      '<button class="btn btn-green" type="submit">搜尋</button></form>' +
+      '<div class="sheet-note" id="addFriendNote" role="status"></div>');
+    $("addFriendForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var note = $("addFriendNote");
+      if (!$("addFriendInput").value.trim()){
+        note.textContent = "用戶名唔可以係空㗎，填返先啦。";
+      } else {
+        note.textContent = "帳戶系統整緊，Firebase 連接好就可以加好友。";
+      }
+      note.classList.add("show");
     });
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-soon]"), function(el){
-    el.addEventListener("click", function(){
-      showToast(el.getAttribute("data-soon") + " 即將推出，敬請期待！");
+  /* friend profile preview (demo layout, not a real friend) */
+  var previewPlaying = false, previewFriended = false;
+  $("previewProfileBtn").addEventListener("click", function(){
+    openSheet("個人檔案（預覽）",
+      '<div class="profile-top">' +
+        '<span class="demo-pill">預覽版面 · 唔係真好友</span>' +
+        '<svg class="char-svg" viewBox="0 0 200 260" role="img" aria-label="預覽角色">' +
+          '<rect x="58" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>' +
+          '<rect x="106" y="188" width="36" height="62" rx="5" fill="#2b2e33"/>' +
+          '<rect x="54" y="242" width="44" height="12" rx="4" fill="#141619"/>' +
+          '<rect x="102" y="242" width="44" height="12" rx="4" fill="#141619"/>' +
+          '<rect x="22" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>' +
+          '<rect x="150" y="104" width="28" height="78" rx="7" fill="#f2c14e"/>' +
+          '<rect x="52" y="98" width="96" height="96" rx="8" fill="#00a344"/>' +
+          '<rect x="62" y="14" width="76" height="76" rx="12" fill="#f2c14e"/>' +
+          '<circle cx="86" cy="48" r="5" fill="#191b1e"/><circle cx="114" cy="48" r="5" fill="#191b1e"/>' +
+          '<path d="M84 66q16 12 32 0" stroke="#191b1e" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+          '<path d="M58 30a42 30 0 0 1 84 0z" fill="#00c853"/><rect x="48" y="26" width="104" height="12" rx="6" fill="#00a344"/>' +
+        '</svg>' +
+        '<div class="profile-name">預覽玩家</div>' +
+        '<div class="profile-uname">@preview_player</div>' +
+        '<p class="profile-bio">呢度係好友個人檔案嘅預覽版面，之後真好友嘅角色、簡介同狀態會顯示喺呢度。</p>' +
+        '<div class="profile-status"><span class="dot" aria-hidden="true"></span><span id="previewStatus">在線</span></div>' +
+      '</div>' +
+      '<div class="profile-actions">' +
+        '<button type="button" class="btn-green" id="joinGameBtn" disabled>加入遊戲</button>' +
+        '<button type="button" class="btn-white" id="friendToggleBtn">加好友</button>' +
+      '</div>' +
+      '<button type="button" class="status-toggle" id="statusToggle">預覽切換：扮佢玩緊遊戲</button>');
+    var joinBtn = $("joinGameBtn"), friendBtn = $("friendToggleBtn");
+    function syncPreview(){
+      $("previewStatus").textContent = previewPlaying ? "玩緊遊戲（預覽）" : "在線";
+      joinBtn.disabled = !previewPlaying;
+      friendBtn.textContent = previewFriended ? "解除好友" : "加好友";
+      $("statusToggle").textContent = previewPlaying ? "預覽切換：扮佢冇玩遊戲" : "預覽切換：扮佢玩緊遊戲";
+    }
+    syncPreview();
+    $("statusToggle").addEventListener("click", function(){ previewPlaying = !previewPlaying; syncPreview(); });
+    joinBtn.addEventListener("click", function(){ showToast("預覽版面，遊戲整緊，敬請期待。"); });
+    friendBtn.addEventListener("click", function(){
+      previewFriended = !previewFriended;
+      syncPreview();
+      showToast(previewFriended ? "預覽：已加好友" : "預覽：已解除好友");
     });
   });
 
-  /* search: nothing to find yet, keep the empty state */
-  var searchInput = document.getElementById("searchInput");
-  var searchWrap = document.getElementById("searchWrap");
-  searchInput.addEventListener("input", function(){
-    searchWrap.classList.toggle("has-text", !!searchInput.value);
+  /* ---------- game placeholder tiles (games made from scratch later) ---------- */
+  var PIXEL = '<svg viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path fill="#00e676" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg>';
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tiles]"), function(grid){
+    var parts = grid.getAttribute("data-tiles").split(":");
+    var kind = parts[0], count = parseInt(parts[1], 10), html = "";
+    for (var i = 0; i < count; i++){
+      html += '<button class="tile ' + kind + '" type="button" data-game-tile>' +
+        '<span class="thumb">' + PIXEL + '</span>' +
+        '<span class="gname">遊戲整緊，敬請期待</span>' +
+        '<span class="gmeta">👍 — · 👥 —</span></button>';
+    }
+    grid.innerHTML = html;
   });
-  searchInput.addEventListener("keydown", function(e){
-    if (e.key === "Enter") showToast("遊戲整緊，敬請期待。");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-game-tile]"), function(t){
+    t.addEventListener("click", function(){ showToast("遊戲整緊，敬請期待。"); });
   });
-  document.getElementById("searchClear").addEventListener("click", function(){
-    searchInput.value = "";
-    searchWrap.classList.remove("has-text");
-    searchInput.focus();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pill]"), function(p){
+    p.addEventListener("click", function(){ showToast(p.getAttribute("data-pill") + "：遊戲整緊，敬請期待。"); });
   });
 
-  /* editable player name (this session) */
-  var playerBtn = document.getElementById("playerBtn");
-  var namePop = document.getElementById("namePop");
-  var nameInput = document.getElementById("nameInput");
-  var playerName = document.getElementById("playerName");
-  var avatar = document.getElementById("avatar");
-
-  function closePop(){
-    namePop.classList.remove("open");
-    playerBtn.setAttribute("aria-expanded", "false");
+  /* 繼續：只有玩過 game（played-game data 唔係空）先會出現，預設冇玩過，所以唔顯示 */
+  var PLAYED_GAMES = [];
+  function renderContinue(games){
+    var slot = $("continueSlot");
+    if (!slot) return;
+    slot.innerHTML = "";
+    if (!games || !games.length) return;
+    var head = document.createElement("div");
+    head.className = "sec-head";
+    head.innerHTML = '<h2>繼續</h2><span class="chev" aria-hidden="true">›</span>';
+    var grid = document.createElement("div");
+    grid.className = "tile-grid-sq";
+    games.forEach(function(g){
+      var tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "tile sq";
+      var thumb = document.createElement("span");
+      thumb.className = "thumb";
+      thumb.innerHTML = PIXEL;
+      var name = document.createElement("span");
+      name.className = "gname";
+      name.textContent = (g && g.name) || "遊戲";
+      var meta = document.createElement("span");
+      meta.className = "gmeta";
+      meta.textContent = (g && g.meta) || "";
+      tile.appendChild(thumb);
+      tile.appendChild(name);
+      tile.appendChild(meta);
+      tile.addEventListener("click", function(){ showToast("遊戲整緊，敬請期待。"); });
+      grid.appendChild(tile);
+    });
+    slot.appendChild(head);
+    slot.appendChild(grid);
   }
-  playerBtn.addEventListener("click", function(e){
-    e.stopPropagation();
-    var open = namePop.classList.toggle("open");
-    playerBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open){ nameInput.value = playerName.textContent; nameInput.focus(); nameInput.select(); }
+  renderContinue(PLAYED_GAMES);
+
+  /* ---------- avatar market / owned ---------- */
+  var CATS = ["全部","虛擬人偶","背景","身體","服裝","飾品","動畫","妝容"];
+  var ICONS = {
+    hat: '<svg viewBox="0 0 100 100"><path d="M18 58a32 26 0 0 1 64 0z" fill="#00c853"/><rect x="10" y="54" width="80" height="12" rx="6" fill="#00a344"/></svg>',
+    glasses: '<svg viewBox="0 0 100 100"><rect x="12" y="38" width="32" height="24" rx="5" fill="rgba(125,184,255,.35)" stroke="#f2f3f5" stroke-width="5"/><rect x="56" y="38" width="32" height="24" rx="5" fill="rgba(125,184,255,.35)" stroke="#f2f3f5" stroke-width="5"/><path d="M44 46h12" stroke="#f2f3f5" stroke-width="5"/></svg>',
+    backpack: '<svg viewBox="0 0 100 100"><rect x="26" y="22" width="48" height="60" rx="12" fill="#ffd21f"/><rect x="38" y="46" width="24" height="24" rx="6" fill="#e0ae00"/><path d="M38 22a12 10 0 0 1 24 0" stroke="#ffd21f" stroke-width="7" fill="none"/></svg>',
+    hoodie: '<svg viewBox="0 0 100 100"><path d="M34 24a16 14 0 0 1 32 0l14 10-8 16-6-4v36H34V46l-6 4-8-16z" fill="#00a344"/><rect x="40" y="62" width="20" height="14" rx="4" fill="#00873a"/></svg>',
+    cap: '<svg viewBox="0 0 100 100"><path d="M20 56a30 24 0 0 1 60 0z" fill="#ff5c5c"/><rect x="44" y="52" width="48" height="11" rx="5" fill="#d63a3a"/></svg>',
+    scarf: '<svg viewBox="0 0 100 100"><rect x="22" y="34" width="56" height="18" rx="9" fill="#7db8ff"/><rect x="58" y="48" width="16" height="34" rx="6" fill="#5a9be8"/></svg>',
+    shoes: '<svg viewBox="0 0 100 100"><path d="M14 66V44l22 12h34a16 10 0 0 1 16 10z" fill="#b6e61e"/><rect x="12" y="66" width="76" height="9" rx="4" fill="#fff"/></svg>',
+    crown: '<svg viewBox="0 0 100 100"><path d="M16 72l-4-38 24 16 14-26 14 26 24-16-4 38z" fill="#ffd21f"/><rect x="16" y="72" width="68" height="10" rx="4" fill="#e0ae00"/></svg>',
+    smile: '<svg viewBox="0 0 100 100"><rect x="20" y="16" width="60" height="68" rx="16" fill="#f2c14e"/><circle cx="38" cy="44" r="5" fill="#191b1e"/><circle cx="62" cy="44" r="5" fill="#191b1e"/><path d="M36 62q14 12 28 0" stroke="#191b1e" stroke-width="6" fill="none" stroke-linecap="round"/></svg>'
+  };
+  var ITEMS = [
+    { id:"hat",      name:"綠色帽",     cat:"飾品", price:50,  owned:true,  equipped:false },
+    { id:"glasses",  name:"像素眼鏡",   cat:"飾品", price:80,  owned:true,  equipped:false },
+    { id:"backpack", name:"方塊背包",   cat:"飾品", price:120, owned:true,  equipped:false },
+    { id:"hoodie",   name:"綠色衛衣",   cat:"服裝", price:150, owned:true,  equipped:false },
+    { id:"cap",      name:"紅色鴨舌帽", cat:"飾品", price:60,  owned:false, equipped:false },
+    { id:"scarf",    name:"藍色頸巾",   cat:"服裝", price:70,  owned:false, equipped:false },
+    { id:"shoes",    name:"螢光波鞋",   cat:"服裝", price:90,  owned:false, equipped:false },
+    { id:"crown",    name:"像素皇冠",   cat:"飾品", price:500, owned:false, equipped:false },
+    { id:"smile",    name:"開心臉",     cat:"妝容", price:40,  owned:false, equipped:false }
+  ];
+  var marketMode = "market", activeCat = "全部";
+  var catTabs = $("catTabs"), itemGrid = $("itemGrid"), itemEmpty = $("itemEmpty");
+  CATS.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cat-tab" + (c === activeCat ? " active" : "");
+    b.textContent = c;
+    b.addEventListener("click", function(){
+      activeCat = c;
+      Array.prototype.forEach.call(catTabs.children, function(x){
+        x.classList.toggle("active", x.textContent === c);
+      });
+      renderItems();
+    });
+    catTabs.appendChild(b);
   });
-  document.getElementById("nameCancel").addEventListener("click", closePop);
-  document.addEventListener("click", function(e){
-    if (!namePop.contains(e.target)) closePop();
-  });
-  document.addEventListener("keydown", function(e){
-    if (e.key === "Escape") closePop();
-  });
-  namePop.addEventListener("submit", function(e){
-    e.preventDefault();
-    var v = nameInput.value.trim();
-    if (!v){ showToast("玩家名唔可以係空㗎"); return; }
-    playerName.textContent = v;
-    avatar.textContent = v.charAt(0).toUpperCase();
-    closePop();
-    showToast("改好啦，你而家係 " + v + "！");
+  function setMarketMode(mode){
+    marketMode = mode;
+    $("toggleMarket").classList.toggle("active", mode === "market");
+    $("toggleOwned").classList.toggle("active", mode === "owned");
+    renderItems();
+  }
+  $("toggleMarket").addEventListener("click", function(){ setMarketMode("market"); });
+  $("toggleOwned").addEventListener("click", function(){ setMarketMode("owned"); });
+
+  function renderItems(){
+    var list = ITEMS.filter(function(it){
+      if (marketMode === "owned" && !it.owned) return false;
+      if (marketMode === "market" && it.owned) return false;
+      return activeCat === "全部" || it.cat === activeCat;
+    });
+    itemEmpty.hidden = list.length > 0;
+    itemGrid.innerHTML = list.map(function(it){
+      var act = marketMode === "owned"
+        ? '<button class="iact ' + (it.equipped ? "btn-ghost" : "btn-green") + '" type="button" data-equip="' + it.id + '">' + (it.equipped ? "卸下" : "裝備") + '</button>'
+        : '<button class="iact btn-white" type="button" data-buy="' + it.id + '">購買</button>';
+      return '<div class="item"><span class="ithumb">' + ICONS[it.id] + '</span>' +
+        '<span class="iname">' + it.name + '</span>' +
+        '<span class="iprice"><svg viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.2"/></svg>' + it.price + '</span>' +
+        act + '</div>';
+    }).join("");
+    Array.prototype.forEach.call(itemGrid.querySelectorAll("[data-buy]"), function(b){
+      b.addEventListener("click", function(){ showToast("帳戶系統整緊，Firebase 連接好就可以買嘢。"); });
+    });
+    Array.prototype.forEach.call(itemGrid.querySelectorAll("[data-equip]"), function(b){
+      b.addEventListener("click", function(){
+        var it = ITEMS.filter(function(x){ return x.id === b.getAttribute("data-equip"); })[0];
+        it.equipped = !it.equipped;
+        syncCharacter();
+        renderItems();
+        showToast(it.equipped ? "裝備咗「" + it.name + "」" : "卸下咗「" + it.name + "」");
+      });
+    });
+  }
+  function syncCharacter(){
+    ITEMS.forEach(function(it){
+      var g = $("eq-" + it.id);
+      if (g) g.hidden = !it.equipped;
+    });
+    var worn = ITEMS.filter(function(it){ return it.equipped; }).map(function(it){ return it.name; });
+    $("wearingLine").textContent = worn.length
+      ? "裝備緊：" + worn.join("、")
+      : "未裝備任何物品，去「擁有」度裝備啦。";
+  }
+  renderItems(); syncCharacter();
+
+  /* ---------- more grid ---------- */
+  var MORE = [
+    { label:"好友",     tab:"home",   icon:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.7.8 2.5 2.4 2.5 5.1"/>' },
+    { label:"個人檔案", tab:"avatar", icon:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>' },
+    { label:"市集",     tab:"avatar", icon:'<path d="M5 8h14l-1.2 12H6.2zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/>' },
+    { label:"創作",     icon:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m9 15 6-6M9 9h.01M15 15h.01"/>' },
+    { label:"訊息",     tab:"chat",   icon:'<path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>' },
+    { label:"道具欄",   tab:"avatar", owned:true, icon:'<rect x="5" y="8" width="14" height="12" rx="3"/><path d="M9 8V6a3 3 0 0 1 6 0v2M5 13h14"/>' },
+    { label:"社群",     icon:'<circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14.5 15.4c2.8.2 5 2.1 5 4.6"/>' },
+    { label:"關於",     icon:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>' },
+    { label:"設定",     icon:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>' },
+    { label:"頭像",     tab:"avatar", icon:'<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/><path d="M8.5 15q3.5 2.6 7 0"/>' },
+    { label:"新聞中心", icon:'<path d="M5 4h11v16H5zM16 8h3v9a3 3 0 0 1-3 3M8 8h5M8 12h5M8 16h3"/>' },
+    { label:"協助和安全", icon:'<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/>' }
+  ];
+  var moreGrid = $("moreGrid");
+  MORE.forEach(function(m){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "more-tile";
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + m.icon + '</svg><span>' + m.label + '</span>';
+    b.addEventListener("click", function(){
+      if (m.tab){
+        switchTab(m.tab);
+        if (m.owned) setMarketMode("owned");
+        if (m.label === "市集") setMarketMode("market");
+      } else {
+        showToast(m.label + " 敬請期待");
+      }
+    });
+    moreGrid.appendChild(b);
   });
 
-  /* hide the brand icon if the image host is blocked; the wordmark stays */
-  var brandIcon = document.querySelector(".brand-icon");
-  if (brandIcon){
-    function hideIcon(){ brandIcon.style.display = "none"; }
-    if (brandIcon.complete && brandIcon.naturalWidth === 0) hideIcon();
-    else brandIcon.addEventListener("error", hideIcon);
-  }
+  onSoon(document);
 })();
 </script>
 </body>
