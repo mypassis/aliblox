@@ -459,6 +459,148 @@ button:active{transform:scale(.97)}
   .overlay{transition:none}
 }
 
+/* ================= button micro-interactions ================= */
+:root{--bounce:cubic-bezier(.34,1.75,.4,1);--press:cubic-bezier(.2,.9,.3,1)}
+
+/* shared tactile base: springy release, quick squash on press */
+.auth-bigbtn,.btn-green,.btn-white,.btn-ghost,.iact,.logout-btn,
+.profile-actions button,.sheet .row .btn,.pill,.status-toggle,
+.money-btn,.icon-btn,.sheet-close,.rail-tab,.more-tile,.chat-row,
+.tile,.market-toggle button,.cat-tab,.auth-back,.auth-link,.more-links button{
+  position:relative;
+  transition:transform .45s var(--bounce),box-shadow .3s ease,background-color .25s ease,
+    color .25s ease,border-color .25s ease,filter .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.auth-bigbtn,.btn-green,.btn-white,.btn-ghost,.iact,.logout-btn,
+.profile-actions button,.sheet .row .btn,.pill,.status-toggle,
+.rail-tab,.more-tile,.chat-row,.market-toggle button,.cat-tab{overflow:hidden}
+.btn-label{position:relative;z-index:1;display:inline-block;transition:transform .35s var(--bounce)}
+
+/* ripple (spawned from the tap point by JS) */
+.ripple{position:absolute;z-index:2;border-radius:50%;pointer-events:none;
+  background:var(--ripple,rgba(255,255,255,.45));
+  transform:translate(-50%,-50%) scale(0);opacity:.55;
+  animation:rippleOut .55s ease-out forwards}
+@keyframes rippleOut{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.auth-btn-white,.btn-white{--ripple:rgba(0,168,68,.30)}
+.btn-green{--ripple:rgba(255,255,255,.50)}
+.auth-btn-outline{--ripple:rgba(0,230,118,.45)}
+.logout-btn{--ripple:rgba(255,138,138,.40)}
+.friend .ripple,.tile .ripple{--ripple:rgba(0,230,118,.38)}
+
+/* press squash (release bounces back via the springy base transition) */
+.auth-bigbtn:active,.logout-btn:active,.profile-actions button:active:not(:disabled),
+.sheet .row .btn:active,.iact:active,.btn-green:active,.btn-white:active,.btn-ghost:active{
+  transform:scale(.955) translateY(1px);transition-duration:.09s;transition-timing-function:var(--press)}
+.pill:active,.status-toggle:active,.rail-tab:active,.market-toggle button:active,.cat-tab:active{
+  transform:scale(.92);transition-duration:.09s;transition-timing-function:var(--press)}
+.money-btn:active,.icon-btn:active{transform:scale(.88);transition-duration:.09s;transition-timing-function:var(--press)}
+.sheet-close:active{transform:rotate(90deg) scale(.86);transition-duration:.09s}
+.more-tile:active{transform:scale(.945);transition-duration:.09s;transition-timing-function:var(--press)}
+.chat-row:active{transform:scale(.982);transition-duration:.09s;transition-timing-function:var(--press)}
+.tile:active{transform:scale(.96) translateY(1px);transition-duration:.09s;transition-timing-function:var(--press)}
+.friend .face{transition:transform .45s var(--bounce),box-shadow .3s ease}
+.friend:active .face{transform:scale(.90);transition-duration:.09s;transition-timing-function:var(--press)}
+.auth-back:active,.auth-link:active,.more-links button:active{
+  transform:scale(.93);transition-duration:.09s;transition-timing-function:var(--press)}
+button:disabled{transform:none!important;box-shadow:none!important;cursor:not-allowed}
+
+/* --- 建立帳號 / white primary: lift, soft shadow, shine sweep, chevron --- */
+.auth-bigbtn{height:56px}
+.auth-btn-white{isolation:isolate;
+  box-shadow:0 8px 22px rgba(0,0,0,.34),inset 0 -3px 0 rgba(0,0,0,.14)}
+.auth-btn-white::before{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;z-index:2;
+  pointer-events:none;
+  background:linear-gradient(105deg,transparent 8%,rgba(0,200,83,.20) 42%,rgba(255,255,255,.85) 52%,transparent 92%);
+  transform:translateX(-190%) skewX(-18deg);transition:transform .65s ease}
+#goSignup .btn-chev{position:absolute;right:24px;top:50%;z-index:1;font-size:27px;font-weight:900;
+  line-height:1;opacity:0;transform:translate(10px,-54%);transition:transform .4s var(--bounce),opacity .25s ease}
+
+/* --- 登入 / outline: wash fills from the left, text flips --- */
+.auth-btn-outline{isolation:isolate}
+.auth-btn-outline::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,#00e676 0,#ffffff 16%);
+  transform:scaleX(0);transform-origin:left center;transition:transform .42s var(--spring)}
+.auth-btn-outline:active{color:#10240f;border-color:#fff}
+.auth-btn-outline:active::before{transform:scaleX(1)}
+
+/* --- submit loading / done morph (fixed height, no layout shift) --- */
+.auth-bigbtn.is-loading,.auth-bigbtn.is-done{pointer-events:none}
+.btn-loading{display:inline-flex;align-items:center;gap:11px;position:relative;z-index:1}
+.px-dot{width:10px;height:10px;flex:none;background:var(--green);
+  animation:pxBounce .62s ease-in-out infinite}
+.px-dot:nth-child(2){animation-delay:.12s;background:var(--green2)}
+.px-dot:nth-child(3){animation-delay:.24s}
+@keyframes pxBounce{0%,100%{transform:translateY(2px) scale(1)}50%{transform:translateY(-7px) scale(1.12)}}
+.btn-check{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;
+  background:var(--green);color:#fff;font-size:19px;font-weight:900;line-height:1;
+  position:relative;z-index:1;animation:checkPop .5s var(--bounce) backwards}
+@keyframes checkPop{0%{transform:scale(.25) rotate(-24deg);opacity:0}
+  65%{transform:scale(1.22) rotate(4deg);opacity:1}100%{transform:scale(1);opacity:1}}
+
+/* hover lift for primary / action buttons */
+@media (hover:hover){
+  .auth-btn-white:hover{transform:translateY(-3px) scale(1.012);
+    box-shadow:0 16px 34px rgba(0,0,0,.42),0 0 0 4px rgba(0,200,83,.18),inset 0 -3px 0 rgba(0,0,0,.10)}
+  .auth-btn-white:hover::before{transform:translateX(310%) skewX(-18deg)}
+  #goSignup:hover .btn-label{transform:translateX(-11px)}
+  #goSignup:hover .btn-chev{opacity:1;transform:translate(0,-54%)}
+  .auth-btn-outline:hover{transform:translateY(-3px) scale(1.012);color:#10240f;border-color:#fff;
+    box-shadow:0 16px 34px rgba(0,0,0,.42),0 0 0 4px rgba(0,230,118,.16)}
+  .auth-btn-outline:hover::before{transform:scaleX(1)}
+  .btn-green:hover,.btn-white:hover,.iact:hover,.profile-actions button:hover:not(:disabled),
+  .sheet .row .btn:hover,.logout-btn:hover,.status-toggle:hover{
+    transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.36)}
+  .btn-green:hover{box-shadow:0 12px 24px rgba(0,0,0,.36),0 0 0 3px rgba(0,200,83,.22)}
+  .money-btn:hover,.icon-btn:hover{transform:translateY(-1px) scale(1.07)}
+  .auth-back:hover,.auth-link:hover,.more-links button:hover{transform:translateY(-1px)}
+}
+
+/* keyboard focus: green ring + slight scale (wash/chevron join in on auth) */
+.auth-bigbtn:focus-visible,.btn-green:focus-visible,.btn-white:focus-visible,.btn-ghost:focus-visible,
+.iact:focus-visible,.logout-btn:focus-visible,.profile-actions button:focus-visible,
+.sheet .row .btn:focus-visible,.pill:focus-visible,.status-toggle:focus-visible,
+.money-btn:focus-visible,.icon-btn:focus-visible,.sheet-close:focus-visible,
+.rail-tab:focus-visible,.more-tile:focus-visible,.chat-row:focus-visible,.tile:focus-visible,
+.friend:focus-visible,.market-toggle button:focus-visible,.cat-tab:focus-visible,
+.auth-back:focus-visible,.auth-link:focus-visible,.more-links button:focus-visible{
+  outline:3px solid #00e676;outline-offset:3px;transform:scale(1.035)}
+.auth-btn-white:focus-visible::before{transform:translateX(310%) skewX(-18deg)}
+#goSignup:focus-visible .btn-label{transform:translateX(-11px)}
+#goSignup:focus-visible .btn-chev{opacity:1;transform:translate(0,-54%)}
+.auth-btn-outline:focus-visible{color:#10240f;border-color:#fff}
+.auth-btn-outline:focus-visible::before{transform:scaleX(1)}
+
+/* press squash wins over hover lift / focus scale while held */
+.friend{position:relative;transition:transform .45s var(--bounce)}
+.auth-bigbtn:active,.logout-btn:active,.profile-actions button:active:not(:disabled),
+.sheet .row .btn:active,.iact:active,.btn-green:active,.btn-white:active,.btn-ghost:active{
+  transform:scale(.955) translateY(1px);transition-duration:.09s;transition-timing-function:var(--press)}
+.pill:active,.status-toggle:active,.rail-tab:active,.market-toggle button:active,.cat-tab:active{
+  transform:scale(.92);transition-duration:.09s;transition-timing-function:var(--press)}
+.money-btn:active,.icon-btn:active{transform:scale(.88);transition-duration:.09s;transition-timing-function:var(--press)}
+.more-tile:active{transform:scale(.945);transition-duration:.09s;transition-timing-function:var(--press)}
+.chat-row:active{transform:scale(.982);transition-duration:.09s;transition-timing-function:var(--press)}
+.tile:active{transform:scale(.96) translateY(1px);transition-duration:.09s;transition-timing-function:var(--press)}
+.auth-back:active,.auth-link:active,.more-links button:active{
+  transform:scale(.93);transition-duration:.09s;transition-timing-function:var(--press)}
+
+@media (prefers-reduced-motion:reduce){
+  .ripple{display:none!important}
+  .auth-btn-white::before{display:none}
+  #goSignup .btn-chev{transition:none}
+  .auth-bigbtn:hover,.auth-btn-outline:hover,.btn-green:hover,.btn-white:hover,.iact:hover,
+  .profile-actions button:hover,.sheet .row .btn:hover,.logout-btn:hover,.status-toggle:hover,
+  .money-btn:hover,.icon-btn:hover,.auth-back:hover,.auth-link:hover,.more-links button:hover,
+  .auth-bigbtn:focus-visible,.btn-green:focus-visible,.btn-white:focus-visible,.iact:focus-visible,
+  .logout-btn:focus-visible,.profile-actions button:focus-visible,.sheet .row .btn:focus-visible,
+  .pill:focus-visible,.status-toggle:focus-visible,.money-btn:focus-visible,.icon-btn:focus-visible,
+  .sheet-close:focus-visible,.rail-tab:focus-visible,.more-tile:focus-visible,.chat-row:focus-visible,
+  .tile:focus-visible,.friend:focus-visible,.market-toggle button:focus-visible,.cat-tab:focus-visible{
+    transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -485,8 +627,8 @@ button:active{transform:scale(.97)}
     <h1 class="wordmark auth-wordmark" role="img" aria-label="AliBlox"><svg class="pixel-a" viewBox="0 0 5 5" aria-hidden="true" focusable="false"><path fill="#00e676" d="M1 0h3v1H1zM0 1h1v1H0zM4 1h1v1H4zM0 2h5v1H0zM0 3h1v1H0zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4z"/></svg><span aria-hidden="true">LIBLOX</span></h1>
 
     <div class="auth-view" id="authHome">
-      <button class="auth-bigbtn auth-btn-white" type="button" id="goSignup">建立帳號</button>
-      <button class="auth-bigbtn auth-btn-outline" type="button" id="goSignin">登入</button>
+      <button class="auth-bigbtn auth-btn-white" type="button" id="goSignup"><span class="btn-label">建立帳號</span><span class="btn-chev" aria-hidden="true">›</span></button>
+      <button class="auth-bigbtn auth-btn-outline" type="button" id="goSignin"><span class="btn-label">登入</span></button>
       <div class="auth-links">
         <button class="auth-link" type="button" data-soon="條款">條款</button>
         <button class="auth-link" type="button" data-soon="隱私權">隱私權</button>
@@ -510,7 +652,7 @@ button:active{transform:scale(.97)}
         <label for="signupPass2">確認密碼</label>
         <input id="signupPass2" type="password" autocomplete="new-password" placeholder="再打多次密碼">
       </div>
-      <button class="auth-bigbtn auth-btn-white" type="submit">建立帳號</button>
+      <button class="auth-bigbtn auth-btn-white" type="submit"><span class="btn-label">建立帳號</span></button>
       <button class="auth-back" type="button" data-auth-back>返回</button>
     </form>
 
@@ -526,7 +668,7 @@ button:active{transform:scale(.97)}
         <label for="signinPass">密碼</label>
         <input id="signinPass" type="password" autocomplete="current-password" placeholder="你嘅密碼">
       </div>
-      <button class="auth-bigbtn auth-btn-white" type="submit">登入</button>
+      <button class="auth-bigbtn auth-btn-white" type="submit"><span class="btn-label">登入</span></button>
       <button class="auth-back" type="button" data-auth-back>返回</button>
     </form>
   </div>
@@ -778,11 +920,15 @@ button:active{transform:scale(.97)}
     hub.hidden = true; authGate.hidden = false; showAuthView("home"); window.scrollTo(0,0);
     screenIn(authGate);
   });
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function authFail(err, notice, inputs, msg, bad){
     notice.classList.remove("show");
     err.textContent = msg; err.classList.add("show");
     err.classList.remove("shake"); void err.offsetWidth; err.classList.add("shake");
     if (bad){ bad.classList.remove("shake"); void bad.offsetWidth; bad.classList.add("shake"); }
+    var form = err.closest ? err.closest("form") : null;
+    var btn = form ? form.querySelector('button[type="submit"]') : null;
+    if (btn){ btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake"); }
     inputs.forEach(function(i){ i.classList.toggle("invalid", i === bad); });
     if (bad) bad.focus();
   }
@@ -790,8 +936,34 @@ button:active{transform:scale(.97)}
     err.classList.remove("show");
     inputs.forEach(function(i){ i.classList.remove("invalid"); });
     passInputs.forEach(function(i){ i.value = ""; });
-    notice.textContent = "帳戶系統整緊，Firebase 連接好就可以正式註冊。";
-    notice.classList.add("show");
+    var form = notice.closest ? notice.closest("form") : null;
+    var btn = form ? form.querySelector('button[type="submit"]') : null;
+    function showNotice(){
+      notice.textContent = "帳戶系統整緊，Firebase 連接好就可以正式註冊。";
+      notice.classList.remove("show"); void notice.offsetWidth; notice.classList.add("show");
+    }
+    if (!btn || btn.disabled || reducedMotion.matches){ showNotice(); return; }
+    var original = btn.innerHTML;
+    var back = form.querySelector("[data-auth-back]");
+    btn.disabled = true;
+    if (back) back.disabled = true;
+    btn.setAttribute("aria-busy", "true");
+    btn.classList.add("is-loading");
+    btn.innerHTML = '<span class="btn-loading"><span class="px-dot"></span><span class="px-dot"></span>' +
+      '<span class="px-dot"></span><span>載入緊</span></span>';
+    setTimeout(function(){
+      btn.classList.remove("is-loading");
+      btn.classList.add("is-done");
+      btn.innerHTML = '<span class="btn-check" aria-hidden="true">✓</span>';
+      setTimeout(function(){
+        btn.innerHTML = original;
+        btn.classList.remove("is-done");
+        btn.removeAttribute("aria-busy");
+        btn.disabled = false;
+        if (back) back.disabled = false;
+        showNotice();
+      }, 680);
+    }, 980);
   }
   signupForm.addEventListener("submit", function(e){
     e.preventDefault();
@@ -1161,6 +1333,29 @@ button:active{transform:scale(.97)}
       }
     });
     moreGrid.appendChild(b);
+  });
+
+  /* ---------- button ripple from the tap point ---------- */
+  var RIPPLE_SEL = ".auth-bigbtn,.btn-green,.btn-white,.btn-ghost,.iact,.logout-btn," +
+    ".profile-actions button,.sheet .row .btn,.pill,.status-toggle,.money-btn,.icon-btn," +
+    ".sheet-close,.rail-tab,.more-tile,.chat-row,.friend,.tile,.market-toggle button,.cat-tab";
+  document.addEventListener("pointerdown", function(e){
+    if (reducedMotion.matches || !e.target.closest) return;
+    var btn = e.target.closest(RIPPLE_SEL);
+    if (!btn || btn.disabled) return;
+    var host = btn;
+    if (btn.classList.contains("tile")) host = btn.querySelector(".thumb") || btn;
+    var rect = host.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var d = Math.max(rect.width, rect.height) * 2;
+    var r = document.createElement("span");
+    r.className = "ripple";
+    r.setAttribute("aria-hidden", "true");
+    r.style.width = r.style.height = d + "px";
+    r.style.left = (e.clientX - rect.left) + "px";
+    r.style.top = (e.clientY - rect.top) + "px";
+    host.appendChild(r);
+    setTimeout(function(){ if (r.parentNode) r.parentNode.removeChild(r); }, 620);
   });
 
   window.addEventListener("resize", function(){
